@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopee từ 0 đến đơn đầu tiên – Chương mở rộng: nhiều shop</title>
+<style>
+:root{--accent:#2563EB;--soft:#EEF3FF;--ink:#0D1B33;--mute:#49596E;--line:#E7EAEF;--bg:#FAF9F6;--blue:#1B2C48;--green:#2b8a3e;--red:#c92a2a}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:12px 24px;display:flex;align-items:center;gap:12px}
+header span.tag{background:var(--soft);color:var(--accent);font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.layout{display:grid;grid-template-columns:300px 1fr;max-width:1240px;margin:0 auto}
+aside{padding:24px 16px 48px 24px;position:sticky;top:53px;align-self:start;max-height:calc(100vh - 53px);overflow:auto}
+aside h4{margin:18px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+aside a{display:block;padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.4}
+aside a:hover{background:#EEF3FF}
+aside a.on{background:var(--soft);color:var(--accent);font-weight:700}
+aside a.done{color:var(--mute)}
+main{padding:32px 24px 80px;min-width:0}
+article{display:none;max-width:800px;background:#fff;border-radius:16px;padding:36px 44px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+article.on{display:block}
+.eyebrow{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:30px;line-height:1.25;margin:6px 0 8px}
+.meta{color:var(--mute);font-size:13px;margin-bottom:20px}
+h2{font-size:21px;margin:34px 0 8px}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 14px}
+ol,ul{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+.goal{background:var(--soft);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:0 0 22px}
+.callout{background:#EEF3FF;border-left:4px solid var(--blue);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.warn{background:#fff4f4;border-left:4px solid var(--red);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.src{background:#f4f4f1;border-left:4px solid #999;padding:10px 14px;border-radius:0 10px 10px 0;margin:18px 0;font-size:13.5px;color:#555}
+.fill{background:#fff9db;border:1.5px dashed #e0b400;padding:12px 16px;border-radius:10px;margin:16px 0;font-size:15px}
+.fill b{color:#8a6d00}
+.chk{display:inline-block;background:#fff3bf;color:#7a5b00;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;margin-left:4px;vertical-align:1px}
+figure{margin:22px 0;padding:0}
+figure svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px;text-align:center}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#F4F7FC}
+.hw{border:2px solid var(--accent);border-radius:14px;padding:16px 20px;margin:30px 0 10px}
+.hw h3{margin:0 0 8px;color:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.nav a{border:1px solid var(--line);border-radius:10px;padding:10px 16px;text-decoration:none;color:var(--ink);font-size:14px;background:#F4F7FC}
+.nav a:hover{border-color:var(--accent)}
+.tool{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;background:#FAFBFE;overflow-x:auto}
+.tool h3{margin:0 0 8px}
+.tool label.c{display:block;margin:5px 0;cursor:pointer;font-size:15px}
+.tool label.c input{margin-right:8px;transform:scale(1.15)}
+.tool input[type=text],.tool input[type=number],.tool select{width:100%;padding:6px 8px;border:1px solid #D3E1FF;border-radius:7px;font:inherit;font-size:14px;background:#fff}
+.tool table{min-width:560px}
+.tool td{padding:5px 6px}
+.bar{height:10px;border-radius:99px;background:#eee;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.res{background:var(--soft);border-radius:12px;padding:12px 16px;margin:10px 0;font-size:15px}
+.res.bad{background:#fff4f4}
+.res.ok{background:#eaf6ec}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;align-items:end}
+.form label{font-size:14px}
+.form small{display:block;color:var(--mute);font-size:12.5px}
+button.b{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 13px;font:inherit;font-size:13.5px;cursor:pointer;margin:2px 4px 2px 0}
+button.b.g{background:#fff;color:var(--ink);border:1px solid #ccc}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;padding:12px 16px}article{padding:22px 18px}h1{font-size:25px}.form{grid-template-columns:1fr}}
+text{font-family:Inter,"Segoe UI",-apple-system,Arial,sans-serif}
+</style>
+<style>@media(max-width:600px){main{min-width:0;overflow-wrap:anywhere}main input,main select,main textarea,main pre{max-width:100%;min-width:0}main table{display:block;overflow-x:auto}main .tool{overflow-x:auto}}</style></head>
+<body>
+<header><a href="index.html" style="color:inherit;text-decoration:none"><b>← Shopee từ 0 đến đơn đầu tiên</b></a><span class="tag">Chương mở rộng · Nhiều shop</span></header>
+<div class="layout">
+<aside id="side"></aside>
+<main>
+
+<div class="warn" style="max-width:800px;margin:0 0 16px"><b>Đọc trước khi dùng chương này.</b> Chương này bàn về việc mở rộng sang nhiều shop <b>đúng cách</b>: mỗi shop do một chủ thể thật đứng tên, với thông tin thật và sự đồng ý của người đó. Chương <b>không</b> dạy dùng giấy tờ, sim, tài khoản ngân hàng của người khác khi họ không biết hoặc không đồng ý, khai thông tin sai, hay các cách né bị phát hiện. Những việc đó vi phạm quy định của sàn, có thể kéo theo trách nhiệm pháp lý, và làm mất toàn bộ shop cùng số tiền Shopee đang giữ. Trước khi áp dụng, hãy đối chiếu quy định về số shop với trung tâm trợ giúp người bán hoặc hỏi CSKH của Shopee.</div>
+
+<!-- ============ M1 ============ -->
+<article id="f1">
+  <div class="eyebrow">Chương mở rộng · Bài 1</div>
+  <h1>Có nên mở 10–20 shop không: tính bài toán trước khi làm</h1>
+  <div class="meta">Bài đọc + máy tính kinh tế nhiều shop · khoảng 12 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> hiểu "nhân bản shop" thực chất là gì, tính được lãi kỳ vọng khi có N shop trừ đi chi phí người làm và rủi ro bị khóa, và biết mốc nào thì nên làm hay chưa nên.</div>
+
+  <p>Ý tưởng nghe đơn giản: một shop ra đơn thì mười shop ra mười lần. Thực tế mỗi shop thêm là thêm hàng việc phải làm hằng ngày, thêm một tài khoản có thể bị khóa, và thêm người đứng tên chịu trách nhiệm. Vì vậy phải tính trước khi làm.</p>
+
+  <h2>Nhân bản shop là gì, và không phải là gì</h2>
+  <ul>
+    <li><b>Là:</b> vận hành nhiều shop, mỗi shop có tên, ngách và bộ sản phẩm riêng, để thử nhiều thị trường và không dồn hết vào một tài khoản.</li>
+    <li><b>Không phải:</b> đăng cùng một sản phẩm giống hệt ở mười shop. Bảng điểm Sao Quả Tạ của Shopee ghi "sản phẩm trùng lặp" là một lỗi đăng bán vi phạm, bị 1–2 điểm phạt (bài "Hệ thống Sao Quả Tạ Shopee là gì?", Học Viện Shopee). Mình chưa thấy trang nào nói rõ cách Shopee tính "trùng lặp" giữa nhiều shop, nên cứ viết riêng từng shop.</li>
+  </ul>
+
+  <h2>Lý do nên và không nên</h2>
+  <table>
+    <tr><th>Có lý do hợp lý khi</th><th>Chưa nên khi</th></tr>
+    <tr><td>Shop đầu đã chạy ổn: có đơn đều, lãi mỗi đơn rõ, quy trình viết ra được.<br><br>Bạn có ngách hoặc nhóm sản phẩm thật sự khác nhau để chia ra.<br><br>Bạn có người thật sự tham gia và chịu trách nhiệm cho từng shop.<br><br>Bạn muốn giảm rủi ro dồn hết vào một tài khoản.</td>
+    <td>Shop đầu chưa có đơn đều (nhân bản sẽ nhân bản cả lỗ).<br><br>Chưa tính lãi mỗi đơn (bài 2.3).<br><br>Chưa có quy trình, mọi việc nằm trong đầu một người.<br><br>Định dùng giấy tờ hoặc tài khoản của người không biết hoặc không đồng ý.</td></tr>
+  </table>
+
+  <figure>
+    <svg id="figProfit" viewBox="0 0 760 330" role="img" aria-label="Lãi kỳ vọng theo số shop"></svg>
+    <figcaption id="figProfitCap">Hình 1. Lãi kỳ vọng mỗi tháng theo số shop (theo các số bạn nhập ở máy tính bên dưới)</figcaption>
+  </figure>
+
+  <div class="tool">
+    <h3>Máy tính: lãi kỳ vọng khi có N shop</h3>
+    <p style="font-size:14px;color:var(--mute);margin:0 0 8px">Mọi số mặc định là <b>ví dụ</b> để minh họa, hãy thay bằng số thật của shop đầu. Mô hình đơn giản: giả định mọi shop có số đơn như nhau. Thực tế shop mới thường ra ít đơn hơn shop đã chạy lâu.</p>
+    <div class="form">
+      <label>Số shop N muốn xem<input type="number" id="mN" value="10" min="1" max="40"></label>
+      <label>Đơn mỗi ngày mỗi shop<input type="number" id="mO" value="3" min="0" step="0.5"></label>
+      <label>Lãi thật mỗi đơn (đ), tính theo bài 2.3<input type="number" id="mL" value="20000" min="0"></label>
+      <label>Chi phí cố định mỗi shop mỗi tháng (đ)<small>công cụ, đóng gói, linh tinh</small><input type="number" id="mC" value="500000" min="0"></label>
+      <label>Mỗi người vận hành được tối đa bao nhiêu shop<input type="number" id="mK" value="5" min="1"></label>
+      <label>Chi phí một người vận hành mỗi tháng (đ)<input type="number" id="mW" value="8000000" min="0"></label>
+      <label>Tỷ lệ doanh thu mất do shop bị hạn chế/khóa (%/tháng)<small>ước tính rủi ro của bạn</small><input type="number" id="mP" value="5" min="0" max="100"></label>
+    </div>
+    <div class="res" id="mOut"></div>
+  </div>
+  <div class="src">Mô hình này do mình dựng để học cách nghĩ, không phải dự báo. Mình chưa có số liệu thật về tỷ lệ shop bị hạn chế, nên ô đó để bạn tự đặt. Hãy thử kịch bản xấu: tăng tỷ lệ mất lên 30% và giảm đơn mỗi ngày xuống một nửa, rồi xem còn lãi không.</div>
+
+  <div class="hw"><h3>Bài tập 1</h3>
+    <ol><li>Nhập số thật của shop đầu vào máy tính. Ghi lại số shop cho lãi cao nhất và số shop bắt đầu giảm lãi.</li>
+    <li>Chạy kịch bản xấu (rủi ro 30%, đơn giảm một nửa). Nếu còn lãi thì ghi lý do bạn tin kế hoạch chịu được rủi ro.</li></ol></div>
+  <div class="nav"><a href="chuong-5.html#e0">← Chương 5: Đơn đầu tiên</a><a href="#f2">Bài sau: Quy định, chủ thể, cách nhân bản đúng →</a></div>
+</article>
+
+<!-- ============ M2 ============ -->
+<article id="f2">
+  <div class="eyebrow">Chương mở rộng · Bài 2</div>
+  <h1>Chủ thể đứng tên, giới hạn, và cách nhân bản sản phẩm đúng</h1>
+  <div class="meta">Bài đọc + bảng phân bổ ngách và chủ thể · khoảng 15 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> biết mỗi shop phải có ai đứng tên, vì sao 10–20 shop thường cần nhiều chủ thể khác nhau, và lên được bảng phân bổ ngách để các shop không đăng trùng nhau.</div>
+
+  <h2>Nguyên tắc 1: mỗi shop có một chủ thể thật đứng tên</h2>
+  <p>Mỗi shop gắn với giấy tờ định danh, thông tin thuế và tài khoản ngân hàng của người đứng tên. Người đó là người Shopee làm việc, nhận tiền và chịu trách nhiệm về shop. Vì vậy:</p>
+  <ul>
+    <li>Người đứng tên phải <b>biết, đồng ý</b> và hiểu trách nhiệm (khiếu nại, thuế, tiền của shop).</li>
+    <li>Thông tin khai báo phải <b>thật</b> và khớp giấy tờ (bài 3.2).</li>
+    <li>Nên có <b>thỏa thuận bằng văn bản</b> giữa các bên về ai vận hành, ai nhận tiền, chia lợi nhuận và thuế thế nào. Hỏi kế toán hoặc luật sư.</li>
+  </ul>
+  <div class="warn"><b>Không làm:</b> dùng giấy tờ, số điện thoại hoặc tài khoản ngân hàng của người khác khi họ không biết hoặc không đồng ý; khai thông tin giả; dùng cách che giấu việc nhiều shop thuộc cùng một chủ để né kiểm tra của sàn. Đây là những việc mình không hướng dẫn.</div>
+
+  <h2>Nguyên tắc 2: có giới hạn số shop cho mỗi bộ thông tin</h2>
+  <p>Theo bài <b>"[QUAN TRỌNG] Quy định về việc cung cấp Thông tin Thuế và Thông tin Định danh trên Shopee"</b> (Học Viện Shopee, đăng 14-10-2026, tra cứu lại 15-12-2026): <b>một giấy tờ định danh (CCCD/Hộ chiếu), một Mã số thuế và một tài khoản ngân hàng chỉ đăng ký được tối đa 5 tài khoản Shopee</b>. Nhiều bài blog cũ ghi con số 3, đó là quy định cũ, đừng dùng. Con số 5 là <b>mức trần</b>, không phải mục tiêu.</p>
+  <ul><li>Thông tin định danh phải là của <b>chính chủ shop</b>, CCCD 12 số có chip, trạng thái phê duyệt thành công.</li>
+  <li>Mã số thuế phải khớp với tên và số CCCD chủ shop. Dùng mã số thuế của người khác, hoặc cho người khác dùng mã của mình, là hành vi bị nghiêm cấm (Shopee trích khoản 3 Điều 8 Luật Quản lý thuế 108/2025/QH15).</li>
+  <li>Người bán chỉ được dùng <b>tài khoản ngân hàng của chính mình</b> (Shopee trích Điều 21.2.b Luật Thương mại điện tử 122/2025/QH15).</li>
+  <li>Shop chưa cập nhật hoặc cập nhật không thành công thông tin thuế và định danh có thể bị giới hạn hiển thị hoặc chặn rút tiền.</li></ul>
+  <p>Nghĩa là: 10 shop cần ít nhất 2 chủ thể thật khác nhau, 20 shop cần ít nhất 4. Mỗi chủ thể phải <b>thật sự là người đứng tên và nhận tiền</b>. Không mượn giấy tờ, không dùng tên người khác cho đủ số. Ô nhập bên dưới đã đặt sẵn 5, đổi nếu Shopee thay quy định.</p>
+
+  <h2>Nguyên tắc 3: mỗi shop một ngách, một bộ nội dung riêng</h2>
+  <figure>
+    <svg id="figSplit" viewBox="0 0 760 330" role="img" aria-label="Một bộ sản phẩm chia cho nhiều shop theo ngách"></svg>
+    <figcaption>Hình 2. Chia ngách (trái) khác với đăng giống hệt ở mọi shop (phải)</figcaption>
+  </figure>
+  <ul>
+    <li><b>Mỗi shop một ngách hoặc nhóm sản phẩm khác nhau.</b> Shop A bán đồ nhà bếp, shop B bán phụ kiện văn phòng… Không đăng cùng một món ở nhiều shop.</li>
+    <li><b>Nhân bản khung, không nhân bản nội dung.</b> Bạn có thể dùng lại quy trình, checklist, mẫu bảng tính lãi, cách đặt tên theo công thức (chương 4). Còn tiêu đề, mô tả, ảnh của từng shop phải viết và chụp riêng. Điều này cũng khớp với hướng dẫn SEO của Shopee: không sao chép nguyên văn mô tả từ nơi khác.</li>
+    <li><b>Công cụ sao chép sản phẩm</b> giữa các shop (nếu bạn dùng) chỉ nên dùng giữa shop do chính nhóm bạn sở hữu hợp pháp, rồi chỉnh sửa nội dung cho khác biệt. Tính năng và điều khoản của công cụ thay đổi, phải đọc kỹ.</li>
+  </ul>
+
+  <div class="tool">
+    <h3>Bảng phân bổ shop, chủ thể và ngách</h3>
+    <label style="font-size:14px">Giới hạn số shop tối đa cho mỗi chủ thể (mặc định 5 theo Shopee, ngày 14-10-2026)
+      <input type="number" id="lim" value="5" min="1" style="max-width:120px;display:block"></label>
+    <div id="alTable"></div>
+    <button class="b" id="alAdd">+ Thêm shop</button><button class="b g" id="alClear">Xóa hết</button>
+    <div class="res" id="alOut"></div>
+  </div>
+
+  <div class="hw"><h3>Bài tập 2</h3>
+    <ol><li>Lập bảng phân bổ cho số shop bạn dự định, đến khi bảng hết cảnh báo.</li>
+    <li>Hỏi CSKH Shopee hoặc đọc trung tâm trợ giúp về giới hạn số shop và sản phẩm trùng lặp. Ghi lại câu trả lời và ngày hỏi.</li></ol></div>
+  <div class="nav"><a href="#f1">← Bài trước</a><a href="#f3">Bài sau: Vận hành và quản trị rủi ro →</a></div>
+</article>
+
+<!-- ============ M3 ============ -->
+<article id="f3">
+  <div class="eyebrow">Chương mở rộng · Bài 3</div>
+  <h1>Vận hành nhiều shop: quy trình, dòng tiền, rủi ro dây chuyền</h1>
+  <div class="meta">Bài đọc + bảng theo dõi hằng ngày + checklist rủi ro · khoảng 12 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> có quy trình vận hành chung cho nhiều shop, bảng theo dõi mỗi sáng, và danh sách việc để một shop gặp sự cố không kéo cả hệ thống.</div>
+
+  <h2>Chuẩn hóa trước khi nhân lên</h2>
+  <p>Nhân một quy trình lộn xộn lên mười lần được mười đống lộn xộn. Trước khi mở shop thứ hai, viết ra quy trình của shop đầu: ai làm gì, mấy giờ, dùng biểu mẫu nào. Các bài trước đã cho bạn gần đủ: checklist hồ sơ (3.1), giấy tờ (3.2), vận chuyển và đổi trả (3.3), kiểm tra an toàn mỗi sáng (3.5), checklist sản phẩm (4.1), tính lãi (2.3).</p>
+
+  <figure>
+    <svg id="figOps" viewBox="0 0 760 270" role="img" aria-label="Phân vai vận hành nhiều shop"></svg>
+    <figcaption>Hình 3. Phân vai: kiểm tra an toàn mỗi sáng, xử lý đơn, chăm khách, và người chịu trách nhiệm tài chính</figcaption>
+  </figure>
+
+  <h2>Dòng tiền và trách nhiệm</h2>
+  <ul>
+    <li>Tiền mỗi shop về <b>tài khoản của người đứng tên</b>. Cần ghi sổ rõ ràng và có thỏa thuận về việc chuyển, chia tiền (bài 3.2 về dòng tiền và thời gian đối soát).</li>
+    <li>Mỗi chủ thể có thể có nghĩa vụ thuế riêng. Làm việc với kế toán từ đầu.</li>
+    <li>Tiền Shopee giữ lại khi shop bị khóa có thể bị đóng băng. Đừng dồn toàn bộ vốn xoay vòng vào số dư ví của shop.</li>
+  </ul>
+
+  <h2>Rủi ro dây chuyền và cách giảm</h2>
+  <table>
+    <tr><th>Rủi ro</th><th>Cách giảm</th></tr>
+    <tr><td>Một shop vi phạm kéo các shop liên quan bị xem xét</td><td>Mỗi shop tuân thủ đủ: sản phẩm không trùng, thông tin thật, không có hành vi thao túng. Một lỗi ở shop A là lỗi của cả nhóm.</td></tr>
+    <tr><td>Nguồn hàng ngưng giao</td><td>Có ít nhất hai nguồn cho sản phẩm chủ lực.</td></tr>
+    <tr><td>Một người vận hành quá nhiều shop, bỏ sót cảnh báo</td><td>Giữ số shop mỗi người trong khả năng thật (ô "tối đa mỗi người" ở bài 1), kiểm tra bảng theo dõi mỗi sáng.</td></tr>
+    <tr><td>Người đứng tên rút lui hoặc tranh chấp</td><td>Thỏa thuận bằng văn bản từ đầu.</td></tr>
+    <tr><td>Nhân bản nhanh hơn khả năng chăm sóc khách</td><td>Mở shop mới khi shop trước đã chạy ổn, không mở hàng loạt cùng lúc.</td></tr>
+  </table>
+
+  <div class="tool">
+    <h3>Bảng theo dõi mỗi sáng</h3>
+    <div id="trTable"></div>
+    <button class="b" id="trAdd">+ Thêm shop</button>
+    <div class="res" id="trOut"></div>
+  </div>
+
+  <div class="tool">
+    <h3>Checklist trước khi mở thêm một shop</h3>
+    <div id="ck3"></div><div class="bar"><i id="ck3bar"></i></div><div id="ck3out" style="font-size:14px"></div>
+  </div>
+
+  <div class="hw"><h3>Bài tập 3</h3>
+    <ol><li>Viết quy trình mỗi sáng 10 phút cho tất cả shop (mấy bước, ai làm).</li>
+    <li>Điền bảng theo dõi cho shop hiện có. Dừng mở thêm nếu checklist trước khi mở thêm còn mục chưa tích.</li></ol></div>
+  <div class="nav"><a href="#f2">← Bài trước</a><span style="color:var(--mute);font-size:14px;align-self:center">Hết chương mở rộng</span></div>
+</article>
+
+<p style="font-size:13px;color:#607490;margin:28px 0">Phí và quy định tra cứu đến tháng 12/2026. Shopee thay đổi thường xuyên, hãy kiểm tra lại trong Kênh Người Bán trước khi áp dụng.</p>
+</main>
+</div>
+
+<script>
+const NS="http://www.w3.org/2000/svg",accent="#2563EB",ink="#0D1B33",soft="#EEF3FF",blue="#1B2C48",red="#c92a2a",green="#2b8a3e";
+function el(p,n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;p.appendChild(e);return e}
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+const $=id=>document.getElementById(id);const fmt=n=>Math.round(n).toLocaleString('vi-VN');
+function box(s,x,y,w,h,fill,stroke,r){return el(s,'rect',{x,y,width:w,height:h,rx:r||12,fill,stroke:stroke||"none","stroke-width":2})}
+function txt(s,x,y,t,sz,w,fill,anchor){return el(s,'text',{x,y,"font-size":sz||14,"font-weight":w||500,fill:fill||ink,"text-anchor":anchor||"start"},t)}
+
+$('side').innerHTML='<h4>Các chương chính</h4><a class="done" href="chuong-1.html">← Chương 1</a><a class="done" href="chuong-2.html">← Chương 2</a><a class="done" href="chuong-3.html">← Chương 3</a><a class="done" href="chuong-4.html">← Chương 4</a><a class="done" href="chuong-5.html">← Chương 5</a><h4>Chương mở rộng · Nhiều shop</h4><a href="#f1" data-id="f1">Bài 1. Có nên mở 10–20 shop</a><a href="#f2" data-id="f2">Bài 2. Chủ thể, giới hạn, nhân bản đúng</a><a href="#f3" data-id="f3">Bài 3. Vận hành và rủi ro</a>';
+function route(){const id=(location.hash||'#f1').slice(1);document.querySelectorAll('article').forEach(a=>a.classList.toggle('on',a.id===id));document.querySelectorAll('#side a[data-id]').forEach(a=>a.classList.toggle('on',a.dataset.id===id));window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* Máy tính */
+function profit(N,v){const month=v.o*30*v.l*N*(1-v.p/100);return month-N*v.c-Math.ceil(N/v.k)*v.w}
+function econ(){const v={o:+$('mO').value||0,l:+$('mL').value||0,c:+$('mC').value||0,k:Math.max(1,+$('mK').value||1),w:+$('mW').value||0,p:+$('mP').value||0},N=Math.max(1,Math.min(40,+$('mN').value||1));
+ const pN=profit(N,v),p1=profit(1,v);
+ const per=(N*v.c+Math.ceil(N/v.k)*v.w)/(N*30*v.l*(1-v.p/100)||1);
+ const o=$('mOut');o.className='res'+(pN<0?' bad':' ok');
+ o.innerHTML=`<b>Với ${N} shop: lãi kỳ vọng ${fmt(pN)} đ/tháng</b> (1 shop: ${fmt(p1)} đ/tháng). Cần ${Math.ceil(N/v.k)} người vận hành.<br>Số đơn mỗi ngày mỗi shop để hòa vốn: <b>${isFinite(per)?(Math.round(per*10)/10):'không tính được'}</b>. Nếu mỗi shop ra ít hơn con số này thì mở thêm là lỗ.`+(pN<0?'<br><b>Cảnh báo:</b> với các số này, mở nhiều shop làm bạn lỗ.':'');
+ const s=$('figProfit');s.innerHTML='';const arr=[];for(let n=1;n<=20;n++)arr.push(profit(n,v));
+ const mx=Math.max(...arr,1),mn=Math.min(...arr,0),X=n=>60+(n-1)*(660/19),Y=val=>280-(val-mn)/(mx-mn||1)*240;
+ el(s,'line',{x1:60,y1:Y(0),x2:720,y2:Y(0),stroke:"#999","stroke-dasharray":"4 4"});txt(s,56,Y(0)+4,"0",11,500,"#49596E","end");
+ el(s,'polyline',{points:arr.map((a,i)=>X(i+1)+','+Y(a)).join(' '),fill:"none",stroke:accent,"stroke-width":3});
+ arr.forEach((a,i)=>{el(s,'circle',{cx:X(i+1),cy:Y(a),r:(i+1)===Math.min(20,N)?7:3.5,fill:a<0?red:accent});if((i+1)%2==0||i===0)txt(s,X(i+1),304,String(i+1),11,500,"#49596E","middle")});
+ txt(s,390,322,"Số shop",12,500,"#49596E","middle");txt(s,60,24,"Lãi kỳ vọng mỗi tháng (đ): cao nhất "+fmt(mx)+" · thấp nhất "+fmt(mn),12,700,"#555");
+ const best=arr.indexOf(Math.max(...arr))+1;$('figProfitCap').textContent=`Hình 1. Lãi kỳ vọng mỗi tháng theo số shop (1 đến 20). Với số bạn nhập, điểm cao nhất ở ${best} shop. Chấm to là ${Math.min(20,N)} shop`}
+['mN','mO','mL','mC','mK','mW','mP'].forEach(i=>$(i).addEventListener('input',econ));econ();
+
+/* Hình 2: chia ngách */
+(function(){const s=$('figSplit');
+ box(s,10,10,360,310,"#eaf6ec",green);txt(s,26,38,"Đúng: mỗi shop một ngách",15,700,green);
+ [["Shop A","Đồ nhà bếp"],["Shop B","Phụ kiện văn phòng"],["Shop C","Đồ chăm sóc cá nhân"]].forEach((t,i)=>{box(s,26,56+i*84,328,70,"#fff",green,10);txt(s,40,82+i*84,t[0],15,700);txt(s,40,104+i*84,t[1]+" · ảnh, tiêu đề, mô tả viết riêng",12,500,"#555")});
+ box(s,390,10,360,310,"#fff4f4",red);txt(s,406,38,"Sai: cùng sản phẩm ở mọi shop",15,700,red);
+ [["Shop A","Sản phẩm X"],["Shop B","Sản phẩm X (giống hệt)"],["Shop C","Sản phẩm X (giống hệt)"]].forEach((t,i)=>{box(s,406,56+i*84,328,70,"#fff",red,10);txt(s,420,82+i*84,t[0],15,700);txt(s,420,104+i*84,t[1]+" · dễ bị coi là trùng lặp",12,500,"#555")})})();
+
+/* Hình 3: phân vai */
+(function(){const s=$('figOps');
+ [["Kiểm tra an toàn","Mỗi sáng 10 phút: cảnh báo, điểm phạt, tồn kho"],["Xử lý đơn","Đóng gói, bàn giao vận chuyển đúng giờ"],["Chăm khách","Tin nhắn, đánh giá, đổi trả"],["Tài chính","Ghi sổ, đối soát, chuyển tiền theo thỏa thuận"]].forEach((t,i)=>{const x=10+i*188;box(s,x,30,176,190,soft,accent);el(s,'circle',{cx:x+88,cy:30,r:16,fill:accent});txt(s,x+88,36,String(i+1),15,700,"#fff","middle");txt(s,x+88,80,t[0],16,700,ink,"middle");
+  const w=t[1].split(' ');let line='',y=110;w.forEach(q=>{if((line+' '+q).length>22){txt(s,x+88,y,line.trim(),12.5,500,"#555","middle");y+=18;line=q}else line+=' '+q});txt(s,x+88,y,line.trim(),12.5,500,"#555","middle")});
+ txt(s,380,250,"Mỗi vai có người chịu trách nhiệm rõ ràng, không dùng chung một mật khẩu cho nhiều người",13,700,accent,"middle")})();
+
+/* Bảng phân bổ */
+let al=JSON.parse(store.get('shopee_mr_al')||'null')||Array.from({length:6},()=>({n:"",o:"",g:""}));
+function alDraw(){$('alTable').innerHTML='<table><tr><th>Tên shop</th><th>Chủ thể đứng tên (vai trò)</th><th>Ngách</th><th></th></tr>'+al.map((r,i)=>`<tr><td><input type="text" value="${esc(r.n)}" placeholder="Shop ${i+1}" data-i="${i}" data-f="n"></td><td><input type="text" value="${esc(r.o)}" placeholder="vd: Người A" data-i="${i}" data-f="o"></td><td><input type="text" value="${esc(r.g)}" placeholder="vd: đồ nhà bếp" data-i="${i}" data-f="g"></td><td><button class="b g" data-del="${i}">×</button></td></tr>`).join('')+'</table>';alSum()}
+function alSum(){const lim=Math.max(1,+$('lim').value||1),is=[];const filled=al.filter(r=>r.n.trim()||r.o.trim()||r.g.trim());const N=filled.length;
+ const oc={},gc={};filled.forEach(r=>{const o=r.o.trim().toLowerCase(),g=r.g.trim().toLowerCase();if(o)oc[o]=(oc[o]||0)+1;if(g)gc[g]=(gc[g]||0)+1});
+ const noOwner=filled.filter(r=>!r.o.trim()).length,noNiche=filled.filter(r=>!r.g.trim()).length;
+ if(noOwner)is.push(`${noOwner} shop chưa ghi chủ thể đứng tên. Mỗi shop cần một chủ thể thật, có sự đồng ý của họ.`);
+ Object.entries(oc).filter(e=>e[1]>lim).forEach(e=>is.push(`Chủ thể "${e[0]}" đứng tên ${e[1]} shop, vượt giới hạn ${lim}. Cần thêm chủ thể hoặc bớt shop (và kiểm tra giới hạn thật).`));
+ Object.entries(gc).filter(e=>e[1]>1).forEach(e=>is.push(`Ngách "${e[0]}" có ${e[1]} shop: dễ đăng trùng sản phẩm. Chia nhỏ ngách hoặc gộp shop.`));
+ if(noNiche)is.push(`${noNiche} shop chưa có ngách.`);
+ const need=Math.ceil(N/lim);
+ const o=$('alOut');o.className='res'+(N&&!is.length?' ok':(is.length?' bad':''));
+ o.innerHTML=N?`<b>${N} shop</b>, cần ít nhất <b>${need} chủ thể</b> nếu giới hạn là ${lim} shop mỗi người.`+(is.length?'<ul style="margin:6px 0 0;padding-left:18px">'+is.map(i=>'<li>'+i+'</li>').join('')+'</ul>':'<br>Bảng hết cảnh báo theo các điều kiện công cụ kiểm tra được. Vẫn phải kiểm tra lại quy định của Shopee và đảm bảo mỗi chủ thể là người thật đứng tên.'):'Điền các shop dự định vào bảng.'}
+$('alTable').addEventListener('input',e=>{const t=e.target;if(t.dataset.i===undefined)return;al[+t.dataset.i][t.dataset.f]=t.value;store.set('shopee_mr_al',JSON.stringify(al));alSum()});
+$('alTable').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!==undefined){al.splice(+d,1);if(!al.length)al.push({n:"",o:"",g:""});store.set('shopee_mr_al',JSON.stringify(al));alDraw()}});
+$('alAdd').onclick=()=>{al.push({n:"",o:"",g:""});store.set('shopee_mr_al',JSON.stringify(al));alDraw()};
+$('alClear').onclick=()=>{al=Array.from({length:6},()=>({n:"",o:"",g:""}));store.set('shopee_mr_al',JSON.stringify(al));alDraw()};
+$('lim').addEventListener('input',alSum);alDraw();
+
+/* Bảng theo dõi */
+const stt=["Ổn","Có cảnh báo","Bị hạn chế/khóa"];
+let tr=JSON.parse(store.get('shopee_mr_tr')||'null')||Array.from({length:5},()=>({n:"",s:"Ổn",o:0}));
+function trDraw(){$('trTable').innerHTML='<table><tr><th>Shop</th><th style="width:170px">Trạng thái sáng nay</th><th style="width:110px">Đơn hôm qua</th></tr>'+tr.map((r,i)=>`<tr><td><input type="text" value="${esc(r.n)}" placeholder="Shop ${i+1}" data-i="${i}" data-f="n"></td><td><select data-i="${i}" data-f="s">${stt.map(x=>`<option ${x===r.s?'selected':''}>${x}</option>`).join('')}</select></td><td><input type="number" min="0" value="${r.o}" data-i="${i}" data-f="o"></td></tr>`).join('')+'</table>';trSum()}
+function trSum(){const f=tr.filter(r=>r.n.trim()),w=f.filter(r=>r.s==="Có cảnh báo").length,b=f.filter(r=>r.s==="Bị hạn chế/khóa").length,t=f.reduce((a,r)=>a+(+r.o||0),0);
+ const o=$('trOut');o.className='res'+(b?' bad':(w?'':(f.length?' ok':'')));
+ o.innerHTML=f.length?`Tổng đơn hôm qua: <b>${t}</b> · ${f.length-w-b} shop ổn · ${w} có cảnh báo · ${b} bị hạn chế/khóa.`+(b?'<br><b>Xử lý ngay shop bị hạn chế</b> và rà các shop còn lại xem có lỗi tương tự (cùng nguồn hàng, cùng cách viết) không.':(w?'<br>Xử lý các cảnh báo hôm nay, đừng để dồn.':'')):'Điền tên shop để bắt đầu theo dõi.'}
+$('trTable').addEventListener('input',e=>{const t=e.target;if(t.dataset.i===undefined)return;tr[+t.dataset.i][t.dataset.f]=t.dataset.f==='o'?(+t.value||0):t.value;store.set('shopee_mr_tr',JSON.stringify(tr));trSum()});
+$('trTable').addEventListener('change',e=>{const t=e.target;if(t.dataset.f==='s'){tr[+t.dataset.i].s=t.value;store.set('shopee_mr_tr',JSON.stringify(tr));trSum()}});
+$('trAdd').onclick=()=>{tr.push({n:"",s:"Ổn",o:0});store.set('shopee_mr_tr',JSON.stringify(tr));trDraw()};trDraw();
+
+/* Checklist */
+(function(){const items=["Shop đầu có đơn đều và lãi mỗi đơn đã tính rõ (bài 2.3)","Quy trình của shop đầu đã được viết ra, người khác làm theo được","Mỗi shop mới có chủ thể thật đứng tên, biết và đồng ý","Đã có thỏa thuận bằng văn bản về vận hành, tiền, thuế","Đã hỏi hoặc đọc chính sách Shopee về số shop và sản phẩm trùng lặp","Shop mới có ngách và bộ sản phẩm riêng, nội dung viết riêng","Có ít nhất hai nguồn hàng cho sản phẩm chủ lực","Có người chịu trách nhiệm kiểm tra bảng theo dõi mỗi sáng","Vốn xoay vòng không dồn hết vào số dư ví của shop","Đã tính kịch bản xấu (shop bị hạn chế, đơn giảm một nửa) mà vẫn chịu được"];
+ const key='shopee_mr_ck3';let st=JSON.parse(store.get(key)||'{}');const b=$('ck3');
+ b.innerHTML=items.map((t,i)=>`<label class="c"><input type="checkbox" data-i="${i}" ${st[i]?'checked':''}>${t.replace('[KIỂM TRA]','')}</label>`).join('');
+ function u(){const n=items.filter((_,i)=>st[i]).length;$('ck3bar').style.width=n/items.length*100+'%';$('ck3out').innerHTML=`Đã xong <b>${n}/${items.length}</b> mục. `+(n<items.length?'Chưa đủ điều kiện để mở thêm shop.':'Đủ điều kiện về mặt chuẩn bị, vẫn nên mở từng shop một.')}
+ b.addEventListener('change',e=>{st[e.target.dataset.i]=e.target.checked;store.set(key,JSON.stringify(st));u()});u()})();
+route();
+</script>
+</body>
+</html>

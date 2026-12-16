@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopee từ 0 đến đơn đầu tiên – Chương 4</title>
+<style>
+:root{--accent:#2563EB;--soft:#EEF3FF;--ink:#0D1B33;--mute:#49596E;--line:#E7EAEF;--bg:#FAF9F6;--blue:#1B2C48;--green:#2b8a3e}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:12px 24px;display:flex;align-items:center;gap:12px}
+header span.tag{background:var(--soft);color:var(--accent);font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.layout{display:grid;grid-template-columns:300px 1fr;max-width:1240px;margin:0 auto}
+aside{padding:24px 16px 48px 24px;position:sticky;top:53px;align-self:start;max-height:calc(100vh - 53px);overflow:auto}
+aside h4{margin:18px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+aside a{display:block;padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.4}
+aside a:hover{background:#EEF3FF}
+aside a.on{background:var(--soft);color:var(--accent);font-weight:700}
+aside a.done{color:var(--mute)}
+aside .soon{padding:6px 12px;font-size:13px;color:#999}
+main{padding:32px 24px 80px;min-width:0}
+article{display:none;max-width:800px;background:#fff;border-radius:16px;padding:36px 44px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+article.on{display:block}
+.eyebrow{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:30px;line-height:1.25;margin:6px 0 8px}
+.meta{color:var(--mute);font-size:13px;margin-bottom:20px}
+h2{font-size:21px;margin:34px 0 8px}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 14px}
+ol,ul{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+.goal{background:var(--soft);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:0 0 22px}
+.callout{background:#EEF3FF;border-left:4px solid var(--blue);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.warn{background:#fff4f4;border-left:4px solid #c92a2a;padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.src{background:#f4f4f1;border-left:4px solid #999;padding:10px 14px;border-radius:0 10px 10px 0;margin:18px 0;font-size:13.5px;color:#555}
+.fill{background:#fff9db;border:1.5px dashed #e0b400;padding:12px 16px;border-radius:10px;margin:16px 0;font-size:15px}
+.fill b{color:#8a6d00}
+.chk{display:inline-block;background:#fff3bf;color:#7a5b00;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;margin-left:4px;vertical-align:1px}
+figure{margin:22px 0;padding:0}
+figure svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px;text-align:center}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#F4F7FC}
+.hw{border:2px solid var(--accent);border-radius:14px;padding:16px 20px;margin:30px 0 10px}
+.hw h3{margin:0 0 8px;color:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.nav a{border:1px solid var(--line);border-radius:10px;padding:10px 16px;text-decoration:none;color:var(--ink);font-size:14px;background:#F4F7FC}
+.nav a:hover{border-color:var(--accent)}
+.tool{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;background:#FAFBFE;overflow-x:auto}
+.tool h3{margin:0 0 8px}
+.tool label.c{display:block;margin:5px 0;cursor:pointer;font-size:15px}
+.tool label.c input{margin-right:8px;transform:scale(1.15)}
+.tool input[type=text],.tool input[type=number],.tool select,.tool textarea{width:100%;padding:6px 8px;border:1px solid #D3E1FF;border-radius:7px;font:inherit;font-size:14px;background:#fff}
+.tool textarea{min-height:170px;resize:vertical}
+.tool table{min-width:560px}
+.tool td{padding:5px 6px}
+.bar{height:10px;border-radius:99px;background:#eee;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.res{background:var(--soft);border-radius:12px;padding:12px 16px;margin:10px 0;font-size:15px}
+.res.bad{background:#fff4f4}
+.res.ok{background:#eaf6ec}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;align-items:end}
+.form label{font-size:14px}
+.form small{display:block;color:var(--mute);font-size:12.5px}
+.g{border:1px solid #dadce0;border-radius:10px;padding:10px 14px;background:#fff;margin:10px 0;font-family:Arial,sans-serif}
+.g .u{color:#202124;font-size:12px}
+.g .t{color:#1a0dab;font-size:19px;line-height:1.3;margin:2px 0}
+.g .d{color:#4d5156;font-size:14px;line-height:1.5}
+.cnt{font-size:13px;color:var(--mute);margin:3px 0 0}
+.cnt b.ok{color:var(--green)}.cnt b.no{color:#c92a2a}
+button.b{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;padding:12px 16px}article{padding:22px 18px}h1{font-size:25px}.form{grid-template-columns:1fr}}
+text{font-family:Inter,"Segoe UI",-apple-system,Arial,sans-serif}
+.aib{background:#F1F4FA;border:1.5px solid #1B2C48;border-radius:12px;padding:14px 16px;margin:18px 0}.aib h3{margin:0 0 6px;color:#1B2C48}.aib pre{white-space:pre-wrap;background:#fff;border:1px solid #D3E1FF;border-radius:8px;padding:10px;font:13px/1.5 Inter,sans-serif;margin:8px 0}.aib .b3{font-size:14px;margin:4px 0}.aib button{background:#1B2C48;color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit;font-size:14px}</style>
+<style>@media(max-width:600px){main{min-width:0;overflow-wrap:anywhere}main input,main select,main textarea,main pre{max-width:100%;min-width:0}main table{display:block;overflow-x:auto}main .tool{overflow-x:auto}}</style></head>
+<body>
+<header><a href="index.html" style="color:inherit;text-decoration:none"><b>← Shopee từ 0 đến đơn đầu tiên</b></a><span class="tag">Chương 4</span></header>
+<div class="layout">
+<aside id="side"></aside>
+<main>
+
+<!-- ============ 4.1 ============ -->
+<article id="d1">
+  <div class="eyebrow">Chương 4 · Bài 1</div>
+  <h1>Tư duy đăng sản phẩm: một trang sản phẩm tốt gồm những gì</h1>
+  <div class="meta">Bài đọc + checklist · khoảng 8 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> biết một trang sản phẩm đủ tốt gồm những phần nào, và có checklist để kiểm tra từng sản phẩm trước khi bấm đăng.</div>
+
+  <p>Khách chỉ có ảnh và chữ để quyết định, vì họ không cầm được hàng. Trang sản phẩm là người bán hàng không ngủ của bạn. Nó phải trả lời được các câu khách sắp hỏi.</p>
+
+  <figure>
+    <svg id="figPage" viewBox="0 0 760 340" role="img" aria-label="Các phần của một trang sản phẩm"></svg>
+    <figcaption>Hình 1. Bốn phần chính của trang sản phẩm: hình ảnh/video, tên, giá, mô tả</figcaption>
+  </figure>
+
+  <h2>Bốn phần cần làm tốt</h2>
+  <table>
+    <tr><th>Phần</th><th>Cần có</th></tr>
+    <tr><td><b>Tên sản phẩm</b></td><td>Theo cấu trúc: loại sản phẩm, thương hiệu, đặc tính (bài 4.4).</td></tr>
+    <tr><td><b>Mô tả</b></td><td>Giới thiệu sản phẩm, thông số (kích thước, cân nặng, dung lượng…), cách dùng, bảo hành nếu có, giới thiệu thương hiệu hoặc shop (bài 4.5).</td></tr>
+    <tr><td><b>Hình ảnh</b></td><td>Rõ nét, sáng, nền làm nổi sản phẩm. Ưu tiên ảnh tự chụp, đúng màu thật. Tránh bộ lọc làm sai màu. Có bố cục và nội dung cho từng ảnh. Làm ảnh của bạn khác biệt so với sản phẩm tương tự.</td></tr>
+    <tr><td><b>Video</b></td><td>Clip review hoặc video sản phẩm giúp khách hình dung rõ hơn.</td></tr>
+  </table>
+
+  <div class="callout"><b>Quy tắc ảnh:</b> ảnh phải là hàng thật bạn bán. Ảnh khác hàng thật là nguồn đánh giá thấp và khiếu nại lớn nhất, cũng là nhóm lỗi dễ bị trừ điểm (bài 3.5).</div>
+
+  <div class="tool">
+    <h3>Checklist trước khi đăng một sản phẩm</h3>
+    <div id="ck1"></div><div class="bar"><i id="ck1bar"></i></div><div id="ck1out" style="font-size:14px"></div>
+  </div>
+
+  <div class="hw"><h3>Bài tập 4.1</h3>
+    <ol><li>Kiểm tra 3 sản phẩm của bạn theo checklist, ghi những mục chưa đạt.</li>
+    <li>Chụp lại ảnh bìa của một sản phẩm theo đúng ý "rõ, sáng, nền nổi bật, màu thật".</li></ol></div>
+  <div class="nav"><a href="chuong-3.html#c5">← Chương 3: Điểm phạt</a><a href="#d2">Bài sau: Tổng quan SEO →</a></div>
+</article>
+
+<!-- ============ 4.2 ============ -->
+<article id="d2">
+  <div class="eyebrow">Chương 4 · Bài 2</div>
+  <h1>Tổng quan SEO: lượng truy cập miễn phí đến từ đâu</h1>
+  <div class="meta">Bài đọc · khoảng 10 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> hiểu SEO là gì, vì sao nó làm tăng đơn, và phân biệt được "SEO trên Google" với "tìm kiếm trong ứng dụng Shopee".</div>
+
+  <h2>SEO là gì</h2>
+  <p><b>SEO</b> (Search Engine Optimization, tối ưu công cụ tìm kiếm) là cách viết và trình bày nội dung để trang của bạn hiện cao hơn khi khách tìm trên công cụ như Google. Khác với <b>quảng cáo trả phí</b> (bạn trả tiền để hiện, kết quả có chữ "Quảng cáo" hoặc "Ad"), kết quả SEO là kết quả tự nhiên, không mất tiền mỗi lượt hiển thị.</p>
+
+  <figure>
+    <svg id="figSeo" viewBox="0 0 760 290" role="img" aria-label="So sánh quảng cáo trả phí và SEO"></svg>
+    <figcaption>Hình 2. Hai cách xuất hiện trên Google: trả phí (có nhãn Ad) và tự nhiên (SEO)</figcaption>
+  </figure>
+
+  <div class="callout"><b>Chú ý quan trọng:</b> tài liệu này dạy <b>SEO cho Google</b>, tức là cách để trang shop và trang sản phẩm Shopee của bạn hiện ra trên Google. Việc xếp hạng khi khách tìm <i>ngay trong ứng dụng Shopee</i> có thể dùng thêm yếu tố khác (độ hợp từ khóa, giá, điểm shop, số đơn…) mà tài liệu không nói. Mình không đoán thuật toán của Shopee. Những điều bên dưới chỉ là những việc tài liệu chính thức khuyên làm, mà làm vậy cũng tốt cho khách đọc.</div>
+
+  <h2>Vì sao SEO đáng làm</h2>
+  <ul>
+    <li><b>Miễn phí:</b> bạn bỏ công viết nội dung, không trả tiền cho mỗi lượt xem.</li>
+    <li><b>Tăng khả năng xuất hiện</b> trên Google, tức là có khách từ ngoài Shopee.</li>
+    <li><b>Tăng độ tin cậy:</b> trang có thông tin đầy đủ khiến khách tin hơn.</li>
+  </ul>
+
+  <h2>Công thức đơn hàng</h2>
+  <figure>
+    <svg id="figFormula" viewBox="0 0 760 170" role="img" aria-label="Số đơn bằng lượng truy cập nhân tỷ lệ chuyển đổi"></svg>
+    <figcaption>Hình 3. Muốn thêm đơn: tăng người vào, hoặc tăng tỷ lệ người vào rồi mua</figcaption>
+  </figure>
+  <p>Số đơn bằng lượng truy cập nhân với tỷ lệ chuyển đổi (trong 100 người xem, bao nhiêu người mua). Tài liệu của Shopee cho rằng khách tìm trên Google thường đã có nhu cầu từ trước, nên tỷ lệ chuyển đổi của kênh này thường tốt hơn so với nhiều kênh quảng cáo khác. Tài liệu cũng có đưa số liệu cụ thể, nhưng không ghi thời điểm đo và cách đo, nên mình không đưa vào khóa như một cam kết.</p>
+
+  <h2>Hai kênh đi cùng nhau: Google và Facebook</h2>
+  <p>Google mang khách đang <b>tìm kiếm</b> sản phẩm. Fanpage Facebook cho phép bạn <b>nói chuyện trực tiếp</b> với khách và giữ liên lạc. Hai kênh bổ trợ nhau, và đều dẫn về shop Shopee của bạn.</p>
+
+  <h2>Nội dung SEO hữu ích trông thế nào</h2>
+  <ol>
+    <li>Cung cấp <b>thông tin chi tiết và đầy đủ</b> về sản phẩm, vì chi tiết giúp tăng độ tin cậy.</li>
+    <li><b>Trả lời các thắc mắc</b> của người mua, vì nội dung hữu ích với người dùng là nội dung Google ưu tiên hiện.</li>
+    <li>Đảm bảo nội dung hiện ra đầy đủ và <b>chính xác</b>.</li>
+  </ol>
+
+  <div class="hw"><h3>Bài tập 4.2</h3>
+    <ol><li>Gõ tên một sản phẩm của bạn lên Google, xem kết quả: đâu là kết quả có nhãn quảng cáo, đâu là kết quả tự nhiên, trang Shopee nào đang hiện?</li>
+    <li>Ghi lại 3 thắc mắc khách thường hỏi về sản phẩm của bạn (dùng cho bài 4.5).</li></ol></div>
+  <div class="nav"><a href="#d1">← Bài trước</a><a href="#d3">Bài sau: Tối ưu trang shop →</a></div>
+</article>
+
+<!-- ============ 4.3 ============ -->
+<article id="d3">
+  <div class="eyebrow">Chương 4 · Bài 3</div>
+  <h1>Tối ưu trang shop: tên, mô tả, hình ảnh</h1>
+  <div class="meta">Bài đọc + công cụ kiểm tra tên và mô tả shop · khoảng 10 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> viết lại được tên shop, mô tả shop và chọn ảnh shop theo hướng dẫn chính thức, và tự kiểm tra bằng công cụ bên dưới.</div>
+
+  <p>Trang shop là nơi khách và cả Google nhìn để biết bạn là ai và bán gì. Ba phần cần chăm: tên, mô tả, hình ảnh.</p>
+
+  <figure>
+    <svg id="figShopSeo" viewBox="0 0 760 270" role="img" aria-label="Ba phần cần tối ưu của trang shop"></svg>
+    <figcaption>Hình 4. Ba phần của trang shop và quy tắc cho từng phần (theo hướng dẫn của Shopee)</figcaption>
+  </figure>
+
+  <h2>Quy tắc cho từng phần</h2>
+  <table>
+    <tr><th>Phần</th><th>Nên làm</th></tr>
+    <tr><td><b>Tên shop</b></td><td>Dùng tên chính thức của shop hoặc thương hiệu. Không quá <b>30 ký tự</b> (tính cả khoảng trắng). Có thể thêm cụm như "Shop" hay "Shop online" nếu hợp.</td></tr>
+    <tr><td><b>Mô tả shop</b></td><td>Ít nhất khoảng <b>400 chữ</b> (tính cả khoảng trắng). Ghi khung giờ trả lời chat, chương trình khuyến mãi nếu có, <b>khu vực hoặc thành phố</b>. Dùng 1–2 từ khóa như "Shop online", "cửa hàng chính thức", không nhồi từ khóa sản phẩm.</td></tr>
+    <tr><td><b>Hình ảnh, video</b></td><td>Đăng ảnh, video <b>thật</b> của shop hoặc sản phẩm. Nên chụp trên nền trắng cho sản phẩm nổi. Không lấy hình ngẫu nhiên trên mạng.</td></tr>
+  </table>
+  <p>Ghi chú về link: tài liệu cho phép dẫn link shop để tăng uy tín. Không dẫn link sang sàn thương mại điện tử khác và không đưa khách giao dịch ngoài Shopee, vì như vậy mất quyền lợi của cả người mua lẫn người bán. Ngược lại Shopee khuyến khích dẫn link Shopee lên website, Facebook của bạn và hướng dẫn khách cách mua để nhận ưu đãi.</p>
+
+  <div class="tool">
+    <h3>Công cụ: kiểm tra tên và mô tả shop</h3>
+    <label style="font-size:14px">Tên shop</label>
+    <input type="text" id="sName" placeholder="Nhập tên shop dự kiến">
+    <div class="cnt" id="sNameCnt"></div>
+    <label style="font-size:14px;display:block;margin-top:10px">Mô tả shop</label>
+    <textarea id="sDesc" placeholder="Dán hoặc viết mô tả shop vào đây"></textarea>
+    <div class="cnt" id="sDescCnt"></div>
+    <div class="form" style="margin-top:8px">
+      <label>Khu vực / thành phố bạn muốn đưa vào mô tả<input type="text" id="sCity" placeholder="ví dụ: TP.HCM"></label>
+      <label>Cụm từ khóa muốn dùng (1–2 từ)<input type="text" id="sKw" placeholder="ví dụ: shop online"></label>
+    </div>
+    <div class="res" id="sOut"></div>
+  </div>
+  <div class="src">Ngưỡng 30 ký tự và 400 chữ lấy từ tài liệu Shopee Seller Education Hub, chưa rõ ngày cập nhật.</div>
+
+  <div class="hw"><h3>Bài tập 4.3</h3>
+    <ol><li>Viết lại mô tả shop đạt ít nhất 400 chữ, đưa khu vực, giờ trả lời chat và khuyến mãi (nếu có) vào.</li>
+    <li>Thay ảnh shop bằng ảnh thật chụp trên nền sáng.</li></ol></div>
+  <div class="nav"><a href="#d2">← Bài trước</a><a href="#d4">Bài sau: Đặt tên sản phẩm →</a></div>
+</article>
+
+<!-- ============ 4.4 ============ -->
+<article id="d4">
+  <div class="eyebrow">Chương 4 · Bài 4</div>
+  <h1>Đặt tên sản phẩm chuẩn SEO</h1>
+  <div class="meta">Bài đọc + công cụ ghép tên sản phẩm · khoảng 10 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> viết được tên sản phẩm theo công thức, biết giới hạn hiển thị trên Google và tự kiểm tra bằng công cụ.</div>
+
+  <h2>Tên sản phẩm hiện ra thế nào trên Google</h2>
+  <p>Khi sản phẩm hiện trên Google, khách thấy hai phần: <b>tên sản phẩm</b> (dòng xanh, gọi là meta title) và <b>đoạn mô tả ngắn</b> bên dưới (meta description). Theo hướng dẫn của Shopee, tên sản phẩm hiển thị tối đa khoảng <b>55 ký tự</b> (tính cả khoảng trắng), và đoạn mô tả ngắn khoảng <b>155 ký tự</b>, được trích từ phần mô tả chi tiết. Phần dài hơn có thể bị cắt.</p>
+
+  <figure>
+    <svg id="figTitle" viewBox="0 0 760 230" role="img" aria-label="Công thức tên sản phẩm gồm tên cơ bản, thương hiệu, đặc tính"></svg>
+    <figcaption>Hình 5. Công thức tên: Tên cơ bản → Thương hiệu → Đặc tính sản phẩm</figcaption>
+  </figure>
+
+  <h2>Công thức</h2>
+  <ol>
+    <li><b>Tên cơ bản:</b> sản phẩm là gì, đúng từ khách hay gõ.</li>
+    <li><b>Thương hiệu:</b> nếu có.</li>
+    <li><b>Đặc tính:</b> dung tích, kích thước, chất liệu, công dụng chính, những điều phân biệt với hàng tương tự.</li>
+  </ol>
+  <p>Ví dụ ghép theo công thức (ví dụ minh họa của khóa): <b>Bình Giữ Nhiệt</b> (tên cơ bản) + <b>[thương hiệu]</b> + <b>Inox 500ml</b> (đặc tính).</p>
+  <div class="callout">Bảng tổng kết của Shopee còn thêm cụm "Giá tốt, Giá rẻ" ở cuối tên. Chỉ dùng khi đúng thực tế, vì khách vào thấy giá không rẻ sẽ bỏ đi và đánh giá thấp. Từ khóa phải đúng sản phẩm, không nhồi từ không liên quan.</div>
+
+  <div class="tool">
+    <h3>Công cụ: ghép tên sản phẩm và xem trước trên Google</h3>
+    <div class="form">
+      <label>Tên cơ bản<input type="text" id="tBase" placeholder="ví dụ: Bình Giữ Nhiệt"></label>
+      <label>Thương hiệu<input type="text" id="tBrand" placeholder="ví dụ: tên thương hiệu của bạn"></label>
+      <label>Đặc tính sản phẩm<input type="text" id="tAttr" placeholder="ví dụ: Inox 500ml Giữ Nóng Giữ Lạnh"></label>
+      <label>Cụm thêm cuối tên (nếu đúng thực tế)<input type="text" id="tExtra" placeholder="ví dụ: Giá Tốt"></label>
+    </div>
+    <div class="cnt" id="tCnt"></div>
+    <div class="g"><div class="u">shopee.vn › …</div><div class="t" id="tPrev">Tên sản phẩm sẽ hiện ở đây</div><div class="d">Mô tả ngắn lấy từ phần mô tả chi tiết của sản phẩm…</div></div>
+    <div class="res" id="tOut"></div>
+  </div>
+  <!--ai-d4-->
+  <div class="aib"><h3>Làm với AI: đặt tên sản phẩm</h3>
+  <p class="b3"><b>AI làm:</b> tạo 5 phương án tên sản phẩm có từ khóa chính ở đầu, đúng độ dài.</p><p class="b3"><b>Bạn tự kiểm:</b> tên đúng hàng thật, đúng thông số. Từ khóa lấy từ gợi ý tìm kiếm Shopee, không nhồi từ khóa không liên quan.</p><p class="b3"><b>Không giao cho AI:</b> tên thương hiệu người khác, công dụng chữa bệnh, từ khóa không đúng sản phẩm.</p>
+  <pre>Sản phẩm: [tên gọi thông thường]. Chất liệu/thông số thật: [liệt kê]. Khách tìm bằng các từ: [3-5 từ khóa tôi đã thấy trên Shopee].
+Viết 5 phương án tên sản phẩm cho Shopee, mỗi tên tối đa [số] ký tự, từ khóa chính đứng đầu, đọc tự nhiên, không nhồi từ khóa, không dùng tên thương hiệu, không nói công dụng tôi không cung cấp.</pre><button onclick="var t=this.previousElementSibling.textContent;var b=this;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Đã sao chép'},function(){b.textContent='Trình duyệt chặn sao chép, bạn bôi đen và copy tay'})">Sao chép prompt</button>
+  <p class="b3" style="color:#607490;margin-top:8px">Dán vào công cụ AI bạn đang dùng (Claude, ChatGPT...), thay phần trong [ ]. Không dán mật khẩu, mã OTP, ảnh giấy tờ.</p></div>
+
+  <div class="hw"><h3>Bài tập 4.4</h3>
+    <ol><li>Viết lại tên cho 3 sản phẩm đầu tiên theo công thức, kiểm tra độ dài bằng công cụ.</li>
+    <li>Đặt tên sản phẩm lên Google xem trước và so với tên của một đối thủ.</li></ol></div>
+  <div class="nav"><a href="#d3">← Bài trước</a><a href="#d5">Bài sau: Viết mô tả sản phẩm →</a></div>
+</article>
+
+<!-- ============ 4.5 ============ -->
+<article id="d5">
+  <div class="eyebrow">Chương 4 · Bài 5</div>
+  <h1>Viết mô tả sản phẩm: để khách đọc xong thấy yên tâm mua</h1>
+  <div class="meta">Bài đọc + công cụ kiểm tra mô tả · khoảng 12 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> viết được mô tả có cấu trúc rõ, tự nhiên, không sao chép, không nhồi từ khóa, và kiểm tra bằng công cụ.</div>
+
+  <h2>Cấu trúc đề xuất</h2>
+  <figure>
+    <svg id="figDesc" viewBox="0 0 760 330" role="img" aria-label="Cấu trúc mô tả sản phẩm gồm đoạn mở đầu và ba tiêu đề"></svg>
+    <figcaption>Hình 6. Cấu trúc mô tả: đoạn mở đầu 50–100 chữ, rồi ba mục có tiêu đề</figcaption>
+  </figure>
+  <ol>
+    <li><b>Đoạn mở đầu 50–100 chữ:</b> nói tính năng nổi bật nhất của sản phẩm. Đoạn này cũng là phần Google hay lấy làm mô tả ngắn, nên đặt thông tin quan trọng nhất lên đầu.</li>
+    <li><b>Tiêu đề 1:</b> tính năng nổi bật thứ nhất.</li>
+    <li><b>Tiêu đề 2:</b> tính năng nổi bật thứ hai.</li>
+    <li><b>Tiêu đề 3:</b> công dụng và cách dùng.</li>
+    <li>Thêm thông số (kích thước, cân nặng…), bảo hành, giới thiệu thương hiệu nếu có.</li>
+  </ol>
+
+  <h2>Nên và không nên</h2>
+  <table>
+    <tr><th style="width:50%;background:#eaf6ec">Nên</th><th style="background:#fff4f4">Không nên</th></tr>
+    <tr><td>Mô tả chi tiết những đặc tính độc đáo của sản phẩm.<br><br>Viết tự nhiên bằng lời của mình.<br><br>Dùng 1–2 từ khóa cho mỗi đoạn, tận dụng từ khóa dài (cụm từ khách hay gõ).<br><br>Trả lời câu khách hay hỏi và đọc đánh giá của khách để bổ sung.</td>
+    <td>Sao chép nguyên văn mô tả của nhà sản xuất hoặc của shop khác.<br><br>Lặp một từ khóa nhiều lần trong cùng đoạn.<br><br>Viết sai chính tả.<br><br>Viết quá ngắn.</td></tr>
+  </table>
+
+  <div class="tool">
+    <h3>Công cụ: kiểm tra mô tả sản phẩm</h3>
+    <textarea id="dText" placeholder="Dán mô tả sản phẩm của bạn vào đây. Đoạn đầu tiên (đến chỗ xuống dòng) được coi là đoạn mở đầu."></textarea>
+    <div class="cnt" id="dCnt"></div>
+    <div style="font-size:13px;color:var(--mute);margin-top:8px">Xem trước đoạn mô tả ngắn trên Google (khoảng 155 ký tự đầu):</div>
+    <div class="g"><div class="u">shopee.vn › …</div><div class="t">Tên sản phẩm</div><div class="d" id="dPrev">…</div></div>
+    <div class="res" id="dOut"></div>
+  </div>
+  <div class="src">Công cụ chỉ kiểm tra những điều đếm được: độ dài đoạn mở đầu, 155 ký tự đầu, từ lặp nhiều. Nó không thay được việc tự đọc lại. Ngưỡng "lặp nhiều" (từ 4 lần trở lên) và "quá ngắn" là gợi ý của khóa, không phải quy định của Shopee.</div>
+  <!--ai-d5-->
+  <div class="aib"><h3>Làm với AI: viết mô tả sản phẩm</h3>
+  <p class="b3"><b>AI làm:</b> soạn bản nháp mô tả theo cấu trúc: mở đầu, lợi ích, thông số, cách dùng, chính sách.</p><p class="b3"><b>Bạn tự kiểm:</b> mọi thông số, công dụng, bảo hành phải đúng hàng thật. Xóa mọi chỗ AI thêm mà bạn không cung cấp.</p><p class="b3"><b>Không giao cho AI:</b> bịa công dụng, cam kết quá mức, copy mô tả của shop khác.</p>
+  <pre>Viết mô tả sản phẩm cho Shopee từ ĐÚNG những thông tin sau, không thêm gì ngoài đó: [dán thông số, chất liệu, kích thước, cách dùng, bảo hành thật].
+Cấu trúc: đoạn mở đầu 50-100 chữ có từ khóa [từ khóa]; 3 mục lợi ích có tiêu đề; bảng thông số; cách dùng; chính sách đổi trả [của tôi]. Nếu thiếu thông tin, hỏi lại tôi thay vì đoán.</pre><button onclick="var t=this.previousElementSibling.textContent;var b=this;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Đã sao chép'},function(){b.textContent='Trình duyệt chặn sao chép, bạn bôi đen và copy tay'})">Sao chép prompt</button>
+  <p class="b3" style="color:#607490;margin-top:8px">Dán vào công cụ AI bạn đang dùng (Claude, ChatGPT...), thay phần trong [ ]. Không dán mật khẩu, mã OTP, ảnh giấy tờ.</p></div>
+
+  <div class="hw"><h3>Bài tập 4.5</h3>
+    <ol><li>Viết mô tả cho sản phẩm đầu tiên theo cấu trúc trên, dán vào công cụ và sửa cho tới khi hết cảnh báo.</li>
+    <li>Thêm ít nhất 3 câu trả lời cho các thắc mắc khách hay hỏi (đã ghi ở bài tập 4.2).</li></ol></div>
+  <div class="nav"><a href="#d4">← Bài trước</a><a href="#d6">Bài sau: Đánh giá và SEO →</a></div>
+</article>
+
+<!-- ============ 4.6 ============ -->
+<article id="d6">
+  <div class="eyebrow">Chương 4 · Bài 6</div>
+  <h1>Đánh giá của người dùng: vì sao cần chăm từ đầu</h1>
+  <div class="meta">Bài đọc + mẫu tin nhắn · khoảng 6 phút. Học sâu hơn ở chương 6</div>
+  <div class="goal"><b>Sau bài này bạn:</b> hiểu vì sao đánh giá ảnh hưởng đến việc khách chọn mua, biết 4 việc làm để có đánh giá tốt một cách chính đáng.</div>
+
+  <p>Khi tự mình đi mua hàng, bạn cũng xem sản phẩm có đánh giá cao trước. Khách của bạn làm y như vậy. Đánh giá là một phần nội dung của trang sản phẩm, và khách đọc kỹ nhất là đánh giá thấp để xem rủi ro.</p>
+
+  <figure>
+    <svg id="figRev" viewBox="0 0 760 250" role="img" aria-label="Bốn việc để có đánh giá tốt"></svg>
+    <figcaption>Hình 7. Bốn việc dẫn tới đánh giá tốt</figcaption>
+  </figure>
+
+  <h2>Bốn việc để có đánh giá tốt</h2>
+  <ol>
+    <li><b>Hàng đúng với mô tả</b> bạn đã viết (vì vậy mô tả phải trung thực).</li>
+    <li><b>Giao hàng đúng hẹn.</b></li>
+    <li><b>Trả lời thắc mắc nhanh</b> trước và sau khi mua.</li>
+    <li><b>Nhắc khách đánh giá</b> sau khi họ đã hài lòng với món hàng.</li>
+  </ol>
+  <div class="callout"><b>Đọc đánh giá thấp thường xuyên</b> để cải thiện sản phẩm và shop. Một lời phàn nàn lặp lại nhiều lần là bản chỉ đường miễn phí về việc cần sửa.</div>
+  <div class="warn"><b>Không mua đánh giá, không đổi quà để lấy đánh giá 5 sao.</b> Nhắc khách đánh giá thì được, nhưng đòi hoặc trả công cho đánh giá tốt có thể vi phạm quy định.</div>
+
+  <div class="tool">
+    <h3>Mẫu tin nhắn nhắc khách đánh giá (sao chép rồi sửa cho giọng của bạn)</h3>
+    <textarea id="rText" style="min-height:130px" readonly></textarea>
+    <button class="b" id="rCopy">Sao chép</button> <span id="rMsg" style="font-size:13px;color:var(--mute)"></span>
+  </div>
+
+  <div class="hw"><h3>Bài tập 4.6</h3>
+    <ol><li>Đọc toàn bộ đánh giá 1–3 sao của 2 đối thủ, ghi ra 3 lý do khách chê nhiều nhất.</li>
+    <li>Nêu cách shop bạn tránh từng lý do đó.</li></ol></div>
+  <div class="nav"><a href="#d5">← Bài trước</a><a href="#d7">Bài sau: Cơ cấu sản phẩm và sản phẩm phễu →</a></div>
+</article>
+
+<!-- ============ 4.7 ============ -->
+<article id="d7">
+  <div class="eyebrow">Chương 4 · Bài 7</div>
+  <h1>Cơ cấu sản phẩm: chủ lực, theo mùa, phễu, xu hướng, đặc trưng</h1>
+  <div class="meta">Bài đọc + bảng cân đối sản phẩm tương tác · khoảng 12 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> biết một shop khỏe cần những loại sản phẩm nào, phân loại được các sản phẩm của mình và thấy shop đang thiếu vai nào.</div>
+
+  <p>Một shop chỉ bán một kiểu sản phẩm rất dễ gặp rủi ro: hết mùa là hết đơn, hoặc lãi quá mỏng. Nhìn sản phẩm theo <b>vai trò</b> giúp bạn bày hàng có chủ đích, không đăng cho có.</p>
+
+  <figure>
+    <svg id="figRoles" viewBox="0 0 760 340" role="img" aria-label="Sáu vai trò sản phẩm xếp theo phễu"></svg>
+    <figcaption>Hình 8. Sáu vai trò sản phẩm. Đầu phễu kéo khách vào, cuối phễu mang lại lãi cao</figcaption>
+  </figure>
+
+  <table>
+    <tr><th>Vai trò</th><th>Là gì</th><th>Lưu ý khi dùng</th></tr>
+    <tr><td><b>Chủ lực</b></td><td>Sản phẩm mang lại nguồn doanh thu chính, ổn định, bán được quanh năm.</td><td>Giữ tồn kho và chất lượng ổn định, đây là xương sống của shop.</td></tr>
+    <tr><td><b>Theo mùa</b></td><td>Bán theo mùa, khá dễ dự đoán và chuẩn bị trước.</td><td>Chuẩn bị hàng và nội dung trước mùa, tránh nhập quá tay.</td></tr>
+    <tr><td><b>Đầu phễu</b></td><td>Sản phẩm thật sự hấp dẫn khách (giá rất thấp, quà tặng, mẫu dùng thử). Lãi thấp.</td><td>Mục đích là kéo khách vào shop. Phải tính trước chi phí để khỏi lỗ ngoài ý muốn (bài 2.3).</td></tr>
+    <tr><td><b>Theo xu hướng</b></td><td>Bùng lên một thời điểm do thị trường hoặc mạng xã hội.</td><td>Thời gian bán ngắn, cần theo dõi liên tục và điều chỉnh giá. Không nhập nhiều.</td></tr>
+    <tr><td><b>Đặc trưng</b></td><td>Sản phẩm riêng của shop, không đụng hàng, tự tạo mẫu mã hoặc thương hiệu. Lãi cao.</td><td>Là lợi thế lâu dài, nhưng cần thời gian và vốn xây dựng.</td></tr>
+    <tr><td><b>Cuối phễu</b></td><td>Sản phẩm nâng tỷ lệ lợi nhuận ở mức cao.</td><td>Bán cho khách đã mua đầu phễu và hài lòng.</td></tr>
+  </table>
+
+  <div class="callout"><b>Cách dùng:</b> khách vào bằng sản phẩm đầu phễu, thấy shop đáng tin, mua thêm sản phẩm chủ lực rồi sản phẩm cuối phễu. Vì thế đầu phễu không phải chỗ kiếm lãi, mà là chỗ mua khách với giá hợp lý.</div>
+
+  <div class="tool">
+    <h3>Công cụ: bảng cân đối sản phẩm của shop</h3>
+    <p style="font-size:14px;color:var(--mute);margin:0 0 8px">Nhập tên sản phẩm và chọn vai trò. Bảng đếm và gợi ý chỗ còn thiếu.</p>
+    <div id="pfTable"></div>
+    <div class="res" id="pfOut"></div>
+  </div>
+  <div class="src">Cách chia sáu vai trò này lấy ý từ bảng "Đánh giá Shop" mình dùng. Các gợi ý cân đối của công cụ (ví dụ "trên một nửa là sản phẩm xu hướng thì rủi ro") là gợi ý của khóa, không phải quy tắc của Shopee.</div>
+
+  <div class="hw"><h3>Bài tập 4.7</h3>
+    <ol><li>Điền toàn bộ sản phẩm hiện có (hoặc dự kiến) vào bảng và gán vai trò.</li>
+    <li>Ghi ra 2 vai trò còn thiếu và sản phẩm nào có thể lấp chỗ trống.</li></ol></div>
+  <div class="nav"><a href="#d6">← Bài trước</a><a href="chuong-5.html">Chương 5: Khuyến mãi và thêm sản phẩm hàng loạt →</a></div>
+</article>
+
+<p style="font-size:13px;color:#607490;margin:28px 0">Phí và quy định tra cứu đến tháng 12/2026. Shopee thay đổi thường xuyên, hãy kiểm tra lại trong Kênh Người Bán trước khi áp dụng.</p>
+</main>
+</div>
+
+<script>
+const NS="http://www.w3.org/2000/svg",accent="#2563EB",ink="#0D1B33",soft="#EEF3FF",blue="#1B2C48";
+function el(p,n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;p.appendChild(e);return e}
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+const $=id=>document.getElementById(id);
+const words=s=>(s.trim().match(/\S+/g)||[]);
+function wrap(t,n){const r=[];let c="";t.split(' ').forEach(w=>{if((c+' '+w).trim().length>n){r.push(c.trim());c=w}else c+=' '+w});if(c.trim())r.push(c.trim());return r}
+function box(s,x,y,w,h,fill,stroke,r){return el(s,'rect',{x,y,width:w,height:h,rx:r||12,fill,stroke:stroke||"none","stroke-width":2})}
+function txt(s,x,y,t,sz,w,fill,anchor){return el(s,'text',{x,y,"font-size":sz||14,"font-weight":w||500,fill:fill||ink,"text-anchor":anchor||"start"},t)}
+function multi(s,x,y,t,n,lh,sz,w,fill,anchor){wrap(t,n).forEach((l,i)=>txt(s,x,y+i*lh,l,sz,w,fill,anchor))}
+
+/* sidebar */
+const lessons=[["d1","4.1 Tư duy đăng sản phẩm"],["d2","4.2 Tổng quan SEO"],["d3","4.3 Tối ưu trang shop"],["d4","4.4 Đặt tên sản phẩm"],["d5","4.5 Viết mô tả sản phẩm"],["d6","4.6 Đánh giá và SEO"],["d7","4.7 Cơ cấu sản phẩm, phễu"]];
+const soon=["6. Đánh giá, shop yêu thích, chăm khách","7. Quảng cáo và vận hành hằng ngày","8. Tư duy kinh doanh và tài chính","9. Vận hành shop bằng agent AI"];
+$('side').innerHTML='<h4>Chương 1 đến 3</h4><a class="done" href="chuong-1.html">← Chương 1: Bắt đầu</a><a class="done" href="chuong-2.html">← Chương 2: Chọn ngách</a><a class="done" href="chuong-3.html">← Chương 3: Thiết lập shop</a><h4>Chương 4 · Đăng sản phẩm và SEO</h4>'+lessons.map(l=>`<a href="#${l[0]}" data-id="${l[0]}">${l[1]}</a>`).join('')+'<h4>Các chương sau</h4><a class="done" href="chuong-5.html">5. Có đơn đầu tiên đúng luật</a><a class="done" href="chuong-6.html">6. Đánh giá, chăm khách</a><a class="done" href="chuong-7.html">7. Quảng cáo, vận hành</a><a class="done" href="chuong-8.html">8. Tư duy kinh doanh, tài chính</a><a class="done" href="chuong-9.html">9. Vận hành bằng agent AI</a>';
+function route(){const id=(location.hash||'#d1').slice(1);document.querySelectorAll('article').forEach(a=>a.classList.toggle('on',a.id===id));document.querySelectorAll('#side a[data-id]').forEach(a=>a.classList.toggle('on',a.dataset.id===id));window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* checklist 4.1 */
+(function(){const items=["Tên theo công thức: loại sản phẩm, thương hiệu, đặc tính","Mô tả có giới thiệu, thông số (kích thước, cân nặng, dung lượng…), cách dùng","Có thông tin bảo hành hoặc đổi trả nếu áp dụng","Ảnh bìa rõ, sáng, nền làm nổi sản phẩm, đúng màu thật","Có ảnh tự chụp, không dùng bộ lọc làm sai màu","Mỗi ảnh có một nội dung (cận cảnh, kích thước, đóng gói, cách dùng)","Có video hoặc clip review ngắn (nếu làm được)","Đã chọn đúng ngành hàng và điền các thuộc tính đặc biệt của sản phẩm","Giá đã tính lãi (bài 2.3) và kiểm tra phí vận chuyển","Đã đọc lại một lượt cho khỏi sai chính tả"];
+ const key='shopee_c4_ck1';let st=JSON.parse(store.get(key)||'{}');const b=$('ck1');
+ b.innerHTML=items.map((t,i)=>`<label class="c"><input type="checkbox" data-i="${i}" ${st[i]?'checked':''}>${t}</label>`).join('');
+ function u(){const n=items.filter((_,i)=>st[i]).length;$('ck1bar').style.width=n/items.length*100+'%';$('ck1out').innerHTML=`Đã xong <b>${n}/${items.length}</b> mục.`}
+ b.addEventListener('change',e=>{st[e.target.dataset.i]=e.target.checked;store.set(key,JSON.stringify(st));u()});u()})();
+
+/* Hình 1 */
+(function(){const s=$('figPage');
+ box(s,20,10,440,320,"#fff","#bbb");
+ box(s,36,26,200,200,"#D3E1FF","none",10);txt(s,136,130,"ẢNH BÌA",16,700,accent,"middle");
+ [0,1,2].forEach(i=>{box(s,36+i*68,236,60,60,"#eee","none",8)});txt(s,66,270,"Ảnh phụ",11,500,"#888","middle");
+ box(s,250,26,196,46,"#FAF9F6","none",8);txt(s,260,46,"Tên sản phẩm",13,700);txt(s,260,63,"Loại – thương hiệu – đặc tính",11,500,"#777");
+ txt(s,250,106,"đ 000.000",22,700,accent);
+ box(s,250,124,196,46,"#FAF9F6","none",8);txt(s,260,144,"Phân loại, số lượng",12,700);
+ box(s,250,184,196,100,"#FAF9F6","none",8);txt(s,260,204,"Mô tả sản phẩm",13,700);[0,1,2,3].forEach(i=>el(s,'line',{x1:260,y1:222+i*14,x2:436,y2:222+i*14,stroke:"#ccc","stroke-width":3}));
+ const n=[["Hình ảnh, video","Rõ, sáng, hàng thật",110,1],["Tên sản phẩm","Loại – hiệu – đặc tính",48,2],["Giá","Đã tính lãi",106,3],["Mô tả","Đủ thông tin, trả lời thắc mắc",230,4]];
+ n.forEach((t,i)=>{const y=[110,48,106,230][i]+(i==2?44:0);el(s,'line',{x1:446,y1:y,x2:500,y2:y,stroke:accent});el(s,'circle',{cx:510,cy:y,r:10,fill:accent});txt(s,510,y+4,String(i+1),11,700,"#fff","middle");txt(s,528,y-2,t[0],14,700);txt(s,528,y+15,t[1],12,500,"#49596E")})})();
+
+/* Hình 2: Ad vs SEO */
+(function(){const s=$('figSeo');
+ box(s,10,10,360,270,"#fff","#ddd");txt(s,26,38,"Kết quả tìm trên Google",14,700,"#555");
+ box(s,26,52,330,70,"#fff0f0","#c92a2a",8);txt(s,36,72,"Quảng cáo",11,700,"#c92a2a");txt(s,36,90,"Tên shop quảng cáo · Có nhãn Ad",13,700);txt(s,36,108,"Bạn trả tiền để hiện ở đây",12,500,"#49596E");
+ box(s,26,140,330,70,"#EEF3FF",accent,8);txt(s,36,160,"Kết quả tự nhiên (SEO)",11,700,accent);txt(s,36,178,"Trang sản phẩm Shopee của bạn",13,700);txt(s,36,196,"Hiện nhờ tên và mô tả viết tốt",12,500,"#49596E");
+ box(s,26,222,330,46,"#FAF9F6","none",8);txt(s,36,250,"Các kết quả khác…",12,500,"#888");
+ box(s,390,10,360,120,"#fff0f0","#c92a2a");txt(s,406,38,"Quảng cáo trả phí",16,700,"#c92a2a");multi(s,406,62,"Có nhãn Ad hoặc Quảng cáo. Trả tiền theo từ khóa. Ngừng trả là mất vị trí.",44,18,13,500,"#444");
+ box(s,390,150,360,130,"#EEF3FF",accent);txt(s,406,178,"SEO (tự nhiên)",16,700,accent);multi(s,406,202,"Không trả tiền cho mỗi lượt hiển thị. Cần bỏ công viết tên, mô tả, hình ảnh tốt. Lượng truy cập thường đều hơn.",44,18,13,500,"#444")})();
+
+/* Hình 3: công thức */
+(function(){const s=$('figFormula');
+ [["Số đơn",20,170,"#EEF3FF"],["Lượng truy cập","(người vào xem)",250,"#F4F7FC"],["Tỷ lệ chuyển đổi","(người xem rồi mua)",520,"#F4F7FC"]].forEach((b,i)=>{const w=[190,220,220][i],x=[20,300,540][i];box(s,x,30,w,100,i==0?soft:"#F4F7FC",i==0?accent:blue);txt(s,x+w/2,76,b[0],17,700,i==0?accent:blue,"middle");if(b[1]&&i>0)txt(s,x+w/2,102,b[1],12,500,"#555","middle")});
+ txt(s,255,90,"=",34,700,"#888","middle");txt(s,520,90,"×",34,700,"#888","middle");
+ txt(s,380,155,"Muốn thêm đơn: thêm người vào, hoặc làm cho nhiều người vào hơn quyết định mua",13,500,"#49596E","middle")})();
+
+/* Hình 4: trang shop SEO */
+(function(){const s=$('figShopSeo');
+ const b=[["Tên shop","Tên chính thức\nKhông quá 30 ký tự",10],["Mô tả shop","Ít nhất ~400 chữ\nCó khu vực, giờ trả lời chat, khuyến mãi\n1–2 từ khóa, không nhồi",262],["Hình ảnh","Ảnh, video thật\nNền sáng cho sản phẩm nổi\nKhông lấy ảnh trên mạng",514]];
+ b.forEach((t,i)=>{const x=t[2];box(s,x,20,236,230,i==1?"#F4F7FC":soft,i==1?blue:accent);el(s,'circle',{cx:x+118,cy:20,r:16,fill:i==1?blue:accent});txt(s,x+118,26,String(i+1),15,700,"#fff","middle");
+  txt(s,x+118,62,t[0],19,700,ink,"middle");t[1].split("\n").forEach((l,j)=>multi(s,x+118,92+j*48,l,24,17,13,500,"#444","middle"))})})();
+
+/* Hình 5: công thức tên */
+(function(){const s=$('figTitle');
+ [["Tên cơ bản","Sản phẩm là gì","Bình Giữ Nhiệt",20,230],["Thương hiệu","Nếu có","[thương hiệu]",270,190],["Đặc tính","Dung tích, chất liệu, công dụng","Inox 500ml",480,260]].forEach((t,i)=>{box(s,t[3],30,t[4],110,soft,accent);txt(s,t[3]+t[4]/2,60,t[0],17,700,accent,"middle");txt(s,t[3]+t[4]/2,84,t[1],12,500,"#555","middle");txt(s,t[3]+t[4]/2,118,t[2],15,700,ink,"middle");
+  if(i<2)el(s,'path',{d:`M${t[3]+t[4]+4} 85 l${i==0?36:26} 0 m-6 -6 l6 6 l-6 6`,stroke:"#888","stroke-width":2.5,fill:"none"})});
+ box(s,20,160,720,50,"#f4f4f1","none",10);txt(s,380,191,"Ví dụ ghép: Bình Giữ Nhiệt [thương hiệu] Inox 500ml  ·  khoảng 55 ký tự là phần hay được hiển thị trên Google",13,500,"#555","middle")})();
+
+/* Hình 6: mô tả */
+(function(){const s=$('figDesc');
+ box(s,20,10,500,310,"#fff","#bbb");
+ box(s,36,24,468,70,"#EEF3FF",accent,8);txt(s,48,46,"Đoạn mở đầu (50–100 chữ)",13,700,accent);txt(s,48,66,"Tính năng nổi bật nhất. Google hay lấy phần này làm mô tả ngắn.",12,500,"#555");
+ [["Tiêu đề 1","Tính năng nổi bật số 1"],["Tiêu đề 2","Tính năng nổi bật số 2"],["Tiêu đề 3","Công dụng và cách dùng"]].forEach((t,i)=>{const y=108+i*68;box(s,36,y,468,58,"#F4F7FC",blue,8);txt(s,48,y+24,t[0],13,700,blue);txt(s,48,y+44,t[1],12,500,"#555");});
+ txt(s,540,50,"Thêm nếu có:",14,700);["Thông số: kích thước, cân nặng, dung lượng","Bảo hành, đổi trả","Giới thiệu thương hiệu, shop","Trả lời câu khách hay hỏi"].forEach((l,i)=>multi(s,540,80+i*48,"• "+l,26,17,13,500,"#444"))})();
+
+/* Hình 7: đánh giá */
+(function(){const s=$('figRev');
+ [["Hàng đúng mô tả","Mô tả trung thực"],["Giao đúng hẹn","Khai thời gian thật"],["Trả lời nhanh","Trước và sau mua"],["Nhắc đánh giá","Khi khách đã hài lòng"]].forEach((t,i)=>{const x=12+i*186;box(s,x,40,170,130,soft,accent);el(s,'circle',{cx:x+85,cy:40,r:16,fill:accent});txt(s,x+85,46,String(i+1),15,700,"#fff","middle");txt(s,x+85,95,t[0],16,700,ink,"middle");txt(s,x+85,122,t[1],12,500,"#555","middle");
+  if(i<3)el(s,'path',{d:`M${x+172} 105 l10 0 m-5 -5 l5 5 l-5 5`,stroke:"#888","stroke-width":2,fill:"none"})});
+ txt(s,380,210,"→ Đánh giá tốt, và đọc cả đánh giá thấp để sửa shop",14,700,accent,"middle")})();
+
+/* Hình 8: vai trò */
+(function(){const s=$('figRoles');
+ const rows=[["Đầu phễu","Kéo khách vào · lãi thấp",640,"#EEF3FF"],["Chủ lực · Theo mùa · Xu hướng","Doanh thu chính, theo thời điểm",500,soft],["Đặc trưng · Cuối phễu","Lãi cao, lợi thế riêng",360,"#e9f6ec"]];
+ rows.forEach((t,i)=>{const w=t[2],x=(560-w)/2+20,y=20+i*104;box(s,x,y,w,90,t[3],i==2?"#2b8a3e":accent);txt(s,x+w/2,y+38,t[0],17,700,ink,"middle");txt(s,x+w/2,y+64,t[1],13,500,"#555","middle");
+  if(i<2)el(s,'path',{d:`M300 ${y+92} l0 10 m-6 -6 l6 6 l6 -6`,stroke:"#888","stroke-width":2,fill:"none"})});
+ box(s,600,20,150,300,"#FAF9F6","none");txt(s,675,46,"Khách đi qua",13,700,"#555","middle");["Mua thử\nđầu phễu","Tin shop,\nmua chủ lực","Mua thêm\nsản phẩm lãi cao"].forEach((l,i)=>l.split("\n").forEach((x,j)=>txt(s,675,90+i*80+j*18,x,13,500,"#444","middle")))})();
+
+/* 4.3 công cụ shop */
+function shopCheck(){const n=$('sName').value,d=$('sDesc').value,c=$('sCity').value.trim().toLowerCase(),k=$('sKw').value.trim().toLowerCase();
+ const nl=n.length,dl=d.length,dw=words(d).length;
+ $('sNameCnt').innerHTML=`Tên: <b class="${nl>0&&nl<=30?'ok':'no'}">${nl}/30 ký tự</b>`;
+ $('sDescCnt').innerHTML=`Mô tả: <b>${dw} chữ</b>, <b class="${dl>=400?'ok':'no'}">${dl} ký tự</b> (khoảng 400 trở lên)`;
+ const issues=[];if(!nl)issues.push('Chưa nhập tên shop.');else if(nl>30)issues.push(`Tên dài hơn 30 ký tự (${nl}), cần rút gọn.`);
+ if(dl<400)issues.push(`Mô tả mới ${dl} ký tự, cần thêm để đạt khoảng 400.`);
+ if(c&&!d.toLowerCase().includes(c))issues.push(`Chưa thấy khu vực "${$('sCity').value.trim()}" trong mô tả.`);
+ if(!c)issues.push('Chưa nhập khu vực để kiểm tra.');
+ if(k){const m=(d.toLowerCase().split(k).length-1);if(m===0)issues.push(`Chưa thấy cụm "${$('sKw').value.trim()}" trong mô tả.`);else if(m>2)issues.push(`Cụm "${$('sKw').value.trim()}" xuất hiện ${m} lần, hơi nhiều, chỉ nên 1–2 lần.`)}
+ const o=$('sOut');o.className='res'+(issues.length?'':' ok');o.innerHTML=issues.length?'<b>Cần xem lại:</b><ul style="margin:6px 0 0">'+issues.map(i=>'<li>'+i+'</li>').join('')+'</ul>':'<b>Đạt các điều kiện đếm được.</b> Nhớ đọc lại cho tự nhiên và có đủ giờ trả lời chat, khuyến mãi.'}
+['sName','sDesc','sCity','sKw'].forEach(i=>$(i).addEventListener('input',shopCheck));shopCheck();
+
+/* 4.4 công cụ tên */
+function titleCheck(){const p=[$('tBase').value,$('tBrand').value,$('tAttr').value,$('tExtra').value].map(x=>x.trim()).filter(Boolean);const t=p.join(' ');const l=t.length;
+ $('tCnt').innerHTML=`Độ dài: <b class="${l>0&&l<=55?'ok':'no'}">${l}/55 ký tự</b>`;
+ const shown=l>55?t.slice(0,54).trim()+'…':(t||'Tên sản phẩm sẽ hiện ở đây');$('tPrev').textContent=shown;
+ const o=$('tOut'),is=[];if(!$('tBase').value.trim())is.push('Chưa có tên cơ bản.');if(l>55)is.push(`Dài hơn 55 ký tự, phần "${t.slice(54)}" có thể bị cắt trên Google. Đưa từ quan trọng lên đầu hoặc rút gọn.`);if(!$('tBrand').value.trim())is.push('Không có thương hiệu thì bỏ qua cũng được, nhưng nếu có thì nên ghi.');
+ const ws=words(t.toLowerCase()),rep=ws.filter((w,i)=>w.length>2&&ws.indexOf(w)!==i);if(rep.length)is.push('Có từ lặp: '+[...new Set(rep)].join(', ')+'. Tránh nhồi từ.');
+ o.className='res'+(is.length?'':' ok');o.innerHTML=is.length?'<ul style="margin:0;padding-left:18px">'+is.map(i=>'<li>'+i+'</li>').join('')+'</ul>':(t?'<b>Ổn.</b> Tên theo công thức và trong giới hạn hiển thị.':'')}
+['tBase','tBrand','tAttr','tExtra'].forEach(i=>$(i).addEventListener('input',titleCheck));titleCheck();
+
+/* 4.5 công cụ mô tả */
+const stop=new Set(['của','và','cho','với','các','một','những','được','khi','này','không','có','là','trong','để','đã','từ','nên','rất','hay','như','cũng','thì','mà','bạn','shop','sản','phẩm']);
+function descCheck(){const t=$('dText').value,paras=t.split(/\n+/).map(x=>x.trim()).filter(Boolean),first=paras[0]||'';
+ const fw=words(first).length,tw=words(t).length;
+ $('dCnt').innerHTML=`Tổng: <b>${tw} chữ</b> · Đoạn mở đầu: <b class="${fw>=50&&fw<=100?'ok':'no'}">${fw} chữ</b> (nên 50–100)`;
+ $('dPrev').textContent=t.replace(/\s+/g,' ').trim().slice(0,155)+(t.length>155?'…':'')||'…';
+ const cnt={};words(t.toLowerCase().replace(/[.,;:!?()"“”]/g,'')).forEach(w=>{if(w.length>=3&&!stop.has(w))cnt[w]=(cnt[w]||0)+1});
+ const rep=Object.entries(cnt).filter(e=>e[1]>=4).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const is=[];if(!t.trim())is.push('Chưa có nội dung.');else{if(fw<50)is.push(`Đoạn mở đầu mới ${fw} chữ, nên viết 50–100 chữ nói tính năng nổi bật nhất.`);if(fw>100)is.push(`Đoạn mở đầu ${fw} chữ, hơi dài, nên chia bớt xuống dưới.`);if(tw<50)is.push('Mô tả quá ngắn.');if(paras.length<4)is.push('Nên chia thêm ba mục có tiêu đề (tính năng 1, tính năng 2, công dụng và cách dùng).');if(rep.length)is.push('Từ lặp nhiều: '+rep.map(e=>`"${e[0]}" (${e[1]} lần)`).join(', ')+'. Xem có đang nhồi từ khóa không.')}
+ const o=$('dOut');o.className='res'+(is.length?'':' ok');o.innerHTML=!t.trim()?'Dán mô tả vào ô trên để kiểm tra.':(is.length?'<b>Cần xem lại:</b><ul style="margin:6px 0 0">'+is.map(i=>'<li>'+i+'</li>').join('')+'</ul>':'<b>Đạt các điều kiện đếm được.</b> Giờ đọc lại xem đã đúng chính tả và viết bằng lời của mình chưa.')}
+$('dText').addEventListener('input',descCheck);descCheck();
+
+/* 4.6 mẫu tin nhắn */
+$('rText').value="Chào anh/chị, shop cảm ơn anh/chị đã mua hàng. Shop mong sản phẩm đúng như anh/chị cần. Nếu hài lòng, anh/chị có thể dành ít phút đánh giá sản phẩm giúp shop nhé, đánh giá thật của anh/chị rất giúp ích cho người mua sau. Nếu có điều gì chưa ưng, anh/chị nhắn shop để shop hỗ trợ ngay ạ. Cảm ơn anh/chị!";
+$('rCopy').onclick=()=>{const m=$('rMsg');if(navigator.clipboard)navigator.clipboard.writeText($('rText').value).then(()=>m.textContent='Đã sao chép.',()=>m.textContent='Trình duyệt chặn sao chép, bạn bôi đen và copy tay.');else m.textContent='Trình duyệt chặn sao chép, bạn bôi đen và copy tay.'};
+
+/* 4.7 bảng cân đối */
+const roles=["","Chủ lực","Theo mùa","Đầu phễu","Theo xu hướng","Đặc trưng","Cuối phễu"];
+let pf=JSON.parse(store.get('shopee_c4_pf')||'null')||Array.from({length:8},()=>({n:"",r:""}));
+function pfDraw(){$('pfTable').innerHTML='<table><tr><th>Sản phẩm</th><th style="width:190px">Vai trò</th></tr>'+pf.map((x,i)=>`<tr><td><input type="text" value="${esc(x.n)}" placeholder="Sản phẩm ${i+1}" data-i="${i}" data-f="n"></td><td><select data-i="${i}" data-f="r">${roles.map(r=>`<option ${r===x.r?'selected':''}>${r}</option>`).join('')}</select></td></tr>`).join('')+'</table>';pfOut()}
+function pfOut(){const c={};roles.slice(1).forEach(r=>c[r]=0);let tot=0;pf.forEach(x=>{if(x.r){c[x.r]++;tot++}});
+ const is=[];if(!tot){$('pfOut').className='res';$('pfOut').innerHTML='Chọn vai trò cho sản phẩm để xem đánh giá.';return}
+ if(!c["Chủ lực"])is.push('Chưa có sản phẩm <b>chủ lực</b>: shop thiếu nguồn doanh thu ổn định.');
+ if(!c["Đầu phễu"])is.push('Chưa có sản phẩm <b>đầu phễu</b>: khó kéo khách mới vào shop.');
+ if(!c["Cuối phễu"]&&!c["Đặc trưng"])is.push('Chưa có sản phẩm <b>đặc trưng hoặc cuối phễu</b>: chưa có chỗ lãi cao.');
+ if(tot>=3&&c["Theo xu hướng"]/tot>0.5)is.push('Hơn một nửa là sản phẩm <b>theo xu hướng</b>: rủi ro cao vì thời gian bán ngắn.');
+ if(tot>=3&&roles.slice(1).some(r=>c[r]===tot))is.push('Toàn bộ sản phẩm cùng một vai trò: nên đa dạng hơn.');
+ $('pfOut').className='res'+(is.length?'':' ok');
+ $('pfOut').innerHTML='<b>Số lượng:</b> '+roles.slice(1).map(r=>`${r} ${c[r]}`).join(' · ')+'<br>'+(is.length?'<ul style="margin:6px 0 0;padding-left:18px">'+is.map(i=>'<li>'+i+'</li>').join('')+'</ul>':'<b>Cơ cấu khá cân đối</b> theo các gợi ý của khóa.')}
+$('pfTable').addEventListener('input',e=>{if(e.target.dataset.f==='n'){pf[+e.target.dataset.i].n=e.target.value;store.set('shopee_c4_pf',JSON.stringify(pf))}});
+$('pfTable').addEventListener('change',e=>{if(e.target.dataset.f==='r'){pf[+e.target.dataset.i].r=e.target.value;store.set('shopee_c4_pf',JSON.stringify(pf));pfOut()}});
+pfDraw();
+route();
+</script>
+</body>
+</html>

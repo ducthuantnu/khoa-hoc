@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopee từ 0 đến đơn đầu tiên – Chương 1</title>
+<style>
+:root{--accent:#2563EB;--soft:#EEF3FF;--ink:#0D1B33;--mute:#49596E;--line:#E7EAEF;--bg:#FAF9F6;--blue:#1B2C48}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:12px 24px;display:flex;align-items:center;gap:12px}
+header b{font-size:16px}
+header span.tag{background:var(--soft);color:var(--accent);font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.layout{display:grid;grid-template-columns:300px 1fr;max-width:1240px;margin:0 auto}
+aside{padding:24px 16px 48px 24px;position:sticky;top:53px;align-self:start;max-height:calc(100vh - 53px);overflow:auto}
+aside h4{margin:18px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+aside a{display:block;padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.4}
+aside a:hover{background:#EEF3FF}
+aside a.on{background:var(--soft);color:var(--accent);font-weight:700}
+aside .soon{padding:6px 12px;font-size:13px;color:#999}
+main{padding:32px 24px 80px;min-width:0}
+article{display:none;max-width:740px;background:#fff;border-radius:16px;padding:36px 44px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+article.on{display:block}
+.eyebrow{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:30px;line-height:1.25;margin:6px 0 8px}
+.meta{color:var(--mute);font-size:13px;margin-bottom:20px}
+h2{font-size:21px;margin:34px 0 8px;padding-top:6px}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 14px}
+ol,ul{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+.goal{background:var(--soft);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:0 0 22px}
+.callout{background:#EEF3FF;border-left:4px solid var(--blue);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.warn{background:#fff4f4;border-left:4px solid #c92a2a;padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.fill{background:#fff9db;border:1.5px dashed #e0b400;padding:12px 16px;border-radius:10px;margin:16px 0;font-size:15px}
+.fill b{color:#8a6d00}
+.chk{display:inline-block;background:#fff3bf;color:#7a5b00;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;margin-left:4px;vertical-align:1px}
+figure{margin:22px 0;padding:0}
+figure svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px;text-align:center}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#F4F7FC}
+.hw{border:2px solid var(--accent);border-radius:14px;padding:16px 20px;margin:30px 0 10px}
+.hw h3{margin:0 0 8px;color:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.nav a{border:1px solid var(--line);border-radius:10px;padding:10px 16px;text-decoration:none;color:var(--ink);font-size:14px;background:#F4F7FC}
+.nav a:hover{border-color:var(--accent)}
+.day{border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:6px 16px 10px}
+.day h3{margin:10px 0 4px}
+.day label{display:block;margin:4px 0;cursor:pointer;font-size:15px}
+.day input{margin-right:8px;transform:scale(1.15)}
+.score{display:grid;grid-template-columns:1fr 120px 36px;gap:6px 12px;align-items:center;margin:12px 0}
+.score div.q{font-size:14.5px}
+.score div.q b{display:block}
+.score div.q small{color:var(--mute)}
+.score input[type=range]{width:100%}
+.score .v{font-weight:700;text-align:center;color:var(--accent)}
+.result{background:var(--soft);border-radius:12px;padding:12px 16px;margin:8px 0 16px;font-size:15px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;padding:12px 16px}article{padding:22px 18px}h1{font-size:25px}.score{grid-template-columns:1fr 90px 30px}}
+text{font-family:Inter,"Segoe UI",-apple-system,Arial,sans-serif}
+</style>
+<style>@media(max-width:600px){main{min-width:0;overflow-wrap:anywhere}main input,main select,main textarea,main pre{max-width:100%;min-width:0}main table{display:block;overflow-x:auto}main .tool{overflow-x:auto}}</style></head>
+<body>
+<header><a href="index.html" style="color:inherit;text-decoration:none"><b>← Shopee từ 0 đến đơn đầu tiên</b></a><span class="tag">Chương 1</span></header>
+<div class="layout">
+<aside id="side"></aside>
+<main>
+
+<!-- ============ BÀI 1.1 ============ -->
+<article id="a1">
+  <div class="eyebrow">Chương 1 · Bài 1</div>
+  <h1>Cách học khóa này để ra kết quả</h1>
+  <div class="meta">Bài đọc · khoảng 4 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> biết học theo thứ tự nào, mỗi buổi làm gì, và không sa vào kiểu xem hết video mà shop vẫn y nguyên.</div>
+
+  <p>Khóa này không để xem cho vui. Mỗi bài có một việc phải làm ngay trên shop của bạn. Học xong bài mà chưa làm thì coi như chưa học.</p>
+
+  <h2>Ba nguyên tắc học</h2>
+  <figure>
+    <svg id="figLoop" viewBox="0 0 720 250" role="img" aria-label="Vòng học: xem một bài, làm một việc, ghi số liệu, rồi lặp lại"></svg>
+    <figcaption>Hình 1. Vòng học của khóa: xem → làm → ghi số → bài kế tiếp</figcaption>
+  </figure>
+  <ol>
+    <li><b>Xem một bài, làm một việc.</b> Xem xong bài nào thì làm bài tập của bài đó rồi mới sang bài kế tiếp.</li>
+    <li><b>Làm trên shop thật.</b> Dùng một sản phẩm thật, một shop thật. Làm trên ví dụ giả thì không học được gì.</li>
+    <li><b>Ghi lại số liệu.</b> Mỗi tuần chụp lại số liệu shop (lượt xem, lượt click, số đơn). Không có số thì không biết mình đang tiến hay lùi.</li>
+  </ol>
+
+  <h2>Chia thời gian thế nào</h2>
+  <p>Mỗi ngày dành khoảng 1–2 giờ: 30 phút xem bài, phần còn lại để làm. Thời gian này chỉ là gợi ý, bạn chỉnh theo quỹ thời gian thật của mình.</p>
+  <ul>
+    <li>Chương 1 đến 3 làm liền trong tuần đầu.</li>
+    <li>Chương 4 trở đi làm song song với việc bán.</li>
+  </ul>
+
+  <h2>Tài liệu đi kèm</h2>
+  <ul>
+    <li><b>Checklist 7 ngày</b> (bài 1.3): tích từng mục, trang này lưu lại tiến độ của bạn trên máy.</li>
+    <li><b>Phiếu chấm điểm shop</b> (bài 1.2): làm hôm nay, làm lại sau 30 ngày để so sánh.</li>
+  </ul>
+
+  <h2>Khi bị kẹt</h2>
+  <p>Ghi rõ bạn kẹt ở bước nào, đã thử gì, màn hình hiện gì (chụp ảnh, che thông tin cá nhân). Hỏi theo cách này thì được trả lời nhanh hơn.</p>
+
+  <div class="callout"><b>Nói thật trước:</b> khóa này không hứa bạn có đơn trong bao nhiêu ngày hay kiếm bao nhiêu tiền. Kết quả phụ thuộc vào sản phẩm, giá, nguồn hàng và việc bạn có làm đủ các bước hay không.</div>
+
+  <div class="hw"><h3>Bài tập 1.1</h3>
+    <ol><li>Viết ra mục tiêu 30 ngày đầu bằng số cụ thể: đăng bao nhiêu sản phẩm, có bao nhiêu đơn thật, doanh thu mong muốn.</li>
+    <li>Chọn một khung giờ cố định mỗi ngày để học và làm.</li></ol></div>
+  <div class="nav"><span></span><a href="#a2">Bài sau: Bản đồ bán hàng Shopee →</a></div>
+</article>
+
+<!-- ============ BÀI 1.2 ============ -->
+<article id="a2">
+  <div class="eyebrow">Chương 1 · Bài 2</div>
+  <h1>Bản đồ bán hàng Shopee: 8 khối việc và tự chấm điểm shop</h1>
+  <div class="meta">Bài đọc + phiếu chấm điểm tương tác · khoảng 10 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> nhìn được toàn cảnh một shop Shopee gồm những phần nào, biết shop mình yếu ở đâu để làm đúng thứ tự.</div>
+
+  <p>Nhiều người mới bán chạy thẳng vào quảng cáo, hoặc chỉ lo giảm giá, trong khi shop còn thiếu những phần nền. Giống xây nhà: móng yếu thì tầng trên không đứng vững.</p>
+  <p>Khóa chia việc bán Shopee thành <b>8 khối</b>. Đây là cách chia của riêng khóa này để dễ nhớ, không phải phân loại chính thức của Shopee.</p>
+
+  <figure>
+    <svg id="figMap" viewBox="0 0 960 400" role="img" aria-label="Bản đồ 8 khối bán hàng Shopee"></svg>
+    <figcaption>Hình 2. Bản đồ 8 khối. Cam: phần nền (khối 1–4). Xanh: phần tăng trưởng (khối 5–8)</figcaption>
+  </figure>
+
+  <table>
+    <tr><th>#</th><th>Khối việc</th><th>Trả lời câu hỏi</th><th>Học ở</th></tr>
+    <tr><td>1</td><td>Chọn ngách và sản phẩm</td><td>Bán gì, cho ai, lãi bao nhiêu?</td><td>Chương 2</td></tr>
+    <tr><td>2</td><td>Thiết lập shop</td><td>Shop đã đủ thông tin, đúng quy định chưa?</td><td>Chương 3</td></tr>
+    <tr><td>3</td><td>Đăng sản phẩm</td><td>Sản phẩm đã đăng đủ và chuẩn chưa?</td><td>Chương 4</td></tr>
+    <tr><td>4</td><td>Tìm kiếm (SEO)</td><td>Khách gõ từ khóa thì có thấy mình không?</td><td>Chương 4</td></tr>
+    <tr><td>5</td><td>Hình ảnh</td><td>Ảnh có khiến khách bấm vào không?</td><td>Chương 4</td></tr>
+    <tr><td>6</td><td>Đơn đầu tiên và khuyến mãi</td><td>Có đơn thật đầu tiên bằng cách nào?</td><td>Chương 5</td></tr>
+    <tr><td>7</td><td>Đánh giá và chăm khách</td><td>Khách mua xong có hài lòng, có mua lại không?</td><td>Chương 6</td></tr>
+    <tr><td>8</td><td>Quảng cáo và vận hành</td><td>Mỗi ngày làm gì, đo gì, chạy quảng cáo ra sao?</td><td>Chương 7</td></tr>
+  </table>
+
+  <h2>Cách đọc bản đồ</h2>
+  <p>Đi từ khối 1 xuống khối 8. Khối trên chưa ổn thì đừng dồn tiền vào khối dưới. Ví dụ: ảnh chưa đẹp, tiêu đề chưa chuẩn mà đã chạy quảng cáo thì tiền quảng cáo chủ yếu đưa khách đến một trang chưa đủ sức bán.</p>
+
+  <h2>Tự chấm điểm shop</h2>
+  <p>Chấm mỗi khối từ 0 đến 10. 0 là chưa làm gì, 10 là làm tốt và có số liệu chứng minh. Kéo thanh trượt bên dưới, biểu đồ tự vẽ lại. Chấm điểm không phải để tự chê mình mà để chọn đúng việc làm trước.</p>
+
+  <div id="scoreBox"></div>
+  <div class="result" id="scoreResult"></div>
+  <figure>
+    <svg id="figRadar" viewBox="0 0 960 560" role="img" aria-label="Biểu đồ mạng nhện chấm điểm shop"></svg>
+    <figcaption>Hình 3. Biểu đồ chấm điểm của bạn. Vòng đỏ là khối thấp nhất, làm trước</figcaption>
+  </figure>
+
+  <h3>Cách đọc kết quả</h3>
+  <ul>
+    <li>Khối nào thấp nhất thì làm trước.</li>
+    <li>Tổng điểm dưới khoảng 40/80: ưu tiên làm hết chương 2 đến 4 trước khi tính quảng cáo. Mốc này là gợi ý của khóa, không phải quy định của Shopee.</li>
+    <li>Làm lại phiếu sau 30 ngày để so sánh.</li>
+  </ul>
+  <h2>Soi shop nhanh bằng 6 tiêu chí</h2>
+  <p>Ngoài phiếu 8 khối, có thể dùng bảng soi nhanh 6 tiêu chí khi xem một shop (của bạn hoặc của đối thủ). Bảng này lấy ý từ bảng "Đánh giá Shop" mình dùng.</p>
+  <table>
+    <tr><th>#</th><th>Tiêu chí</th><th>Hỏi gì</th><th>Học ở</th></tr>
+    <tr><td>1</td><td>Trang trí shop</td><td>Hình ảnh và thông tin có nhất quán, tận dụng hết chưa?</td><td><a href="chuong-3.html#c1">Bài 3.1</a>, <a href="chuong-4.html#d3">4.3</a></td></tr>
+    <tr><td>2</td><td>Chọn sản phẩm hấp dẫn</td><td>Có đủ vai trò: chủ lực, theo mùa, đầu phễu, xu hướng, đặc trưng, cuối phễu?</td><td><a href="chuong-4.html#d7">Bài 4.7</a></td></tr>
+    <tr><td>3</td><td>Đăng bán thu hút</td><td>Tên, mô tả, ảnh, video đã chuẩn chưa?</td><td><a href="chuong-4.html#d1">Bài 4.1</a> đến 4.5</td></tr>
+    <tr><td>4</td><td>Định giá hợp lý</td><td>Giá theo thị trường, có combo, có tính lãi, không tăng giá gốc để giảm ảo?</td><td><a href="chuong-2.html#b3">Bài 2.3</a>, <a href="chuong-5.html#e1">5.2</a></td></tr>
+    <tr><td>5</td><td>Chăm sóc khách</td><td>Quy trình xử lý đơn, hỗ trợ, mã giảm giá, quà tặng?</td><td>Chương 6</td></tr>
+    <tr><td>6</td><td>Công cụ marketing</td><td>Đã dùng công cụ miễn phí (voucher, freeship, chương trình, Live, Flash Sale) trước khi trả phí chưa?</td><td>Chương 5, 7</td></tr>
+  </table>
+
+  <div class="hw"><h3>Bài tập 1.2</h3>
+    <ol><li>Làm phiếu chấm điểm cho shop của bạn (chưa có shop thì chấm theo kế hoạch dự kiến).</li>
+    <li>Khoanh khối thấp nhất và ghi ra 3 việc cụ thể sẽ làm trong tuần này.</li></ol></div>
+  <div class="nav"><a href="#a1">← Bài trước</a><a href="#a3">Bài sau: Lịch 7 ngày →</a></div>
+</article>
+
+<!-- ============ BÀI 1.3 ============ -->
+<article id="a3">
+  <div class="eyebrow">Chương 1 · Bài 3</div>
+  <h1>Quy trình 7 ngày để đi tới đơn đầu tiên</h1>
+  <div class="meta">Bài đọc + checklist tích được · khoảng 8 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> có lịch làm việc từng ngày trong tuần đầu, biết mỗi ngày kết thúc bằng cái gì.</div>
+
+  <div class="callout"><b>Đọc kỹ:</b> đây là lịch làm việc, <b>không phải lời hứa có đơn sau 7 ngày</b>. Có đơn nhanh hay chậm còn phụ thuộc sản phẩm, giá và lượng khách bạn kéo được. Lịch này giúp bạn làm đủ các bước nền trong tuần đầu, để khi khách đến thì shop đã sẵn sàng.</div>
+
+  <figure>
+    <svg id="figWeek" viewBox="0 0 960 330" role="img" aria-label="Lịch 7 ngày đi tới đơn đầu tiên"></svg>
+    <figcaption>Hình 4. Lịch 7 ngày: mỗi ngày một việc chính, một kết quả cuối ngày</figcaption>
+  </figure>
+
+  <div class="warn"><b>Ngày 7 chỉ mời khách thật có nhu cầu thật tự mua.</b> Không nhờ người đặt đơn ảo hay đơn giả. Việc đó vi phạm chính sách Shopee và có thể bị khóa shop. Nếu sau tuần đầu chưa có đơn: không bơm đơn. Quay lại phiếu chấm điểm ở bài 1.2, xem khối nào thấp để sửa.</div>
+
+  <h2>Checklist 7 ngày</h2>
+  <p>Tích từng mục. Trang này nhớ tiến độ của bạn trên máy đang dùng.</p>
+  <div id="checklist"></div>
+  <div class="result" id="chkResult"></div>
+
+  <div class="hw"><h3>Bài tập 1.3</h3>
+    <ol><li>Điền ngày bắt đầu cho từng ngày trong lịch của bạn.</li>
+    <li>Cuối ngày 7, chụp số liệu shop và ghi lại 3 điều bạn học được.</li></ol></div>
+  <div class="nav"><a href="#a2">← Bài trước</a><a href="chuong-2.html">Chương 2: Chọn ngách →</a></div>
+</article>
+
+<p style="font-size:13px;color:#607490;margin:28px 0">Phí và quy định tra cứu đến tháng 12/2026. Shopee thay đổi thường xuyên, hãy kiểm tra lại trong Kênh Người Bán trước khi áp dụng.</p>
+</main>
+</div>
+
+<script>
+const NS="http://www.w3.org/2000/svg",accent="#2563EB",ink="#0D1B33",soft="#EEF3FF",blue="#1B2C48";
+/* lưu tiến độ trên máy; nếu trình duyệt chặn thì vẫn chạy bình thường, chỉ không nhớ */
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function el(p,n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;p.appendChild(e);return e}
+
+/* ---- sidebar ---- */
+const lessons=[["a1","1.1 Cách học khóa này"],["a2","1.2 Bản đồ bán hàng Shopee"],["a3","1.3 Quy trình 7 ngày"]];
+const soon=[];
+document.getElementById('side').innerHTML='<h4>Chương 1 · Bắt đầu và bản đồ bán hàng</h4>'+lessons.map(l=>`<a href="#${l[0]}" data-id="${l[0]}">${l[1]}</a>`).join('')+'<h4>Các chương khác</h4><a class="done" href="chuong-2.html">2. Chọn ngách, sản phẩm</a><a class="done" href="chuong-3.html">3. Thiết lập shop</a><a class="done" href="chuong-4.html">4. Đăng sản phẩm và SEO</a><a class="done" href="chuong-5.html">5. Có đơn đầu tiên đúng luật</a><a class="done" href="mo-rong.html">Mở rộng: nhiều shop</a><a class="done" href="chuong-6.html">6. Đánh giá, chăm khách</a><a class="done" href="chuong-7.html">7. Quảng cáo, vận hành</a><a class="done" href="chuong-8.html">8. Tư duy kinh doanh, tài chính</a><a class="done" href="chuong-9.html">9. Vận hành bằng agent AI</a>';
+function route(){const id=(location.hash||'#a1').slice(1);document.querySelectorAll('article').forEach(a=>a.classList.toggle('on',a.id===id));document.querySelectorAll('#side a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---- Hình vòng học ---- */
+(function(){const s=document.getElementById('figLoop');
+ const st=[["1","Xem một bài","khoảng 30 phút"],["2","Làm một việc","trên shop thật"],["3","Ghi số liệu","chụp lại mỗi tuần"]];
+ st.forEach((t,i)=>{const x=20+i*240;
+  el(s,'rect',{x,y:50,width:200,height:130,rx:14,fill:soft,stroke:accent,"stroke-width":2});
+  el(s,'circle',{cx:x+100,cy:50,r:20,fill:accent});el(s,'text',{x:x+100,y:57,"text-anchor":"middle","font-size":20,"font-weight":700,fill:"#fff"},t[0]);
+  el(s,'text',{x:x+100,y:108,"text-anchor":"middle","font-size":19,"font-weight":700,fill:ink},t[1]);
+  el(s,'text',{x:x+100,y:136,"text-anchor":"middle","font-size":14,fill:"#555"},t[2]);
+  if(i<2)el(s,'path',{d:`M${x+206} 115 l26 0 m-7 -7 l7 7 l-7 7`,stroke:"#888","stroke-width":2.5,fill:"none"});});
+ el(s,'path',{d:'M620 190 q0 40 -40 40 l-440 0 q-40 0 -40 -40',stroke:accent,"stroke-width":2.5,fill:"none","stroke-dasharray":"6 5"});
+ el(s,'path',{d:'M100 196 l0 -8 m-6 6 l6 -6 l6 6',stroke:accent,"stroke-width":2.5,fill:"none"});
+ el(s,'text',{x:360,y:224,"text-anchor":"middle","font-size":14,fill:accent,"font-weight":700},"Xong mới sang bài kế tiếp");})();
+
+/* ---- Hình bản đồ 8 khối ---- */
+(function(){const s=document.getElementById('figMap');
+ const it=[["Chọn ngách\nvà sản phẩm","Bán gì, lãi bao nhiêu?","Chương 2"],["Thiết lập shop","Đủ thông tin, đúng quy định?","Chương 3"],["Đăng sản phẩm","Đăng đủ và chuẩn chưa?","Chương 4"],["Tìm kiếm (SEO)","Khách gõ có thấy mình?","Chương 4"],["Hình ảnh","Ảnh có khiến khách bấm?","Chương 4"],["Đơn đầu tiên\nvà khuyến mãi","Có đơn thật bằng cách nào?","Chương 5"],["Đánh giá\nvà chăm khách","Khách có hài lòng, mua lại?","Chương 6"],["Quảng cáo\nvà vận hành","Mỗi ngày làm gì, đo gì?","Chương 7"]];
+ const w=210,h=150,gx=30,gy=40,x0=15,y0=20;
+ it.forEach((t,i)=>{const r=Math.floor(i/4),c=i%4,x=x0+c*(w+gx),y=y0+r*(h+gy),col=i<4?accent:blue;
+  el(s,'rect',{x,y,width:w,height:h,rx:14,fill:i<4?soft:"#F4F7FC",stroke:col,"stroke-width":2});
+  el(s,'circle',{cx:x+30,cy:y+32,r:18,fill:col});el(s,'text',{x:x+30,y:y+38,"text-anchor":"middle","font-size":18,"font-weight":700,fill:"#fff"},i+1);
+  t[0].split("\n").forEach((l,j)=>el(s,'text',{x:x+58,y:y+30+j*20,"font-size":16,"font-weight":700,fill:ink},l));
+  el(s,'text',{x:x+16,y:y+95,"font-size":13,fill:"#444"},t[1]);
+  el(s,'text',{x:x+16,y:y+128,"font-size":12,"font-weight":700,fill:col},"Học ở "+t[2].toLowerCase());
+  if(c<3)el(s,'path',{d:`M${x+w+4} ${y+h/2} l${gx-8} 0 m-6 -6 l6 6 l-6 6`,stroke:"#888","stroke-width":2,fill:"none"});});
+ const ax=x0+3*(w+gx)+w/2,ay=y0+h+4;
+ el(s,'path',{d:`M${ax} ${ay} l0 8 l-${3*(w+gx)} 0 l0 ${gy-20} m-6 -6 l6 6 l6 -6`,stroke:"#888","stroke-width":2,fill:"none"});})();
+
+/* ---- Hình lịch 7 ngày ---- */
+(function(){const s=document.getElementById('figWeek');
+ const d=[["Ngày 1","Chọn sản phẩm","Bảng chọn sản phẩm\nvà tính lãi"],["Ngày 2","Thiết lập shop","Shop đủ thông tin\nđể bán"],["Ngày 3","Học đối thủ","Bảng so sánh\n5 đối thủ"],["Ngày 4","Chuẩn bị ảnh\nvà nội dung","Bộ ảnh, tiêu đề,\nmô tả"],["Ngày 5","Đăng sản phẩm","5–10 sản phẩm\nđã đăng chuẩn"],["Ngày 6","Voucher và\ngiảm giá","Khuyến mãi chạy,\nlãi vẫn đúng"],["Ngày 7","Kéo khách thật\nngoài sàn","Số liệu ngày đầu"]];
+ const w=122,gap=12,x0=12,y=70;el(s,'line',{x1:x0,y1:48,x2:948,y2:48,stroke:"#ccc","stroke-width":3});
+ d.forEach((t,i)=>{const x=x0+i*(w+gap);
+  el(s,'circle',{cx:x+w/2,cy:48,r:14,fill:accent});el(s,'text',{x:x+w/2,y:54,"text-anchor":"middle","font-size":15,"font-weight":700,fill:"#fff"},i+1);
+  el(s,'rect',{x,y,width:w,height:230,rx:12,fill:soft,stroke:accent,"stroke-width":1.5});
+  el(s,'text',{x:x+w/2,y:y+26,"text-anchor":"middle","font-size":14,"font-weight":700,fill:accent},t[0]);
+  t[1].split("\n").forEach((l,j)=>el(s,'text',{x:x+w/2,y:y+58+j*20,"text-anchor":"middle","font-size":15,"font-weight":700,fill:ink},l));
+  el(s,'line',{x1:x+14,y1:y+128,x2:x+w-14,y2:y+128,stroke:"#f0b58e"});
+  el(s,'text',{x:x+w/2,y:y+150,"text-anchor":"middle","font-size":11,fill:"#777"},"KẾT QUẢ CUỐI NGÀY");
+  t[2].split("\n").forEach((l,j)=>el(s,'text',{x:x+w/2,y:y+174+j*18,"text-anchor":"middle","font-size":13,fill:"#333"},l));});
+ el(s,'text',{x:480,y:322,"text-anchor":"middle","font-size":12,fill:"#49596E"},"Ngày 7 chỉ mời khách thật có nhu cầu thật. Không đặt đơn ảo.");})();
+
+/* ---- Phiếu chấm điểm + radar ---- */
+const blocks=[["1. Sản phẩm","Đã tính lãi sau phí, ship, hoàn hàng chưa? Biết rõ đối thủ chưa?"],["2. Thiết lập","Đủ thông tin thuế, căn cước, rút tiền, vận chuyển, đổi trả chưa?"],["3. Đăng sản phẩm","Có bao nhiêu sản phẩm? Mỗi cái đủ ảnh, mô tả, thuộc tính chưa?"],["4. SEO","Tiêu đề có từ khóa khách hay gõ chưa?"],["5. Hình ảnh","Ảnh bìa rõ, sáng, nhìn là biết bán gì chưa?"],["6. Đơn và khuyến mãi","Đã có voucher, chương trình giảm giá chưa? Đã có đơn thật chưa?"],["7. Đánh giá, chăm khách","Điểm đánh giá, tốc độ trả lời tin nhắn, tỷ lệ hoàn hàng thế nào?"],["8. Quảng cáo, vận hành","Có lịch việc hằng ngày chưa? Có theo dõi số liệu chưa?"]];
+let scores=JSON.parse(store.get('shopee_scores')||'null')||blocks.map(()=>5);
+const box=document.getElementById('scoreBox');box.className='score';
+blocks.forEach((b,i)=>{
+ box.insertAdjacentHTML('beforeend',`<div class="q"><b>${b[0]}</b><small>${b[1]}</small></div><input type="range" min="0" max="10" step="1" value="${scores[i]}" data-i="${i}"><div class="v" id="v${i}">${scores[i]}</div>`);});
+box.addEventListener('input',e=>{if(e.target.dataset.i===undefined)return;const i=+e.target.dataset.i;scores[i]=+e.target.value;document.getElementById('v'+i).textContent=scores[i];store.set('shopee_scores',JSON.stringify(scores));drawRadar()});
+function drawRadar(){const s=document.getElementById('figRadar');s.innerHTML='';
+ const cx=480,cy=285,R=190,pt=(i,v)=>{const a=(-90+45*i)*Math.PI/180;return[cx+R*v/10*Math.cos(a),cy+R*v/10*Math.sin(a)]};
+ [2,4,6,8,10].forEach(v=>{el(s,'polygon',{points:blocks.map((_,i)=>pt(i,v).join(",")).join(" "),fill:"none",stroke:"#d9d9d9"});el(s,'text',{x:cx+4,y:cy-R*v/10+12,"font-size":10,fill:"#999"},v)});
+ blocks.forEach((b,i)=>{const[x,y]=pt(i,10);el(s,'line',{x1:cx,y1:cy,x2:x,y2:y,stroke:"#d9d9d9"});const[lx,ly]=pt(i,11.9);
+  el(s,'text',{x:lx,y:ly+4,"text-anchor":Math.abs(lx-cx)<10?"middle":(lx>cx?"start":"end"),"font-size":13,"font-weight":600,fill:ink},b[0])});
+ el(s,'polygon',{points:scores.map((v,i)=>pt(i,v).join(",")).join(" "),fill:"rgba(37,99,235,.2)",stroke:accent,"stroke-width":2.5});
+ scores.forEach((v,i)=>{const[x,y]=pt(i,v);el(s,'circle',{cx:x,cy:y,r:5,fill:accent})});
+ const min=Math.min(...scores),mi=scores.indexOf(min),[mx,my]=pt(mi,min);
+ el(s,'circle',{cx:mx,cy:my,r:14,fill:"none",stroke:"#c92a2a","stroke-width":2.5});
+ const tot=scores.reduce((a,b)=>a+b,0);
+ document.getElementById('scoreResult').innerHTML=`<b>Tổng: ${tot}/80.</b> Khối thấp nhất: <b>${blocks[mi][0]}</b> (${min}/10) → làm khối này trước. `+(tot<40?'Tổng dưới 40: nên làm hết chương 2 đến 4 trước khi tính quảng cáo.':'Nền đã tương đối ổn, xem tiếp các khối thấp nhất.');}
+drawRadar();
+
+/* ---- Checklist ---- */
+const days=[["Ngày 1 · Chọn sản phẩm",["Liệt kê 5–10 sản phẩm ứng viên","Tính giá vốn, phí sàn, ship, lãi dự kiến từng sản phẩm","Chọn 3–5 sản phẩm đăng đầu tiên"]],["Ngày 2 · Thiết lập shop",["Hoàn thiện hồ sơ shop (tên, ảnh đại diện, mô tả)","Khai báo thuế, căn cước theo quy định hiện hành","Liên kết tài khoản nhận tiền","Bật vận chuyển, đặt thời gian chuẩn bị hàng","Viết chính sách đổi trả"]],["Ngày 3 · Học đối thủ",["Phân tích 5 đối thủ vào bảng so sánh","Ghi 3 điểm đối thủ làm tốt và 3 điểm mình làm khác được"]],["Ngày 4 · Chuẩn bị ảnh và nội dung",["Ảnh bìa và ảnh phụ cho từng sản phẩm (ảnh của mình)","Tiêu đề và mô tả từng sản phẩm"]],["Ngày 5 · Đăng sản phẩm",["Đăng sản phẩm","Kiểm tra từng sản phẩm: ảnh, tiêu đề, mô tả, giá, biến thể, vận chuyển"]],["Ngày 6 · Voucher và giảm giá",["Tạo voucher shop","Tạo chương trình giảm giá, kiểm tra lại lãi sau giảm","Xem trước giao diện trên điện thoại"]],["Ngày 7 · Kéo khách thật",["Liệt kê nguồn khách thật có thể tiếp cận","Gửi lời mời mua cho khách thật có nhu cầu","Ghi số liệu: lượt xem, lượt click, số đơn"]]];
+let done=JSON.parse(store.get('shopee_chk')||'{}');
+const cl=document.getElementById('checklist');
+cl.innerHTML=days.map((d,i)=>`<div class="day"><h3>${d[0]}</h3>`+d[1].map((t,j)=>`<label><input type="checkbox" data-k="${i}-${j}" ${done[i+'-'+j]?'checked':''}>${t.replace('[KIỂM TRA]','')}</label>`).join('')+'</div>').join('');
+function chkUpdate(){const total=days.reduce((a,d)=>a+d[1].length,0),n=Object.values(done).filter(Boolean).length;document.getElementById('chkResult').innerHTML=`Đã xong <b>${n}/${total}</b> mục.`}
+cl.addEventListener('change',e=>{done[e.target.dataset.k]=e.target.checked;store.set('shopee_chk',JSON.stringify(done));chkUpdate()});
+chkUpdate();route();
+</script>
+</body>
+</html>

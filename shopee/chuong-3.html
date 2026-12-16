@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopee từ 0 đến đơn đầu tiên – Chương 3</title>
+<style>
+:root{--accent:#2563EB;--soft:#EEF3FF;--ink:#0D1B33;--mute:#49596E;--line:#E7EAEF;--bg:#FAF9F6;--blue:#1B2C48}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:12px 24px;display:flex;align-items:center;gap:12px}
+header span.tag{background:var(--soft);color:var(--accent);font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.layout{display:grid;grid-template-columns:300px 1fr;max-width:1240px;margin:0 auto}
+aside{padding:24px 16px 48px 24px;position:sticky;top:53px;align-self:start;max-height:calc(100vh - 53px);overflow:auto}
+aside h4{margin:18px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+aside a{display:block;padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.4}
+aside a:hover{background:#EEF3FF}
+aside a.on{background:var(--soft);color:var(--accent);font-weight:700}
+aside a.done{color:var(--mute)}
+aside .soon{padding:6px 12px;font-size:13px;color:#999}
+main{padding:32px 24px 80px;min-width:0}
+article{display:none;max-width:800px;background:#fff;border-radius:16px;padding:36px 44px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+article.on{display:block}
+.eyebrow{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:30px;line-height:1.25;margin:6px 0 8px}
+.meta{color:var(--mute);font-size:13px;margin-bottom:20px}
+h2{font-size:21px;margin:34px 0 8px}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 14px}
+ol,ul{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+.goal{background:var(--soft);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:0 0 22px}
+.callout{background:#EEF3FF;border-left:4px solid var(--blue);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.warn{background:#fff4f4;border-left:4px solid #c92a2a;padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.fill{background:#fff9db;border:1.5px dashed #e0b400;padding:12px 16px;border-radius:10px;margin:16px 0;font-size:15px}
+.fill b{color:#8a6d00}
+.chk{display:inline-block;background:#fff3bf;color:#7a5b00;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;margin-left:4px;vertical-align:1px}
+figure{margin:22px 0;padding:0}
+figure svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px;text-align:center}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#F4F7FC}
+.hw{border:2px solid var(--accent);border-radius:14px;padding:16px 20px;margin:30px 0 10px}
+.hw h3{margin:0 0 8px;color:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.nav a{border:1px solid var(--line);border-radius:10px;padding:10px 16px;text-decoration:none;color:var(--ink);font-size:14px;background:#F4F7FC}
+.nav a:hover{border-color:var(--accent)}
+.tool{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;background:#FAFBFE}
+.tool h3{margin:0 0 8px}
+.tool label.c{display:block;margin:5px 0;cursor:pointer;font-size:15px}
+.tool label.c input{margin-right:8px;transform:scale(1.15)}
+.tool input[type=text],.tool input[type=number],.tool select,.tool textarea{width:100%;padding:6px 8px;border:1px solid #D3E1FF;border-radius:7px;font:inherit;font-size:14px;background:#fff}
+.bar{height:10px;border-radius:99px;background:#eee;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.res{background:var(--soft);border-radius:12px;padding:12px 16px;margin:10px 0;font-size:15px}
+.res.bad{background:#fff4f4}
+.res.ok{background:#eaf6ec}
+.form{display:grid;grid-template-columns:1fr 170px;gap:6px 12px;align-items:center}
+.form label{font-size:14.5px}
+.form small{display:block;color:var(--mute);font-size:12.5px}
+pre.out{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;font-size:14.5px;margin:10px 0}
+button.b{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;padding:12px 16px}article{padding:22px 18px}h1{font-size:25px}.form{grid-template-columns:1fr}}
+text{font-family:Inter,"Segoe UI",-apple-system,Arial,sans-serif}
+.aib{background:#F1F4FA;border:1.5px solid #1B2C48;border-radius:12px;padding:14px 16px;margin:18px 0}.aib h3{margin:0 0 6px;color:#1B2C48}.aib pre{white-space:pre-wrap;background:#fff;border:1px solid #D3E1FF;border-radius:8px;padding:10px;font:13px/1.5 Inter,sans-serif;margin:8px 0}.aib .b3{font-size:14px;margin:4px 0}.aib button{background:#1B2C48;color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit;font-size:14px}</style>
+<style>@media(max-width:600px){main{min-width:0;overflow-wrap:anywhere}main input,main select,main textarea,main pre{max-width:100%;min-width:0}main table{display:block;overflow-x:auto}main .tool{overflow-x:auto}}</style></head>
+<body>
+<header><a href="index.html" style="color:inherit;text-decoration:none"><b>← Shopee từ 0 đến đơn đầu tiên</b></a><span class="tag">Chương 3</span></header>
+<div class="layout">
+<aside id="side"></aside>
+<main>
+
+<!-- ============ BÀI 3.1 ============ -->
+<article id="c1">
+  <div class="eyebrow">Chương 3 · Bài 1</div>
+  <h1>Tạo tài khoản và hồ sơ shop</h1>
+  <div class="meta">Bài đọc + checklist hồ sơ · khoảng 8 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> có tài khoản người bán và một hồ sơ shop đầy đủ, nhìn chuyên nghiệp, đúng quy định.</div>
+
+  <p>Hồ sơ shop là thứ khách nhìn thấy đầu tiên, trước cả sản phẩm. Nó cũng là nơi Shopee xác minh bạn là ai. Làm đúng ngay từ đầu để khỏi phải sửa, và để tránh rắc rối về sau.</p>
+
+  <h2>Trước khi đăng ký: chuẩn bị gì</h2>
+  <ul>
+    <li>Một số điện thoại chính chủ và một email bạn dùng lâu dài, có thể nhận mã xác nhận.</li>
+    <li>Giấy tờ định danh của chính bạn hoặc của đơn vị kinh doanh (xem bài 3.2).</li>
+    <li>Tên shop dự kiến (xem bên dưới), logo hoặc ảnh đại diện.</li>
+    <li>Địa chỉ lấy hàng thật mà đơn vị vận chuyển tới được.</li>
+  </ul>
+  <div class="warn"><b>Một shop, làm cho chuẩn.</b> Khóa này dạy xây một shop làm đúng quy định, không dạy tạo nhiều tài khoản bằng nhiều sim để lách luật. Việc đó dễ bị khóa tài khoản, mất thứ hạng, mất tiền đang giữ. Số tài khoản và shop mỗi người được phép có theo quy định của Shopee.</div>
+
+  <h2>Các phần của một hồ sơ shop</h2>
+  <figure>
+    <svg id="figShop" viewBox="0 0 760 360" role="img" aria-label="Sơ đồ các phần trong hồ sơ shop"></svg>
+    <figcaption>Hình 1. Các phần khách nhìn thấy ở trang shop. Mục tên cụ thể trên giao diện có thể khác</figcaption>
+  </figure>
+  <table>
+    <tr><th>Phần</th><th>Làm thế nào cho tốt</th></tr>
+    <tr><td><b>Tên shop</b></td><td>Ngắn, dễ đọc, dễ nhớ, gợi ra ngành hàng. Tránh chữ khó gõ. Không dùng tên thương hiệu của người khác nếu bạn không có quyền. Theo hướng dẫn SEO của Shopee, tên shop không quá 30 ký tự (tính cả khoảng trắng), cách viết mô tả shop ở <a href="chuong-4.html#d3">bài 4.3</a>. Tên có thể có quy tắc và giới hạn đổi, xem lại ở bài 3.4.</td></tr>
+    <tr><td><b>Ảnh đại diện</b></td><td>Logo hoặc hình sản phẩm đặc trưng, rõ khi thu nhỏ trên điện thoại.</td></tr>
+    <tr><td><b>Ảnh bìa</b></td><td>Một thông điệp: bán gì, ưu điểm chính. Ảnh của chính bạn.</td></tr>
+    <tr><td><b>Mô tả shop</b></td><td>2–4 câu: bán gì, cho ai, cam kết gì (giao nhanh, đổi trả…). Chỉ ghi điều bạn làm được thật.</td></tr>
+    <tr><td><b>Địa chỉ lấy hàng</b></td><td>Chính xác, có người nhận hàng của đơn vị vận chuyển.</td></tr>
+  </table>
+  <div class="callout"><b>Chỉ hứa điều làm được.</b> Ghi "giao trong 24 giờ" mà thực tế 3 ngày thì khách đánh giá thấp, bạn bị trừ điểm. Hứa ít hơn một chút và giao đúng thì tốt hơn.</div>
+
+  <div class="tool">
+    <h3>Checklist hồ sơ shop</h3>
+    <div id="ck1"></div><div class="bar"><i id="ck1bar"></i></div><div id="ck1out" style="font-size:14px"></div>
+  </div>
+  <!--ai-c1-->
+  <div class="aib"><h3>Làm với AI: chọn tên và mô tả shop</h3>
+  <p class="b3"><b>AI làm:</b> đề xuất 10 tên shop (tối đa 30 ký tự), soạn mô tả shop, lập checklist chuẩn bị hồ sơ.</p><p class="b3"><b>Bạn tự kiểm:</b> tên không chứa tên Shopee, "official store", thương hiệu người khác (Shopee ghi vi phạm đặt tên là 2 điểm phạt). Giấy tờ, thuế, OTP: tự khai trong Kênh Người Bán.</p><p class="b3"><b>Không giao cho AI:</b> giấy tờ, CCCD, mã số thuế, mật khẩu, mã xác nhận: tuyệt đối không đưa cho AI.</p>
+  <pre>Hãy đề xuất 10 tên shop Shopee cho shop bán [loại sản phẩm], khách là [nhóm khách]. Mỗi tên tối đa 30 ký tự, dễ đọc, dễ nhớ, không chứa chữ "Shopee", "official", "flagship", không dùng tên thương hiệu có sẵn, không từ thô tục.
+Sau đó viết mô tả shop 400-500 chữ, giọng [thân thiện/chuyên nghiệp], nêu: shop bán gì, khu vực giao hàng, cam kết thật (chỉ viết điều tôi cung cấp: [liệt kê]).</pre><button onclick="var t=this.previousElementSibling.textContent;var b=this;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Đã sao chép'},function(){b.textContent='Trình duyệt chặn sao chép, bạn bôi đen và copy tay'})">Sao chép prompt</button>
+  <p class="b3" style="color:#607490;margin-top:8px">Dán vào công cụ AI bạn đang dùng (Claude, ChatGPT...), thay phần trong [ ]. Không dán mật khẩu, mã OTP, ảnh giấy tờ.</p></div>
+
+  <div class="hw"><h3>Bài tập 3.1</h3>
+    <ol><li>Hoàn tất tài khoản người bán và điền đủ các mục trong checklist.</li>
+    <li>Chụp trang shop nhìn trên điện thoại, ghi 3 điểm bạn muốn cải thiện.</li></ol></div>
+  <div class="nav"><a href="chuong-2.html#b3">← Chương 2: Nhập hàng và tính giá</a><a href="#c2">Bài sau: Thuế, căn cước, rút tiền →</a></div>
+</article>
+
+<!-- ============ BÀI 3.2 ============ -->
+<article id="c2">
+  <div class="eyebrow">Chương 3 · Bài 2</div>
+  <h1>Thông tin thuế, căn cước và nhận tiền</h1>
+  <div class="meta">Bài đọc + checklist giấy tờ · khoảng 10 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> khai báo đủ thông tin định danh và thuế, liên kết đúng tài khoản nhận tiền, hiểu tiền từ đơn hàng về tay bạn theo đường nào.</div>
+
+  <p>Đây là phần nhiều người ngại vì sợ rắc rối giấy tờ. Làm sớm và làm đúng sẽ rút gọn mọi việc về sau, và giúp bạn nhận tiền không bị chậm.</p>
+
+  <h2>Tiền đi theo đường nào</h2>
+  <figure>
+    <svg id="figMoney" viewBox="0 0 760 240" role="img" aria-label="Dòng tiền từ khách đến tài khoản ngân hàng của người bán"></svg>
+    <figcaption>Hình 2. Dòng tiền thông thường của một đơn. Thời điểm tiền về ví tùy quy định của sàn</figcaption>
+  </figure>
+  <p>Nói đơn giản: khách trả tiền cho sàn, sàn giữ lại cho đến khi đơn giao thành công và qua thời gian đối soát, sau đó tiền vào ví người bán, rồi bạn rút về ngân hàng. Vì vậy <b>đơn vừa giao xong thường chưa có tiền ngay</b>. Bạn cần tính dòng tiền (vốn quay vòng) khi nhập hàng.Mốc cụ thể (ngày thứ 4, tối đa 15 ngày, lịch rút, phí rút lần 2) có ở <a href="chuong-8.html#i1">bài 8.1</a>.</p>
+
+  <h2>Thuế: nói thật và cẩn thận</h2>
+  <p>Quy định thuế cho người bán trên sàn đã thay đổi từ 01/07/2025: sàn khấu trừ và nộp thuế thay hộ kinh doanh, cá nhân kinh doanh. Bên dưới là phần Shopee công bố. Mình chưa đọc văn bản thuế gốc nên không nêu thủ tục kê khai hay mức thuế của từng trường hợp riêng.</p>
+  <div class="warn"><b>Không tự suy đoán về thuế.</b> Làm đúng theo thông báo hiện hành của Shopee và cơ quan thuế, kèm ngày cập nhật. Ai có tình huống riêng (có hoặc chưa có hộ kinh doanh, doanh thu cao) thì nên hỏi cơ quan thuế hoặc người làm kế toán.</div>
+  <div class="callout"><b>Điều Shopee đang yêu cầu (bài "[QUAN TRỌNG] Quy định về việc cung cấp Thông tin Thuế và Thông tin Định danh trên Shopee", Học Viện Shopee, 14-10-2026):</b>
+  <ul><li>Mọi người bán phải cập nhật thông tin định danh và thông tin thuế. Chưa cập nhật hoặc cập nhật không thành công thì shop có thể bị <b>giới hạn hiển thị hoặc chặn rút tiền</b>.</li>
+  <li>Công dân Việt Nam dùng <b>CCCD 12 số có chip</b>, thông tin là của chính chủ shop. Hộ chiếu dành cho người nước ngoài.</li>
+  <li>Thông tin thuế (tên, địa chỉ, mã số thuế 12 số với cá nhân và hộ kinh doanh) phải <b>trùng khớp</b> với Cổng thông tin Thuế, mã số thuế ở trạng thái "Đang hoạt động".</li>
+  <li>Tài khoản ngân hàng phải là của chính người bán.</li>
+  <li>Một giấy tờ định danh, một mã số thuế, một tài khoản ngân hàng chỉ dùng cho <b>tối đa 5 tài khoản Shopee</b>.</li></ul>
+  Mức thuế khấu trừ ở khung phía dưới.</div>
+  <!--tax3-->
+  <div class="callout"><b>Shopee khấu trừ thuế thay người bán từ 01/07/2025</b>
+  <ul><li>Theo Nghị định 117/2025/NĐ-CP, sàn thương mại điện tử <b>khấu trừ, kê khai và nộp thuế thay</b> người bán là <b>hộ kinh doanh, cá nhân kinh doanh</b>. Công ty không áp dụng.</li>
+  <li>Hai loại thuế: GTGT và thu nhập cá nhân. Với cá nhân cư trú tại Việt Nam, <b>hàng hóa: 1% + 0,5% = 1,5%</b> doanh thu tính thuế; dịch vụ (e-voucher...): 5% + 2% = 7%.</li>
+  <li>Doanh thu tính thuế = tiền hàng <b>sau khi trừ khuyến mãi, giảm giá do shop áp dụng</b>. Số thuế tính khi Shopee xác nhận giao dịch thành công và thanh toán cho shop. Đơn hoàn tiền thì Shopee điều chỉnh hoàn trả thuế tương ứng.</li>
+  <li>Khai sai loại hình kinh doanh thì Shopee <b>không hoàn trả</b> số thuế đã khấu trừ, và đổi thông tin sau này không áp dụng hồi tố. Vì vậy khai đúng ngay từ đầu (bài 3.2 ở trên).</li>
+  <li>Shopee khấu trừ <b>không thay</b> nghĩa vụ quyết toán, hoàn thuế (nếu có) và các thuế khác (tiêu thụ đặc biệt, bảo vệ môi trường...) của người bán. Shopee cấp chứng từ khấu trừ theo năm bằng điện tử.</li></ul>
+  <p style="font-size:14px;margin:6px 0 0">Mình không tư vấn thuế cho từng trường hợp. Người có doanh thu lớn, nhiều ngành hàng hoặc đã có hộ kinh doanh nên hỏi kế toán hoặc cơ quan thuế. Cục Thuế có "Sổ tay Thuế điện tử" (hotronnt.gdt.gov.vn/so-tay-thue-dien-tu) do Shopee dẫn trong bài.</p>
+  <p style="font-size:13px;color:#607490;margin:8px 0 0"><b>Nguồn:</b> bài "[QUAN TRỌNG] Shopee thực hiện khấu trừ, kê khai số thuế đã khấu trừ và nộp thuế thay Người bán từ ngày 01.07.2025" (cập nhật 14-01-2026), Học Viện Shopee, tra cứu ngày 15-12-2026.</p></div>
+
+  <h2>Căn cước và tài khoản nhận tiền</h2>
+  <ul>
+    <li><b>Thông tin định danh phải khớp nhau:</b> tên trên giấy tờ, tên chủ tài khoản ngân hàng, tên chủ shop. Lệch tên là nguyên nhân hay gặp nhất khiến xác minh hoặc rút tiền bị chậm.</li>
+    <li><b>Dùng tài khoản ngân hàng đứng tên chính chủ.</b> Không nhờ người khác đứng tên hộ nếu quy định không cho phép.</li>
+    <li><b>Giữ an toàn:</b> không gửi ảnh giấy tờ cho ai ngoài khung khai báo chính thức trong Kênh Người Bán. Người lạ nhắn tin "hỗ trợ xác minh" mà đòi giấy tờ hoặc mã xác nhận là dấu hiệu lừa đảo.</li>
+  </ul>
+  <div class="warn"><b>Không bao giờ</b> gửi mã xác nhận (OTP), mật khẩu hay ảnh giấy tờ cho người nhắn tin tự nhận là nhân viên Shopee. Nếu cần xác minh, tự vào ứng dụng hoặc Kênh Người Bán chính thức.</div>
+
+  <div class="tool">
+    <h3>Checklist giấy tờ và thông tin</h3>
+    <div id="ck2"></div><div class="bar"><i id="ck2bar"></i></div><div id="ck2out" style="font-size:14px"></div>
+  </div>
+
+  <div class="hw"><h3>Bài tập 3.2</h3>
+    <ol><li>Điền đủ thông tin định danh, thuế và tài khoản nhận tiền theo yêu cầu hiện hành.</li>
+    <li>Ghi lại: bao nhiêu ngày từ lúc đơn giao thành công đến lúc tiền có thể rút (khi có đơn đầu tiên). Dùng con số này để tính vốn quay vòng.</li></ol></div>
+  <div class="nav"><a href="#c1">← Bài trước</a><a href="#c3">Bài sau: Vận chuyển và đổi trả →</a></div>
+</article>
+
+<!-- ============ BÀI 3.3 ============ -->
+<article id="c3">
+  <div class="eyebrow">Chương 3 · Bài 3</div>
+  <h1>Cấu hình vận chuyển và chính sách đổi trả</h1>
+  <div class="meta">Bài đọc + công cụ soạn chính sách · khoảng 10 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> bật đúng đơn vị vận chuyển, khai thời gian chuẩn bị hàng thật, và có một bản chính sách đổi trả rõ ràng, không mâu thuẫn với quy định của sàn.</div>
+
+  <p>Giao hàng và đổi trả quyết định trải nghiệm của khách và điểm của shop. Cấu hình đúng giúp bạn ít bị khiếu nại, ít bị trừ điểm.</p>
+
+  <h2>Hành trình một đơn hàng</h2>
+  <figure>
+    <svg id="figOrder" viewBox="0 0 760 230" role="img" aria-label="Hành trình đơn hàng từ lúc khách đặt đến khi hoàn tất"></svg>
+    <figcaption>Hình 3. Đoạn "Chuẩn bị hàng" là phần shop tự quyết, và là phần bạn phải khai báo trung thực</figcaption>
+  </figure>
+
+  <h2>Cấu hình vận chuyển</h2>
+  <ol>
+    <li><b>Bật đơn vị vận chuyển</b> phù hợp với kích thước, trọng lượng sản phẩm. Bật vài đơn vị để khách có lựa chọn, nhưng chỉ bật những đơn vị bạn gửi hàng được thật.</li>
+    <li><b>Khai đúng cân nặng và kích thước</b> từng sản phẩm. Khai sai dẫn đến bị truy thu cước hoặc tranh chấp.</li>
+    <li><b>Địa chỉ lấy hàng và cách giao hàng cho đơn vị vận chuyển</b> (shipper đến lấy hay bạn mang ra bưu cục), chọn theo thực tế mỗi ngày bạn làm được.</li>
+    <li><b>Thời gian chuẩn bị hàng:</b> khai số ngày bạn <i>chắc chắn</i> đóng gói và giao cho đơn vị vận chuyển. Khai dài hơn một chút nhưng giao đúng thì tốt hơn khai ngắn rồi trễ.</li>
+    <li><b>Phí ship khách trả và phần shop chịu:</b> tính vào lãi ở bài 2.3. Chương trình miễn phí vận chuyển nếu tham gia thì phải xem điều kiện và chi phí.</li>
+  </ol>
+  <div class="callout"><b>Gợi ý thực tế:</b> chọn khung giờ cố định mỗi ngày để đóng gói và giao hàng. Làm đều tay một giờ mỗi ngày dễ hơn làm dồn.</div>
+
+  <h2>Chính sách đổi trả</h2>
+  <p>Shopee có quy định về trả hàng hoàn tiền áp dụng cho người mua và người bán. Chính sách của shop bạn <b>không được trái với quy định đó</b>, chỉ nên nói rõ cách bạn xử lý và hỗ trợ khách trong khuôn khổ ấy.</p>
+
+  <div class="tool">
+    <h3>Công cụ: soạn bản chính sách đổi trả cho shop</h3>
+    <div class="form" id="polForm"></div>
+    <pre class="out" id="polOut"></pre>
+    <button class="b" id="polCopy">Sao chép nội dung</button> <span id="polMsg" style="font-size:13px;color:var(--mute)"></span>
+    <p style="font-size:13px;color:var(--mute);margin:10px 0 0">Bản nháp này là mẫu để tham khảo. Anh/chị rà lại cho khớp quy định hiện hành của Shopee và luật tiêu dùng trước khi đăng.</p>
+  </div>
+
+  <div class="hw"><h3>Bài tập 3.3</h3>
+    <ol><li>Bật đơn vị vận chuyển, khai cân nặng, kích thước, thời gian chuẩn bị thật cho 3 sản phẩm đầu tiên.</li>
+    <li>Soạn chính sách đổi trả bằng công cụ trên, chỉnh lại cho khớp quy định và dán vào mô tả shop.</li></ol></div>
+  <div class="nav"><a href="#c2">← Bài trước</a><a href="#c4">Bài sau: Quản lý shop trên máy tính →</a></div>
+</article>
+
+<!-- ============ BÀI 3.4 ============ -->
+<article id="c4">
+  <div class="eyebrow">Chương 3 · Bài 4</div>
+  <h1>Quản lý shop trên máy tính</h1>
+  <div class="meta">Bài đọc + bài tập làm quen · khoảng 8 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> biết các khu vực chính của Kênh Người Bán trên máy tính, làm được việc hằng ngày ở đó nhanh hơn dùng điện thoại.</div>
+
+  <p>Điện thoại tiện để trả lời khách và xử lý nhanh. Máy tính tiện để đăng sản phẩm, sửa hàng loạt, xem số liệu. Một người bán nghiêm túc nên quen cả hai.</p>
+
+  <figure>
+    <svg id="figDesk" viewBox="0 0 760 330" role="img" aria-label="Các khu vực chính của Kênh Người Bán trên máy tính"></svg>
+    <figcaption>Hình 4. Bản đồ các khu vực hay dùng. Tên mục trên giao diện thật có thể khác</figcaption>
+  </figure>
+
+  <table>
+    <tr><th>Khu vực</th><th>Việc hằng ngày</th><th>Học sâu ở</th></tr>
+    <tr><td>Đơn hàng</td><td>Xác nhận đơn, in phiếu, bàn giao vận chuyển, xử lý hủy và hoàn</td><td>Bài 3.3, chương 7</td></tr>
+    <tr><td>Sản phẩm</td><td>Đăng, sửa giá, sửa tồn kho, ẩn hoặc hiện sản phẩm</td><td>Chương 4</td></tr>
+    <tr><td>Marketing</td><td>Voucher, giảm giá, chương trình của sàn</td><td>Chương 5</td></tr>
+    <tr><td>Chăm sóc khách hàng</td><td>Tin nhắn, đánh giá</td><td>Chương 6</td></tr>
+    <tr><td>Dữ liệu</td><td>Lượt xem, lượt click, đơn, doanh thu</td><td>Chương 7</td></tr>
+    <tr><td>Tài chính</td><td>Số dư ví, đối soát, rút tiền</td><td>Bài 3.2</td></tr>
+    <tr><td>Thiết lập shop</td><td>Hồ sơ, vận chuyển, đổi tên, tài khoản</td><td>Bài 3.1 đến 3.3</td></tr>
+  </table>
+
+  <h2>Đổi tên shop và những thiết lập nên cẩn thận</h2>
+  <ul>
+    <li>Tên shop thường có quy định về số lần và thời gian được đổi, và đổi tên có thể ảnh hưởng đến cách khách nhận ra bạn. Đặt tên kỹ từ đầu.</li>
+    <li>Trước khi sửa thông tin tài khoản nhận tiền hoặc định danh, đọc kỹ cảnh báo trên màn hình, vì có thể có thời gian chờ xét duyệt.</li>
+    <li>Mật khẩu và xác thực hai lớp: dùng mật khẩu riêng, bật xác thực nếu có. Không chia sẻ tài khoản chính cho nhiều người, nếu có nhân viên thì dùng cách phân quyền nếu sàn hỗ trợ.</li>
+  </ul>
+
+  <div class="tool">
+    <h3>Bài tập làm quen: tích khi đã tự tìm thấy</h3>
+    <div id="ck4"></div><div class="bar"><i id="ck4bar"></i></div><div id="ck4out" style="font-size:14px"></div>
+  </div>
+
+  <div class="hw"><h3>Bài tập 3.4</h3>
+    <ol><li>Mở Kênh Người Bán trên máy tính, tìm và tích đủ các mục ở bài tập làm quen.</li>
+    <li>Viết 3 việc bạn sẽ làm trên máy tính, 3 việc làm trên điện thoại.</li></ol></div>
+  <div class="nav"><a href="#c3">← Bài trước</a><a href="#c5">Bài sau: Điểm phạt và cảnh báo →</a></div>
+</article>
+
+<!-- ============ BÀI 3.5 ============ -->
+<article id="c5">
+  <div class="eyebrow">Chương 3 · Bài 5</div>
+  <h1>Hiểu điểm phạt và các cảnh báo để giữ shop an toàn</h1>
+  <div class="meta">Bài đọc + bài tự kiểm tra rủi ro · khoảng 10 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> biết nhóm lỗi nào dễ khiến shop bị trừ điểm hoặc hạn chế, có thói quen kiểm tra hằng ngày để phát hiện sớm.</div>
+
+  <p>Shop không bị khóa vì một lỗi nhỏ, mà vì lỗi tích lại và không ai xem. Shopee dùng hệ thống <b>điểm phạt Sao Quả Tạ</b> để đo. Điểm cập nhật vào thứ Hai hàng tuần, xem tại Kênh Người Bán, trang Hiệu Quả Hoạt Động.</p>
+  <h2>Bảng điểm phạt theo Shopee</h2>
+  <table>
+    <tr><th>Lỗi</th><th>Điểm phạt</th></tr>
+    <tr><td>Đơn hàng không thành công (NFR) từ 10%</td><td>1 điểm; từ 10% và từ 30 đơn: 2 điểm; từ 60%: 3–4 điểm</td></tr>
+    <tr><td>Giao hàng trễ (LSR) từ 10%</td><td>1 điểm; từ 10% và từ 30 đơn trễ: 2 điểm</td></tr>
+    <tr><td>Đăng sản phẩm vi phạm (từ khóa, <b>giá ảo</b>, sản phẩm trùng lặp)</td><td>1–2 điểm</td></tr>
+    <tr><td>Đăng sản phẩm cấm, hàng giả/nhái, vi phạm bản quyền</td><td>1–2 điểm</td></tr>
+    <tr><td>Vi phạm đặt tên shop (từ thô tục, chứa tên Shopee, tên "official store"...)</td><td>2 điểm</td></tr>
+    <tr><td>Điều hướng người mua ra ngoài sàn</td><td>2 điểm lần 1; 3 điểm từ lần 3 trở đi</td></tr>
+    <tr><td>Dùng từ khiếm nhã khi chat hoặc trả lời đánh giá; yêu cầu người mua hủy đơn</td><td>2 điểm</td></tr>
+    <tr><td>Địa chỉ trả hàng giả</td><td>2 điểm</td></tr>
+    <tr><td>Giao kiện hàng rỗng lần đầu</td><td>3 điểm</td></tr>
+    <tr><td><b>Buff chỉ số ảo</b></td><td>3–6 điểm mỗi lần tái phạm, có thể bị giới hạn hoặc khóa tài khoản</td></tr>
+    <tr><td>Spam tin nhắn; giả mạo tài khoản bán hàng</td><td>Khóa tài khoản</td></tr>
+  </table>
+  <div class="src"><b>Nguồn:</b> bài "Hệ thống Sao Quả Tạ Shopee là gì? Khi nào Shop tôi sẽ bị phạt điểm Sao Quả Tạ?" trên Học Viện Shopee (banhang.shopee.vn/edu/article/2433), ngày đăng ghi trên trang 11-06-2024, tra cứu ngày 15-12-2026. Mình rút gọn và diễn đạt lại, không phải toàn bộ bảng. Bài còn nhiều lỗi vận hành khác (ví dụ vi phạm PQR từ 21/07/2025, nội dung Live).</div>
+
+  <h2>Các nhóm lỗi thường gặp</h2>
+  <table>
+    <tr><th>Nhóm</th><th>Ví dụ</th><th>Cách phòng</th></tr>
+    <tr><td><b>Giao hàng</b></td><td>Giao trễ, không giao được, khai thời gian chuẩn bị không thật</td><td>Khai thời gian chuẩn bị dư một chút, đóng gói đúng giờ mỗi ngày</td></tr>
+    <tr><td><b>Hủy đơn, hết hàng</b></td><td>Shop hủy vì hết tồn kho hoặc nhầm giá</td><td>Cập nhật tồn kho thường xuyên, kiểm tra giá trước khi chạy khuyến mãi</td></tr>
+    <tr><td><b>Hàng không đúng mô tả</b></td><td>Ảnh khác hàng thật, thiếu phụ kiện, sai mẫu</td><td>Ảnh và mô tả đúng hàng thật, kiểm hàng trước khi gói</td></tr>
+    <tr><td><b>Phản hồi khách</b></td><td>Để tin nhắn chờ quá lâu</td><td>Đặt giờ xem tin nhắn cố định, soạn sẵn câu trả lời hay gặp</td></tr>
+    <tr><td><b>Nội dung và sản phẩm vi phạm</b></td><td>Bán hàng cấm, dùng ảnh người khác, nhồi từ khóa không liên quan</td><td>Kiểm danh mục cấm trước khi nhập hàng (bài 2.1), tự làm ảnh và tiêu đề</td></tr>
+    <tr><td><b>Giá ảo</b></td><td>Tăng giá gốc rồi mới vào khuyến mãi để tỷ lệ giảm trông lớn. Theo tài liệu Shopee, sản phẩm bị xóa và bị tính vào điểm phạt</td><td>Chỉ đổi % khuyến mãi, không đụng giá gốc; nếu đổi giá gốc thì đợi ít nhất 7 ngày. Xem <a href="chuong-5.html#e1">bài 5.2</a></td></tr>
+    <tr><td><b>Gian lận</b></td><td>Đơn ảo, đánh giá giả, buff chỉ số ảo (3–6 điểm mỗi lần tái phạm, có thể khóa tài khoản theo bảng Shopee)</td><td>Không làm. Đây là nhóm rủi ro nặng nhất đối với shop</td></tr>
+  </table>
+  <div class="warn"><b>Đơn ảo và đánh giá giả</b> thuộc nhóm hành vi sàn chủ động rà soát và xử lý. Khóa này không dạy và không khuyến khích. Làm đúng, có đơn thật chậm hơn nhưng giữ được shop lâu dài.Pháp luật cũng có quy định: báo VOV dẫn Nghị định 24/2025/NĐ-CP phạt đến 30 triệu đồng với hành vi lừa dối trong đánh giá sản phẩm.</div>
+
+  <h2>Vòng giữ an toàn: kiểm tra mỗi ngày 10 phút</h2>
+  <figure>
+    <svg id="figSafe" viewBox="0 0 760 220" role="img" aria-label="Vòng kiểm tra an toàn mỗi ngày"></svg>
+    <figcaption>Hình 5. Xem cảnh báo → xử lý ngay → ghi lại nguyên nhân → sửa quy trình</figcaption>
+  </figure>
+
+  <div class="tool">
+    <h3>Tự kiểm tra rủi ro của shop</h3>
+    <p style="font-size:14px;color:var(--mute);margin:0 0 6px">Tích những câu đúng với shop của bạn.</p>
+    <div id="ck5"></div>
+    <div class="res" id="ck5out"></div>
+  </div>
+
+  <div class="hw"><h3>Bài tập 3.5</h3>
+    <ol><li>Mở mục hiệu quả hoạt động hoặc cảnh báo của shop, ghi lại những gì đang hiển thị (nếu có).</li>
+    <li>Viết quy trình kiểm tra 10 phút mỗi sáng của bạn thành 5 gạch đầu dòng.</li></ol></div>
+  <div class="nav"><a href="#c4">← Bài trước</a><a href="chuong-4.html">Chương 4: Đăng sản phẩm và SEO →</a></div>
+</article>
+
+<p style="font-size:13px;color:#607490;margin:28px 0">Phí và quy định tra cứu đến tháng 12/2026. Shopee thay đổi thường xuyên, hãy kiểm tra lại trong Kênh Người Bán trước khi áp dụng.</p>
+</main>
+</div>
+
+<script>
+const NS="http://www.w3.org/2000/svg",accent="#2563EB",ink="#0D1B33",soft="#EEF3FF",blue="#1B2C48";
+function el(p,n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;p.appendChild(e);return e}
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+
+/* sidebar + route */
+const lessons=[["c1","3.1 Tài khoản và hồ sơ shop"],["c2","3.2 Thuế, căn cước, nhận tiền"],["c3","3.3 Vận chuyển và đổi trả"],["c4","3.4 Quản lý shop trên máy tính"],["c5","3.5 Điểm phạt và cảnh báo"]];
+const soon=[];
+document.getElementById('side').innerHTML='<h4>Chương 1, 2</h4><a class="done" href="chuong-1.html">← Chương 1: Bắt đầu</a><a class="done" href="chuong-2.html">← Chương 2: Chọn ngách, sản phẩm</a><h4>Chương 3 · Thiết lập shop</h4>'+lessons.map(l=>`<a href="#${l[0]}" data-id="${l[0]}">${l[1]}</a>`).join('')+'<h4>Các chương sau</h4><a class="done" href="chuong-4.html">4. Đăng sản phẩm và SEO</a><a class="done" href="chuong-5.html">5. Có đơn đầu tiên đúng luật</a><a class="done" href="mo-rong.html">Mở rộng: nhiều shop</a><a class="done" href="chuong-6.html">6. Đánh giá, chăm khách</a><a class="done" href="chuong-7.html">7. Quảng cáo, vận hành</a><a class="done" href="chuong-8.html">8. Tư duy kinh doanh, tài chính</a><a class="done" href="chuong-9.html">9. Vận hành bằng agent AI</a>';
+function route(){const id=(location.hash||'#c1').slice(1);document.querySelectorAll('article').forEach(a=>a.classList.toggle('on',a.id===id));document.querySelectorAll('#side a[data-id]').forEach(a=>a.classList.toggle('on',a.dataset.id===id));window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* checklist helper */
+function checklist(id,key,items,onChange){
+ const box=document.getElementById(id);let st=JSON.parse(store.get(key)||'{}');
+ box.innerHTML=items.map((t,i)=>`<label class="c"><input type="checkbox" data-i="${i}" ${st[i]?'checked':''}>${t.replace('[KIỂM TRA]','')}</label>`).join('');
+ function upd(){const n=items.filter((_,i)=>st[i]).length;const bar=document.getElementById(id+'bar'),out=document.getElementById(id+'out');
+  if(bar)bar.style.width=(n/items.length*100)+'%';if(out)out.innerHTML=`Đã xong <b>${n}/${items.length}</b> mục.`;if(onChange)onChange(st,n)}
+ box.addEventListener('change',e=>{st[e.target.dataset.i]=e.target.checked;store.set(key,JSON.stringify(st));upd()});upd()}
+
+checklist('ck1','shopee_c3_ck1',["Đã đăng ký tài khoản người bán bằng số điện thoại và email chính chủ","Chọn tên shop ngắn, dễ nhớ, không dùng tên thương hiệu của người khác","Có ảnh đại diện rõ khi thu nhỏ","Có ảnh bìa với một thông điệp rõ","Viết mô tả shop 2–4 câu, chỉ ghi điều làm được thật","Địa chỉ lấy hàng chính xác, có người nhận hàng","Đã xem trang shop trên điện thoại và máy tính"]);
+checklist('ck2','shopee_c3_ck2',["Giấy tờ định danh còn hạn, ảnh rõ nét (chỉ gửi trong khung khai báo chính thức)","Tên trên giấy tờ khớp với tên chủ tài khoản ngân hàng","Đã khai thông tin thuế theo yêu cầu hiện hành của Shopee","Đã liên kết tài khoản ngân hàng chính chủ nhận tiền","Đã ghi lại số ngày đối soát và phí rút để tính vốn quay vòng","Đã bật bảo mật tài khoản (mật khẩu riêng, xác thực nếu có)","Biết rằng không được gửi OTP, mật khẩu, ảnh giấy tờ cho người nhắn tin lạ"]);
+checklist('ck4','shopee_c3_ck4',["Tìm thấy khu Đơn hàng","Tìm thấy khu Sản phẩm và nút thêm sản phẩm mới","Tìm thấy khu Marketing (voucher, giảm giá)","Tìm thấy khu Chăm sóc khách hàng (tin nhắn, đánh giá)","Tìm thấy khu Dữ liệu (số liệu shop)","Tìm thấy khu Tài chính (số dư, rút tiền)","Tìm thấy khu Thiết lập shop (hồ sơ, vận chuyển)"]);
+
+/* Hình 1: hồ sơ shop */
+(function(){const s=document.getElementById('figShop');
+ el(s,'rect',{x:20,y:10,width:480,height:340,rx:14,fill:"#fff",stroke:"#bbb","stroke-width":2});
+ el(s,'rect',{x:20,y:10,width:480,height:120,rx:14,fill:"#D3E1FF"});
+ el(s,'text',{x:260,y:78,"text-anchor":"middle","font-size":16,fill:accent,"font-weight":700},"ẢNH BÌA");
+ el(s,'circle',{cx:80,cy:150,r:38,fill:"#fff",stroke:accent,"stroke-width":3});el(s,'text',{x:80,y:155,"text-anchor":"middle","font-size":12,fill:accent,"font-weight":700},"LOGO");
+ el(s,'text',{x:135,y:148,"font-size":20,"font-weight":700,fill:ink},"Tên shop");
+ el(s,'text',{x:135,y:170,"font-size":12,fill:"#777"},"★ 4.9 · Phản hồi nhanh · Đã bán …");
+ el(s,'rect',{x:40,y:200,width:440,height:60,rx:8,fill:"#FAF9F6"});el(s,'text',{x:52,y:222,"font-size":13,"font-weight":700,fill:ink},"Mô tả shop");el(s,'text',{x:52,y:243,"font-size":12,fill:"#49596E"},"Bán gì, cho ai, cam kết gì. 2–4 câu.");
+ [0,1,2,3].forEach(i=>{el(s,'rect',{x:40+i*112,y:276,width:100,height:62,rx:8,fill:"#eee"});el(s,'text',{x:90+i*112,y:312,"text-anchor":"middle","font-size":11,fill:"#888"},"Sản phẩm")});
+ const n=[["Ảnh bìa","Một thông điệp rõ",70],["Logo","Rõ khi thu nhỏ",150],["Tên shop","Ngắn, dễ nhớ",148],["Mô tả","Chỉ hứa điều làm được",228],["Sản phẩm","Ảnh của chính mình",307]];
+ n.forEach((t,i)=>{const y=t[2];el(s,'line',{x1:500,y1:y,x2:540,y2:y,stroke:accent,"stroke-width":1.5});el(s,'circle',{cx:548,cy:y,r:9,fill:accent});el(s,'text',{x:548,y:y+4,"text-anchor":"middle","font-size":11,"font-weight":700,fill:"#fff"},i+1);
+  el(s,'text',{x:565,y:y-2,"font-size":14,"font-weight":700,fill:ink},t[0]);el(s,'text',{x:565,y:y+15,"font-size":12,fill:"#49596E"},t[1]);});})();
+
+/* Hình 2: dòng tiền */
+(function(){const s=document.getElementById('figMoney');
+ const st=[["Khách","trả tiền khi đặt đơn"],["Sàn","giữ tiền cho đến khi đơn hoàn tất"],["Ví người bán","sau thời gian đối soát"],["Ngân hàng","bạn rút về"]];
+ st.forEach((t,i)=>{const x=15+i*185;
+  el(s,'rect',{x,y:50,width:160,height:110,rx:14,fill:i==1?"#F4F7FC":soft,stroke:i==1?blue:accent,"stroke-width":2});
+  el(s,'text',{x:x+80,y:95,"text-anchor":"middle","font-size":18,"font-weight":700,fill:ink},t[0]);
+  const w=t[1].length>20?[t[1].slice(0,t[1].lastIndexOf(' ',20)),t[1].slice(t[1].lastIndexOf(' ',20)+1)]:[t[1],""];
+  el(s,'text',{x:x+80,y:122,"text-anchor":"middle","font-size":12.5,fill:"#555"},w[0]);if(w[1])el(s,'text',{x:x+80,y:139,"text-anchor":"middle","font-size":12.5,fill:"#555"},w[1]);
+  if(i<3)el(s,'path',{d:`M${x+164} 105 l17 0 m-6 -6 l6 6 l-6 6`,stroke:"#888","stroke-width":2.5,fill:"none"});});
+ el(s,'text',{x:380,y:205,"text-anchor":"middle","font-size":13,fill:"#c92a2a","font-weight":700},"⚠ Đơn giao xong thường chưa có tiền ngay: tính vốn quay vòng khi nhập hàng");})();
+
+/* Hình 3: hành trình đơn */
+(function(){const s=document.getElementById('figOrder');
+ const st=[["1","Khách đặt","Đơn xuất hiện"],["2","Chuẩn bị hàng","Shop đóng gói"],["3","Giao ĐVVC","Bàn giao vận chuyển"],["4","Vận chuyển","Giao đến khách"],["5","Hoàn tất","Khách nhận, đối soát"]];
+ st.forEach((t,i)=>{const x=10+i*148,hot=i==1;
+  el(s,'rect',{x,y:50,width:136,height:100,rx:12,fill:hot?accent:soft,stroke:accent,"stroke-width":2});
+  el(s,'circle',{cx:x+68,cy:50,r:15,fill:hot?"#fff":accent});el(s,'text',{x:x+68,y:56,"text-anchor":"middle","font-size":15,"font-weight":700,fill:hot?accent:"#fff"},t[0]);
+  el(s,'text',{x:x+68,y:97,"text-anchor":"middle","font-size":15,"font-weight":700,fill:hot?"#fff":ink},t[1]);
+  el(s,'text',{x:x+68,y:122,"text-anchor":"middle","font-size":12,fill:hot?"#fff":"#555"},t[2]);
+  if(i<4)el(s,'path',{d:`M${x+139} 100 l6 0 m-5 -5 l5 5 l-5 5`,stroke:"#888","stroke-width":2,fill:"none"});});
+ el(s,'text',{x:152,y:185,"text-anchor":"middle","font-size":13,"font-weight":700,fill:accent},"↑ Shop tự quyết và tự khai");
+ el(s,'text',{x:380,y:215,"text-anchor":"middle","font-size":12,fill:"#49596E"},"Thời gian từng bước phụ thuộc đơn vị vận chuyển và quy định hiện hành");})();
+
+/* Hình 4: bản đồ máy tính */
+(function(){const s=document.getElementById('figDesk');
+ el(s,'rect',{x:10,y:10,width:740,height:310,rx:12,fill:"#fff",stroke:"#bbb","stroke-width":2});
+ el(s,'rect',{x:10,y:10,width:740,height:36,rx:12,fill:"#f0ece4"});el(s,'text',{x:28,y:34,"font-size":14,"font-weight":700,fill:ink},"Kênh Người Bán (máy tính)");
+ el(s,'rect',{x:10,y:46,width:170,height:274,fill:"#F4F7FC"});
+ const m=["Đơn hàng","Sản phẩm","Marketing","Chăm sóc khách hàng","Dữ liệu","Tài chính","Thiết lập shop"];
+ m.forEach((t,i)=>{el(s,'rect',{x:20,y:56+i*36,width:150,height:30,rx:7,fill:i==0?soft:"#fff",stroke:i==0?accent:"#ddd"});el(s,'text',{x:32,y:76+i*36,"font-size":13,"font-weight":i==0?700:500,fill:ink},t)});
+ const c=[["Việc cần xử lý hôm nay","Đơn mới, tin nhắn, cảnh báo",200,60,260,100],["Số liệu nhanh","Lượt xem, đơn, doanh thu",480,60,250,100],["Hiệu quả hoạt động","Điểm shop, cảnh báo",200,180,260,100],["Tài chính","Số dư ví, rút tiền",480,180,250,100]];
+ c.forEach(t=>{el(s,'rect',{x:t[2],y:t[3],width:t[4],height:t[5],rx:10,fill:"#FAFBFE",stroke:"#ddd"});el(s,'text',{x:t[2]+14,y:t[3]+32,"font-size":15,"font-weight":700,fill:accent},t[0]);el(s,'text',{x:t[2]+14,y:t[3]+58,"font-size":12.5,fill:"#49596E"},t[1])});
+ el(s,'text',{x:380,y:306,"text-anchor":"middle","font-size":11,fill:"#999"},"Minh họa bố cục, không phải ảnh chụp thật");})();
+
+/* Hình 5: vòng an toàn */
+(function(){const s=document.getElementById('figSafe');
+ const st=[["Xem cảnh báo","mỗi sáng 10 phút"],["Xử lý ngay","đơn trễ, tin nhắn, tồn kho"],["Ghi nguyên nhân","vì sao xảy ra"],["Sửa quy trình","để không lặp lại"]];
+ st.forEach((t,i)=>{const x=15+i*185;
+  el(s,'rect',{x,y:40,width:160,height:100,rx:14,fill:soft,stroke:accent,"stroke-width":2});
+  el(s,'circle',{cx:x+80,cy:40,r:15,fill:accent});el(s,'text',{x:x+80,y:46,"text-anchor":"middle","font-size":15,"font-weight":700,fill:"#fff"},i+1);
+  el(s,'text',{x:x+80,y:88,"text-anchor":"middle","font-size":16,"font-weight":700,fill:ink},t[0]);el(s,'text',{x:x+80,y:112,"text-anchor":"middle","font-size":12,fill:"#555"},t[1]);
+  if(i<3)el(s,'path',{d:`M${x+164} 90 l17 0 m-6 -6 l6 6 l-6 6`,stroke:"#888","stroke-width":2.5,fill:"none"});});
+ el(s,'path',{d:'M755 140 q0 55 -55 55 l-630 0 q-55 0 -55 -55',stroke:accent,"stroke-width":2,fill:"none","stroke-dasharray":"6 5",transform:"translate(-35 0) scale(.95 1)"});
+ el(s,'text',{x:380,y:212,"text-anchor":"middle","font-size":13,fill:accent,"font-weight":700},"Lặp lại mỗi ngày");})();
+
+/* Công cụ đổi trả */
+const pf=[["Thời gian khách có thể yêu cầu đổi trả","number","7","ngày"],["Điều kiện hàng được đổi trả","text","còn nguyên tem, hộp, chưa qua sử dụng",""],["Trường hợp shop chịu phí vận chuyển đổi trả","text","hàng lỗi, giao sai mẫu, thiếu hàng",""],["Cách khách liên hệ","text","nhắn tin trong ứng dụng Shopee",""],["Thời gian shop phản hồi","text","trong ngày làm việc",""]];
+let pv=JSON.parse(store.get('shopee_c3_pol')||'null')||pf.map(f=>f[2]);
+document.getElementById('polForm').innerHTML=pf.map((f,i)=>`<label>${f[0]}<small>${f[3]?'đơn vị: '+f[3]:'điền nội dung ngắn'}</small></label><input type="${f[1]}" value="${esc(pv[i])}" data-i="${i}">`).join('');
+function pol(){const[a,b,c,d,e]=pv;document.getElementById('polOut').textContent=
+`CHÍNH SÁCH ĐỔI TRẢ
+- Khách có thể yêu cầu đổi trả trong ${a||'…'} ngày kể từ khi nhận hàng, theo quy định trả hàng hoàn tiền của Shopee.
+- Điều kiện: ${b||'…'}.
+- Shop chịu phí vận chuyển đổi trả khi: ${c||'…'}.
+- Cách liên hệ: ${d||'…'}.
+- Shop phản hồi: ${e||'…'}.
+Mong khách chụp ảnh hoặc quay video khi mở hàng để shop xử lý nhanh nhất.`}
+document.getElementById('polForm').addEventListener('input',e=>{pv[+e.target.dataset.i]=e.target.value;store.set('shopee_c3_pol',JSON.stringify(pv));pol()});pol();
+document.getElementById('polCopy').onclick=()=>{const t=document.getElementById('polOut').textContent;const m=document.getElementById('polMsg');
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>m.textContent='Đã sao chép.',()=>m.textContent='Trình duyệt chặn sao chép, bạn bôi đen và copy tay.');else m.textContent='Trình duyệt chặn sao chép, bạn bôi đen và copy tay.'};
+
+/* Tự kiểm tra rủi ro */
+const risks=["Có đơn đã giao trễ hơn thời gian chuẩn bị tôi khai","Từng hủy đơn vì hết hàng hoặc nhầm giá","Có sản phẩm mà tôi chưa chắc ảnh và mô tả khớp hàng thật","Có tin nhắn khách để quá một ngày chưa trả lời","Tôi chưa xem mục cảnh báo của shop tuần này","Có sản phẩm tôi chưa chắc có nằm trong danh mục cấm hay hạn chế không","Tôi dùng ảnh hoặc nội dung lấy từ shop khác","Tôi từng nhờ người đặt đơn hoặc viết đánh giá giúp"];
+let rk=JSON.parse(store.get('shopee_c3_rk')||'{}');
+const r5=document.getElementById('ck5');r5.innerHTML=risks.map((t,i)=>`<label class="c"><input type="checkbox" data-i="${i}" ${rk[i]?'checked':''}>${t}</label>`).join('');
+function rkUpd(){const n=risks.filter((_,i)=>rk[i]).length,o=document.getElementById('ck5out');
+ const heavy=rk[7]||rk[6];
+ o.className='res'+(heavy||n>=4?' bad':(n===0?' ok':''));
+ o.innerHTML=n===0?'<b>Chưa thấy dấu hiệu rủi ro</b> trong các câu này. Giữ thói quen kiểm tra mỗi sáng.':`<b>${n}/${risks.length} điểm cần xem lại.</b> `+(heavy?'Hai câu cuối (dùng nội dung người khác, nhờ đặt đơn hoặc đánh giá giúp) là nhóm rủi ro nặng, nên dừng và sửa trước. ':'')+'Ưu tiên xử lý từ trên xuống, ghi từng việc vào lịch tuần này.'}
+r5.addEventListener('change',e=>{rk[e.target.dataset.i]=e.target.checked;store.set('shopee_c3_rk',JSON.stringify(rk));rkUpd()});rkUpd();
+route();
+</script>
+</body>
+</html>

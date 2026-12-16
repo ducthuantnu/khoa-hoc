@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopee từ 0 đến đơn đầu tiên – Chương 8</title>
+<style>
+:root{--accent:#2563EB;--soft:#EEF3FF;--ink:#0D1B33;--mute:#49596E;--line:#E7EAEF;--bg:#FAF9F6;--blue:#1B2C48;--green:#2b8a3e}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:12px 24px;display:flex;align-items:center;gap:12px}
+header span.tag{background:var(--soft);color:var(--accent);font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.layout{display:grid;grid-template-columns:300px 1fr;max-width:1240px;margin:0 auto}
+aside{padding:24px 16px 48px 24px;position:sticky;top:53px;align-self:start;max-height:calc(100vh - 53px);overflow:auto}
+aside h4{margin:18px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+aside a{display:block;padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.4}
+aside a:hover{background:#EEF3FF}
+aside a.on{background:var(--soft);color:var(--accent);font-weight:700}
+aside a.done{color:var(--mute)}
+aside .soon{padding:6px 12px;font-size:13px;color:#999}
+main{padding:32px 24px 80px;min-width:0}
+article{display:none;max-width:800px;background:#fff;border-radius:16px;padding:36px 44px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+article.on{display:block}
+.eyebrow{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:30px;line-height:1.25;margin:6px 0 8px}
+.meta{color:var(--mute);font-size:13px;margin-bottom:20px}
+h2{font-size:21px;margin:34px 0 8px}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 14px}
+ol,ul{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+.goal{background:var(--soft);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:0 0 22px}
+.callout{background:#EEF3FF;border-left:4px solid var(--blue);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.warn{background:#fff4f4;border-left:4px solid #c92a2a;padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.src{background:#f4f4f1;border-left:4px solid #999;padding:10px 14px;border-radius:0 10px 10px 0;margin:18px 0;font-size:13.5px;color:#555}
+.fill{background:#fff9db;border:1.5px dashed #e0b400;padding:12px 16px;border-radius:10px;margin:16px 0;font-size:15px}
+.fill b{color:#8a6d00}
+.chk{display:inline-block;background:#fff3bf;color:#7a5b00;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;margin-left:4px;vertical-align:1px}
+figure{margin:22px 0;padding:0}
+figure svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px;text-align:center}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#F4F7FC}
+.hw{border:2px solid var(--accent);border-radius:14px;padding:16px 20px;margin:30px 0 10px}
+.hw h3{margin:0 0 8px;color:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.nav a{border:1px solid var(--line);border-radius:10px;padding:10px 16px;text-decoration:none;color:var(--ink);font-size:14px;background:#F4F7FC}
+.nav a:hover{border-color:var(--accent)}
+.tool{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;background:#FAFBFE;overflow-x:auto}
+.tool h3{margin:0 0 8px}
+.tool label.c{display:block;margin:5px 0;cursor:pointer;font-size:15px}
+.tool label.c input{margin-right:8px;transform:scale(1.15)}
+.tool input[type=text],.tool input[type=number],.tool select,.tool textarea{width:100%;padding:6px 8px;border:1px solid #D3E1FF;border-radius:7px;font:inherit;font-size:14px;background:#fff}
+.tool table{min-width:640px}
+.tool td{padding:5px 6px}
+.bar{height:10px;border-radius:99px;background:#eee;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.res{background:var(--soft);border-radius:12px;padding:12px 16px;margin:10px 0;font-size:15px}
+.res.bad{background:#fff4f4}
+.res.ok{background:#eaf6ec}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;align-items:end}
+.form label{font-size:14px}
+button.b{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 13px;font:inherit;font-size:13.5px;cursor:pointer;margin:2px 4px 2px 0}
+button.b.g{background:#fff;color:var(--ink);border:1px solid #ccc}
+pre.out{white-space:pre;overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:Consolas,monospace;font-size:13px;margin:10px 0}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;padding:12px 16px}article{padding:22px 18px}h1{font-size:25px}.form{grid-template-columns:1fr}}
+text{font-family:Inter,"Segoe UI",-apple-system,Arial,sans-serif}
+</style><style>@media(max-width:600px){main{min-width:0;overflow-wrap:anywhere}main input,main select,main textarea,main pre{max-width:100%;min-width:0}main table{display:block;overflow-x:auto}main .tool{overflow-x:auto}}</style></head><body>
+<header><a href="index.html" style="color:inherit;text-decoration:none"><b>← Shopee từ 0 đến đơn đầu tiên</b></a><span class="tag">Chương 8 · Tư duy kinh doanh, tài chính</span></header>
+<div class="layout"><aside id="side"></aside><main>
+<article id="i1">
+<div class="eyebrow">Chương 8 · Bài 1</div>
+<h1>Lãi lỗ thật của shop và dòng tiền</h1>
+<div class="meta">Bài đọc + bảng lãi lỗ tháng · khoảng 14 phút</div>
+<div class="goal"><b>Sau bài này bạn:</b> lập được bảng lãi lỗ một tháng của shop và hiểu vì sao shop có lãi vẫn có thể thiếu tiền mặt.</div>
+
+<p>Doanh thu không phải là lãi. Nhiều người bán thấy doanh thu tăng, nhưng sau khi trừ giá vốn, phí, quảng cáo, hoàn hàng thì còn rất ít. Và tiền Shopee chuyển về thường đến <b>sau</b> khi đơn hoàn tất, nên có tháng lãi mà tiền mặt vẫn thiếu.</p>
+<figure><svg id="figI1" viewBox="0 0 760 240" role="img" aria-label="Từ doanh thu đến lãi ròng"></svg><figcaption>Hình 1. Từ doanh thu đến lãi ròng: mỗi khoản trừ cần được ghi riêng</figcaption></figure>
+<h2>Lãi lỗ tháng gồm những gì</h2>
+<ol><li><b>Doanh thu</b> (đơn hoàn tất, trừ đơn hoàn).</li><li>− <b>Giá vốn hàng bán</b>.</li><li>− <b>Phí sàn, phí thanh toán</b> (lấy đúng từ báo cáo tài chính trong Kênh Người Bán).</li><li>− <b>Voucher, khuyến mãi shop chịu</b>.</li><li>− <b>Ship shop chịu, đóng gói</b>.</li><li>− <b>Quảng cáo</b>.</li><li>− <b>Chi phí cố định</b> (công cụ, thuê kho, nhân công).</li><li>= <b>Lãi trước thuế</b>. Thuế hỏi kế toán.</li></ol>
+<!--fee8-->
+  <div class="callout"><b>Phí sàn trong bảng lãi lỗ:</b> lấy từ <b>Báo cáo thu nhập</b> (Kênh Người Bán, Tài Chính, Doanh Thu), không tự đoán. Shopee hiện thu phí cố định theo ngành, phí xử lý giao dịch 6%, phí hạ tầng 3.000 đ mỗi đơn và phí dịch vụ nếu bạn đăng ký gói. Mức và cách tính ở <a href="chuong-2.html#b3">bài 2.3</a> (có nguồn, ngày đọc 15-12-2026). Thuế khấu trừ và thời gian tiền về ở khung bên dưới.</div>
+<!--tax8-->
+  <div class="callout"><b>Tiền về khi nào, rút thế nào (Số dư TK Shopee)</b>
+  <ul><li>Doanh thu đơn hàng vào Số dư TK Shopee khi: người mua bấm "Đã nhận được hàng"; hoặc <b>ngày thứ 4</b> kể từ khi giao thành công nếu không có yêu cầu trả hàng/hoàn tiền; hoặc ngay sau khi yêu cầu trả hàng/hoàn tiền xử lý xong. Đơn nghi gian lận có thể chờ tới <b>15 ngày</b>.</li>
+  <li>Rút tiền tự động: 2 lần mỗi tháng (thứ ba của tuần đầu và tuần thứ 3) hoặc 1 lần (ngày 15), hoặc rút thủ công bất kỳ lúc nào. Tối đa 500.000.000đ/ngày. Miễn phí 1 lần mỗi tháng, <b>từ lần thứ 2 mất 10.800đ mỗi lần</b> (đã gồm VAT). Lệnh xử lý trong 24 giờ, có trường hợp 3-4 ngày làm việc.</li>
+  <li>Khách hoàn tiền sau khi shop đã nhận tiền: Shopee có thể <b>cấn trừ</b> Số dư TK Shopee của shop.</li>
+  <li><b>Thuế khấu trừ:</b> hộ kinh doanh và cá nhân bị Shopee giữ 1,5% doanh thu tính thuế với hàng hóa (chi tiết ở <a href="chuong-3.html#c2">bài 3.2</a>). Đây là thuế tạm khấu trừ, không phải phí sàn, nhưng làm tiền về ít hơn doanh thu.</li></ul>
+  <p style="font-size:14px;margin:6px 0 0">Dùng các mốc này để điền công cụ vốn bị treo bên dưới: từ lúc giao đến lúc tiền về ít nhất vài ngày, lệch thêm theo lịch rút.</p>
+  <p style="font-size:13px;color:#607490;margin:8px 0 0"><b>Nguồn:</b> bài "Cách sử dụng Số dư TK Shopee cho Người bán" (18-05-2026) và bài khấu trừ thuế (14-01-2026), Học Viện Shopee, tra cứu ngày 15-12-2026.</p></div>
+<div class="tool"><h3>Bảng lãi lỗ một tháng</h3><p style="font-size:14px;color:var(--mute);margin:0 0 8px">Mặc định chỉ để minh họa. Lấy số thật từ báo cáo doanh thu của Kênh Người Bán và sổ chi của bạn.</p>
+<div class="form"><label>Doanh thu đơn hoàn tất (đ)<input type="number" id="plRev" value="50000000"></label><label>Giá vốn hàng bán (đ)<input type="number" id="plCogs" value="30000000"></label><label>Phí sàn và thanh toán (đ)<input type="number" id="plFee" value="6000000"></label><label>Voucher, khuyến mãi shop chịu (đ)<input type="number" id="plVou" value="2000000"></label><label>Ship shop chịu, đóng gói (đ)<input type="number" id="plShip" value="2500000"></label><label>Quảng cáo (đ)<input type="number" id="plAds" value="3000000"></label><label>Hoàn hàng, hỏng, mất (đ)<input type="number" id="plRet" value="1000000"></label><label>Chi phí cố định (đ)<input type="number" id="plFix" value="2000000"></label></div><div class="res" id="plOut2"></div></div>
+<h2>Dòng tiền: tiền về chậm hơn lãi</h2>
+<div class="tool"><h3>Máy tính tiền mặt cần thêm</h3><div class="form"><label>Số ngày từ lúc nhập hàng đến lúc Shopee chuyển tiền<small>tính theo thực tế shop, gồm tồn kho, giao hàng, đối soát</small><input type="number" id="cfD" value="30"></label><label>Chi phí hàng ngày (giá vốn + ship + quảng cáo) (đ/ngày)<input type="number" id="cfC" value="1500000"></label></div><div class="res" id="cfOut"></div></div>
+<div class="src">Số ngày tiền về chậm khác nhau theo thời điểm và quy định, bạn tự đo từ lịch sử shop. Mình không đưa con số chuẩn.</div>
+<div class="hw"><h3>Bài tập</h3><ol><li>Lập bảng lãi lỗ tháng gần nhất của shop bằng công cụ.</li><li>Đo số ngày thực tế từ lúc nhập hàng đến lúc tiền về tài khoản, điền vào máy tính tiền mặt.</li></ol></div>
+<div class="nav"><a href="chuong-7.html#h3">← Chương 7</a><a href="#i2">Bài sau: Tồn kho →</a></div>
+</article>
+<article id="i2">
+<div class="eyebrow">Chương 8 · Bài 2</div>
+<h1>Tồn kho và vốn xoay vòng: nhập bao nhiêu, khi nào</h1>
+<div class="meta">Bài đọc + máy tính điểm đặt hàng lại · khoảng 12 phút</div>
+<div class="goal"><b>Sau bài này bạn:</b> tính được khi nào cần nhập thêm và nhập bao nhiêu, để không hết hàng giữa lúc đang bán và cũng không chôn vốn vào hàng ế.</div>
+
+<p>Hết hàng thì mất đơn và có thể bị phạt do không giao được. Nhập dư thì chôn vốn và hàng có thể hết hạn hoặc hết mốt. Cần một con số cụ thể cho mỗi sản phẩm.</p>
+<figure><svg id="figI2" viewBox="0 0 760 220" role="img" aria-label="Điểm đặt hàng lại"></svg><figcaption>Hình 2. Tồn kho giảm dần; chạm điểm đặt hàng lại thì đặt hàng, hàng về trước khi hết</figcaption></figure>
+<p><b>Điểm đặt hàng lại</b> = nhu cầu mỗi ngày × số ngày nhà cung cấp giao + tồn kho an toàn.<br><b>Tồn kho an toàn</b> là phần đệm cho ngày bán đột biến hoặc nhà cung cấp giao trễ. Mức đệm do bạn chọn theo độ rủi ro, không có mức chuẩn.</p>
+<div class="tool"><h3>Máy tính nhập hàng</h3><div class="form"><label>Bán trung bình mỗi ngày (cái)<input type="number" id="ivD" value="6" step="0.5"></label><label>Số ngày nhà cung cấp giao hàng<input type="number" id="ivT" value="5"></label><label>Số ngày đệm an toàn<input type="number" id="ivS" value="3"></label><label>Tồn kho hiện tại (cái)<input type="number" id="ivN" value="40"></label><label>Giá vốn mỗi cái (đ)<input type="number" id="ivC" value="70000"></label><label>Số ngày muốn đủ hàng cho mỗi lần nhập<input type="number" id="ivB" value="14"></label></div><div class="res" id="ivOut"></div></div>
+<div class="warn">Khi doanh số tăng đột ngột (khuyến mãi, video lên), hãy tính lại ngay. Đừng nhận khuyến mãi hay chạy quảng cáo mạnh khi chưa đủ hàng.</div>
+<div class="hw"><h3>Bài tập</h3><ol><li>Tính điểm đặt hàng lại cho 3 sản phẩm chính.</li><li>Ghi lại ngày dự kiến chạm điểm đặt hàng và nhắc mình.</li></ol></div>
+<div class="nav"><a href="#i1">← Bài trước</a><a href="#i3">Bài sau: Mục tiêu và lộ trình →</a></div>
+</article>
+<article id="i3">
+<div class="eyebrow">Chương 8 · Bài 3</div>
+<h1>Mục tiêu và lộ trình: tính ngược từ số tiền bạn muốn</h1>
+<div class="meta">Bài đọc + máy tính mục tiêu và bảng ba kịch bản · khoảng 12 phút</div>
+<div class="goal"><b>Sau bài này bạn:</b> đổi mục tiêu thu nhập thành số đơn mỗi ngày cần có, và biết nếu số đó vượt khả năng thì phải đổi cách làm.</div>
+
+<p>Nói "muốn kiếm 20 triệu mỗi tháng" thì chưa làm được gì. Cần đổi thành: mỗi ngày bao nhiêu đơn, với lãi mỗi đơn bao nhiêu, cần bao nhiêu sản phẩm, bao nhiêu thời gian.</p>
+<figure><svg id="figI3" viewBox="0 0 760 130" role="img" aria-label="Tính ngược từ mục tiêu"></svg><figcaption>Hình 3. Tính ngược: mục tiêu lãi → số đơn → số khách → việc phải làm</figcaption></figure>
+<div class="tool"><h3>Máy tính mục tiêu</h3><div class="form"><label>Lãi ròng mong muốn mỗi tháng (đ)<input type="number" id="gtT" value="20000000"></label><label>Chi phí cố định mỗi tháng (đ)<input type="number" id="gtF" value="2000000"></label><label>Lãi thật mỗi đơn sau mọi chi phí biến đổi (đ)<input type="number" id="gtL" value="25000"></label><label>Số đơn một người xử lý được mỗi ngày<small>tự đo thực tế</small><input type="number" id="gtK" value="40"></label><label>Tỷ lệ khách mua trên số người vào xem (%)<small>từ số liệu thật bài 7.2</small><input type="number" id="gtR" value="2" step="0.1"></label></div><div class="res" id="gtOut"></div></div>
+<h2>Ba kịch bản để không mơ</h2>
+<div class="tool"><div class="form" style="grid-template-columns:1fr 1fr 1fr"><label>Xấu: đơn mỗi ngày<input type="number" id="k1" value="3" step="0.5"></label><label>Thường<input type="number" id="k2" value="6" step="0.5"></label><label>Tốt<input type="number" id="k3" value="10" step="0.5"></label></div><div class="res" id="kOut"></div></div>
+<div class="src">Công cụ dùng lại lãi mỗi đơn ở trên. Mục tiêu 20 triệu/tháng chỉ là ví dụ. Mình không hứa kết quả.</div>
+<div class="hw"><h3>Bài tập</h3><ol><li>Điền mục tiêu của bạn, ghi lại số đơn mỗi ngày cần có.</li><li>Chọn kịch bản xấu và ghi bạn sẽ làm gì nếu đúng như vậy.</li></ol></div>
+<div class="nav"><a href="#i2">← Bài trước</a><a href="chuong-9.html">Chương 9: Agent AI →</a></div>
+</article>
+
+<p style="font-size:13px;color:#607490;margin:28px 0">Phí và quy định tra cứu đến tháng 12/2026. Shopee thay đổi thường xuyên, hãy kiểm tra lại trong Kênh Người Bán trước khi áp dụng.</p>
+</main></div>
+<script>
+
+const NS="http://www.w3.org/2000/svg",accent="#2563EB",ink="#0D1B33",soft="#EEF3FF",blue="#1B2C48",red="#c92a2a",green="#2b8a3e";
+function el(p,n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;p.appendChild(e);return e}
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+const $=id=>document.getElementById(id);const fmt=n=>Math.round(n).toLocaleString('vi-VN');const num=id=>+$(id).value||0;
+function wrap(t,n){const r=[];let c="";t.split(' ').forEach(w=>{if((c+' '+w).trim().length>n){r.push(c.trim());c=w}else c+=' '+w});if(c.trim())r.push(c.trim());return r}
+function box(s,x,y,w,h,fill,stroke,r){return el(s,'rect',{x,y,width:w,height:h,rx:r||12,fill,stroke:stroke||"none","stroke-width":2})}
+function txt(s,x,y,t,sz,w,fill,anchor){return el(s,'text',{x,y,"font-size":sz||14,"font-weight":w||500,fill:fill||ink,"text-anchor":anchor||"start"},t)}
+function multi(s,x,y,t,n,lh,sz,w,fill,anchor){wrap(t,n).forEach((l,i)=>txt(s,x,y+i*lh,l,sz,w,fill,anchor))}
+function arrow(s,x,y,len){el(s,'path',{d:`M${x} ${y} l${len} 0 m-6 -6 l6 6 l-6 6`,stroke:"#607490","stroke-width":2.5,fill:"none"})}
+function steps(id,d,cols,h){const s=$(id);const W=760,gap=14,w=(W-20-gap*(cols-1))/cols;d.forEach((t,i)=>{const c=i%cols,r=Math.floor(i/cols),x=10+c*(w+gap),y=10+r*(h+gap);box(s,x,y,w,h,soft,accent);el(s,'circle',{cx:x+24,cy:y+24,r:14,fill:accent});txt(s,x+24,y+29,String(i+1),13,700,"#fff","middle");txt(s,x+46,y+29,t[0],14,700);multi(s,x+16,y+58,t[1],Math.floor(w/7.2),18,12.5,500,"#49596E")});}
+function checklist(id,key,items){const b=$(id);let st=JSON.parse(store.get(key)||'{}');b.innerHTML=items.map((t,i)=>`<label class="c"><input type="checkbox" data-i="${i}" ${st[i]?'checked':''}>${t}</label>`).join('')+`<div class="bar"><i id="${id}bar"></i></div><div id="${id}out" style="font-size:14px"></div>`;
+ function u(){const n=items.filter((_,i)=>st[i]).length;$(id+'bar').style.width=n/items.length*100+'%';$(id+'out').innerHTML=`Đã xong <b>${n}/${items.length}</b> mục.`}
+ b.addEventListener('change',e=>{st[e.target.dataset.i]=e.target.checked;store.set(key,JSON.stringify(st));u()});u()}
+function copyBtn(btn,msg,getter){$(btn).onclick=()=>{const m=$(msg),t=getter();if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>m.textContent='Đã sao chép.',()=>m.textContent='Trình duyệt chặn sao chép, bạn bôi đen và copy tay.');else m.textContent='Trình duyệt chặn sao chép, bạn bôi đen và copy tay.'}}
+function bindInputs(ids,fn){ids.forEach(i=>{$(i).addEventListener('input',fn);$(i).addEventListener('change',fn)});fn()}
+
+$('side').innerHTML='<a class="done" href="chuong-1.html">1. Bắt đầu, bản đồ</a><a class="done" href="chuong-2.html">2. Chọn ngách, sản phẩm</a><a class="done" href="chuong-3.html">3. Thiết lập shop</a><a class="done" href="chuong-4.html">4. Đăng sản phẩm và SEO</a><a class="done" href="chuong-5.html">5. Có đơn đầu tiên đúng luật</a><a class="done" href="chuong-6.html">6. Đánh giá, chăm khách</a><a class="done" href="chuong-7.html">7. Quảng cáo, vận hành hằng ngày</a><h4>Chương 8 · Tư duy kinh doanh và tài chính</h4><a href="#i1" data-id="i1">8.1 Lãi lỗ thật và dòng tiền</a><a href="#i2" data-id="i2">8.2 Tồn kho và vốn xoay vòng</a><a href="#i3" data-id="i3">8.3 Mục tiêu và lộ trình</a><a class="done" href="chuong-9.html">9. Vận hành shop bằng agent AI</a><a class="done" href="mo-rong.html">Mở rộng: nhiều shop</a>';
+function route(){const id=(location.hash||'#i1').slice(1);document.querySelectorAll('article').forEach(a=>a.classList.toggle('on',a.id===id));document.querySelectorAll('#side a[data-id]').forEach(a=>a.classList.toggle('on',a.dataset.id===id));window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+(function(){const s=$('figI1');[["Doanh thu",""],["Giá vốn",""],["Phí, voucher, ship",""],["Quảng cáo, hoàn",""],["Chi phí cố định",""],["Lãi trước thuế",""]].forEach((t,i)=>{const x=10+i*124;const last=i===5;box(s,x,20,112,70,last?"#D3E1FF":soft,accent);multi(s,x+56,52,t[0],12,18,13,700,ink,"middle");if(i<5)txt(s,x+118,60,i==0?"−":"−",18,700,"#607490","middle")});txt(s,380,130,"Doanh thu − các khoản trừ = lãi. Thuế hỏi kế toán.",14,700,accent,"middle");box(s,10,150,740,70,"#F4F7FC","none",10);txt(s,380,190,"Tiền Shopee chuyển về đến sau lúc ghi nhận lãi: cần vốn đệm",14,500,"#49596E","middle")})();
+(function(){const s=$('figI2');
+el(s,'line',{x1:30,y1:110,x2:730,y2:110,stroke:red,"stroke-dasharray":"6 4"});txt(s,730,102,"Điểm đặt hàng lại",12,700,red,"end");
+el(s,'line',{x1:30,y1:180,x2:730,y2:180,stroke:"#607490","stroke-dasharray":"6 4"});txt(s,730,172,"Hết hàng",12,700,"#607490","end");
+el(s,'polyline',{points:"50,30 270,110 330,134 330,30 550,110 610,134 610,30 700,64",fill:"none",stroke:accent,"stroke-width":3});
+el(s,'circle',{cx:270,cy:110,r:6,fill:red});txt(s,270,98,"Đặt hàng",12,700,red,"middle");
+el(s,'circle',{cx:330,cy:30,r:6,fill:green});txt(s,340,24,"Hàng về",12,700,green);
+txt(s,300,152,"thời gian giao",11,500,"#49596E","middle");
+txt(s,380,210,"Hàng phải về trước khi tồn kho chạm mức hết hàng (đệm an toàn nằm giữa hai đường)",12,500,"#49596E","middle")})();
+steps('figI3',[["Mục tiêu lãi","Số tiền mỗi tháng"],["Số đơn","Chia cho lãi mỗi đơn"],["Số khách","Chia cho tỷ lệ mua"],["Việc phải làm","Nguồn khách, hàng, người"]],4,100);
+/* P&L */
+function pl(){const rev=num('plRev'),c=['plCogs','plFee','plVou','plShip','plAds','plRet','plFix'].map(num),tot=c.reduce((a,b)=>a+b,0),p=rev-tot,o=$('plOut2');
+ o.className='res'+(p>0?' ok':' bad');const m=rev?p/rev*100:0;o.innerHTML=`Tổng các khoản trừ: <b>${fmt(tot)} đ</b>. Lãi trước thuế: <b style="color:${p<0?red:green}">${fmt(p)} đ</b> (${m.toFixed(1)}% doanh thu).<br>Chi phí lớn nhất: <b>${['Giá vốn','Phí sàn','Voucher','Ship, đóng gói','Quảng cáo','Hoàn hàng','Chi phí cố định'][c.indexOf(Math.max(...c))]}</b>.`}
+bindInputs(['plRev','plCogs','plFee','plVou','plShip','plAds','plRet','plFix'],pl);
+function cf(){const d=num('cfD'),c=num('cfC'),o=$('cfOut');o.className='res';o.innerHTML=`Vốn bị "treo" trong chu kỳ: ${d} ngày × ${fmt(c)} đ = <b>${fmt(d*c)} đ</b>. Đó là số tiền mặt tối thiểu cần để shop chạy trơn tru trước khi tiền đơn đầu tiên về, chưa tính chi phí cố định.`}
+bindInputs(['cfD','cfC'],cf);
+/* tồn kho */
+function iv(){const d=num('ivD'),t=num('ivT'),s=num('ivS'),n=num('ivN'),c=num('ivC'),b=num('ivB'),rop=Math.ceil(d*t+d*s),q=Math.ceil(d*b),days=d?n/d:0,o=$('ivOut');
+ const stat=n<=rop?`<b style="color:${red}">Đã chạm hoặc dưới điểm đặt hàng lại: đặt ngay.</b>`:`Còn khoảng <b>${days.toFixed(1)} ngày</b> bán, sẽ chạm điểm đặt hàng lại sau khoảng <b>${Math.max(0,((n-rop)/(d||1))).toFixed(1)} ngày</b>.`;
+ o.className='res'+(n<=rop?' bad':' ok');o.innerHTML=`Điểm đặt hàng lại: <b>${rop} cái</b>. Lô nhập gợi ý cho ${b} ngày: <b>${q} cái</b> (vốn ${fmt(q*c)} đ).<br>${stat}`}
+bindInputs(['ivD','ivT','ivS','ivN','ivC','ivB'],iv);
+/* mục tiêu */
+function gt(){const T=num('gtT'),F=num('gtF'),L=num('gtL'),K=num('gtK'),R=num('gtR')/100,o=$('gtOut');if(L<=0){o.className='res bad';o.innerHTML='Lãi mỗi đơn bằng 0 hoặc âm: sửa giá, giá vốn trước.';return}
+ const ord=(T+F)/L,day=ord/30,vis=R?ord/R:0,ppl=K?Math.ceil(day/K):0;o.className='res'+(ppl>1?' bad':' ok');
+ o.innerHTML=`Cần <b>${fmt(ord)} đơn/tháng</b> ≈ <b>${day.toFixed(1)} đơn/ngày</b>.<br>Với tỷ lệ mua ${(R*100).toFixed(1)}%, cần khoảng <b>${fmt(vis)}</b> lượt khách vào xem mỗi tháng.<br>Số người xử lý đơn cần: <b>${ppl}</b>.`+(ppl>1?'<br>Một người không kham nổi: cần thuê người, hoặc tăng lãi mỗi đơn, hoặc đổi mục tiêu.':'')}
+bindInputs(['gtT','gtF','gtL','gtK','gtR'],gt);
+function ks(){const L=num('gtL'),F=num('gtF'),o=$('kOut'),r=[['Xấu','k1'],['Thường','k2'],['Tốt','k3']].map(a=>{const d=num(a[1]),p=d*30*L-F;return `<li>${a[0]}: ${d} đơn/ngày → lãi ròng ${fmt(p)} đ/tháng</li>`});o.className='res';o.innerHTML='<ul style="margin:0;padding-left:18px">'+r.join('')+'</ul>Nếu kịch bản xấu làm bạn không chịu nổi, hãy chuẩn bị vốn đệm hoặc nguồn thu khác.'}
+bindInputs(['k1','k2','k3','gtL','gtF'],ks);
+
+route();
+</script></body></html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopee từ 0 đến đơn đầu tiên – Chương 9</title>
+<style>
+:root{--accent:#2563EB;--soft:#EEF3FF;--ink:#0D1B33;--mute:#49596E;--line:#E7EAEF;--bg:#FAF9F6;--blue:#1B2C48;--green:#2b8a3e}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:12px 24px;display:flex;align-items:center;gap:12px}
+header span.tag{background:var(--soft);color:var(--accent);font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.layout{display:grid;grid-template-columns:300px 1fr;max-width:1240px;margin:0 auto}
+aside{padding:24px 16px 48px 24px;position:sticky;top:53px;align-self:start;max-height:calc(100vh - 53px);overflow:auto}
+aside h4{margin:18px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+aside a{display:block;padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.4}
+aside a:hover{background:#EEF3FF}
+aside a.on{background:var(--soft);color:var(--accent);font-weight:700}
+aside a.done{color:var(--mute)}
+aside .soon{padding:6px 12px;font-size:13px;color:#999}
+main{padding:32px 24px 80px;min-width:0}
+article{display:none;max-width:800px;background:#fff;border-radius:16px;padding:36px 44px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+article.on{display:block}
+.eyebrow{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:30px;line-height:1.25;margin:6px 0 8px}
+.meta{color:var(--mute);font-size:13px;margin-bottom:20px}
+h2{font-size:21px;margin:34px 0 8px}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 14px}
+ol,ul{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+.goal{background:var(--soft);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:0 0 22px}
+.callout{background:#EEF3FF;border-left:4px solid var(--blue);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.warn{background:#fff4f4;border-left:4px solid #c92a2a;padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.src{background:#f4f4f1;border-left:4px solid #999;padding:10px 14px;border-radius:0 10px 10px 0;margin:18px 0;font-size:13.5px;color:#555}
+.fill{background:#fff9db;border:1.5px dashed #e0b400;padding:12px 16px;border-radius:10px;margin:16px 0;font-size:15px}
+.fill b{color:#8a6d00}
+.chk{display:inline-block;background:#fff3bf;color:#7a5b00;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;margin-left:4px;vertical-align:1px}
+figure{margin:22px 0;padding:0}
+figure svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px;text-align:center}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#F4F7FC}
+.hw{border:2px solid var(--accent);border-radius:14px;padding:16px 20px;margin:30px 0 10px}
+.hw h3{margin:0 0 8px;color:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.nav a{border:1px solid var(--line);border-radius:10px;padding:10px 16px;text-decoration:none;color:var(--ink);font-size:14px;background:#F4F7FC}
+.nav a:hover{border-color:var(--accent)}
+.tool{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;background:#FAFBFE;overflow-x:auto}
+.tool h3{margin:0 0 8px}
+.tool label.c{display:block;margin:5px 0;cursor:pointer;font-size:15px}
+.tool label.c input{margin-right:8px;transform:scale(1.15)}
+.tool input[type=text],.tool input[type=number],.tool select,.tool textarea{width:100%;padding:6px 8px;border:1px solid #D3E1FF;border-radius:7px;font:inherit;font-size:14px;background:#fff}
+.tool table{min-width:640px}
+.tool td{padding:5px 6px}
+.bar{height:10px;border-radius:99px;background:#eee;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.res{background:var(--soft);border-radius:12px;padding:12px 16px;margin:10px 0;font-size:15px}
+.res.bad{background:#fff4f4}
+.res.ok{background:#eaf6ec}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;align-items:end}
+.form label{font-size:14px}
+button.b{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 13px;font:inherit;font-size:13.5px;cursor:pointer;margin:2px 4px 2px 0}
+button.b.g{background:#fff;color:var(--ink);border:1px solid #ccc}
+pre.out{white-space:pre;overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:Consolas,monospace;font-size:13px;margin:10px 0}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;padding:12px 16px}article{padding:22px 18px}h1{font-size:25px}.form{grid-template-columns:1fr}}
+text{font-family:Inter,"Segoe UI",-apple-system,Arial,sans-serif}
+.aib{background:#F1F4FA;border:1.5px solid #1B2C48;border-radius:12px;padding:14px 16px;margin:18px 0}.aib h3{margin:0 0 6px;color:#1B2C48}.aib pre{white-space:pre-wrap;background:#fff;border:1px solid #D3E1FF;border-radius:8px;padding:10px;font:13px/1.5 Inter,sans-serif;margin:8px 0}.aib .b3{font-size:14px;margin:4px 0}.aib button{background:#1B2C48;color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit;font-size:14px}</style><style>@media(max-width:600px){main{min-width:0;overflow-wrap:anywhere}main input,main select,main textarea,main pre{max-width:100%;min-width:0}main table{display:block;overflow-x:auto}main .tool{overflow-x:auto}}</style></head><body>
+<header><a href="index.html" style="color:inherit;text-decoration:none"><b>← Shopee từ 0 đến đơn đầu tiên</b></a><span class="tag">Chương 9 · Agent AI vận hành shop</span></header>
+<div class="layout"><aside id="side"></aside><main>
+<article id="j1">
+<div class="eyebrow">Chương 9 · Bài 1</div>
+<h1>Giao việc nào cho agent, việc nào giữ lại</h1>
+<div class="meta">Bài đọc + công cụ phân loại việc · khoảng 14 phút</div>
+<div class="goal"><b>Sau bài này bạn:</b> phân loại được việc của shop thành ba nhóm (agent tự làm, agent soạn bạn duyệt, người làm) và có nguyên tắc rõ để không bao giờ để agent tự làm việc nguy hiểm.</div>
+
+<p>Agent AI là người giúp việc tốc độ cao nhưng không chịu trách nhiệm thay bạn. Nó có thể soạn nhanh, đọc nhanh, tổng hợp nhanh. Nó cũng có thể <b>nhầm, bịa, hiểu sai ý</b>. Vì vậy quy tắc đầu tiên là: việc nào có hậu quả ra bên ngoài thì phải có người duyệt.</p>
+<figure><svg id="figJ1" viewBox="0 0 760 200" role="img" aria-label="Ba nhóm việc"></svg><figcaption>Hình 1. Ba nhóm việc: agent tự làm (nội bộ, đọc), agent soạn rồi duyệt (ra ngoài), người làm (tiền, xóa, quyết định)</figcaption></figure>
+<h2>Nguyên tắc chia việc</h2>
+<ul><li><b>Agent tự làm:</b> việc nội bộ, đọc và tổng hợp, không gây hậu quả ra ngoài. Ví dụ: tóm tắt số liệu, kiểm tra chính tả mô tả, lập danh sách việc.</li>
+<li><b>Agent soạn, bạn duyệt rồi mới gửi:</b> mọi thứ gửi ra ngoài cho khách, sàn hay người khác: trả lời tin nhắn, trả lời đánh giá, bài đăng, mô tả sản phẩm.</li>
+<li><b>Người làm:</b> việc liên quan tiền (thanh toán, hoàn tiền, đổi giá hàng loạt), xóa dữ liệu, thay đổi cấu trúc dữ liệu, việc mới chưa từng làm.</li></ul>
+<div class="warn"><b>Không giao cho agent:</b> chat giả danh khách, viết đánh giá giả, tạo nhiều tài khoản, né quy định của sàn. Đó là gian lận, dù do AI làm hay người làm. Khóa này không dạy các việc đó.</div>
+<div class="tool"><h3>Công cụ: phân loại việc của shop</h3><p style="font-size:14px;color:var(--mute);margin:0 0 8px">Tích các cờ nguy hiểm và chọn cách giao. Công cụ cảnh báo nếu chọn sai.</p><div id="tkBox"></div><button class="b" id="tkAdd">+ Thêm việc</button><div class="res" id="tkOut"></div></div>
+<div class="src">Bảng này mình điền sẵn vài việc ví dụ. Bạn sửa theo shop của bạn. Quy tắc cảnh báo là quy tắc của khóa dựa trên cách làm việc bạn đã đặt.</div>
+<div class="hw"><h3>Bài tập</h3><ol><li>Liệt kê 15 việc lặp lại của shop và phân loại.</li><li>Chọn 2 việc ở nhóm "soạn rồi duyệt" để làm đầu tiên.</li></ol></div>
+<div class="nav"><a href="chuong-8.html#i3">← Chương 8</a><a href="#j2">Bài sau: Viết bản giao việc →</a></div>
+</article>
+<article id="j2">
+<div class="eyebrow">Chương 9 · Bài 2</div>
+<h1>Viết bản giao việc cho agent: rõ đến mức người lạ cũng làm được</h1>
+<div class="meta">Bài đọc + công cụ soạn bản giao việc · khoảng 14 phút</div>
+<div class="goal"><b>Sau bài này bạn:</b> viết được bản giao việc đủ năm phần (vai trò, đầu vào, đầu ra, điều cấm, điểm duyệt), và có sẵn mẫu cho 4 việc đầu tiên của shop.</div>
+
+<p>Agent làm tốt hay dở phụ thuộc phần lớn vào bản giao việc. Giao mơ hồ thì nhận về kết quả mơ hồ. Một bản giao việc tốt gồm năm phần.</p>
+<figure><svg id="figJ2" viewBox="0 0 760 150" role="img" aria-label="Năm phần của bản giao việc"></svg><figcaption>Hình 2. Năm phần của một bản giao việc</figcaption></figure>
+<table><tr><th>Phần</th><th>Trả lời câu hỏi</th></tr><tr><td>Vai trò</td><td>Agent là ai, làm cho shop nào, giọng nói thế nào?</td></tr><tr><td>Đầu vào</td><td>Agent nhận dữ liệu gì, từ đâu?</td></tr><tr><td>Đầu ra</td><td>Kết quả trông thế nào, định dạng gì?</td></tr><tr><td>Điều cấm</td><td>Không được làm gì (bịa số liệu, tự gửi, tự đăng, dùng key...)?</td></tr><tr><td>Điểm duyệt</td><td>Người duyệt ở bước nào trước khi ra ngoài?</td></tr></table>
+<div class="warn"><b>Bảo mật:</b> không dán mật khẩu, khóa API, thông tin thẻ vào bản giao việc hay vào khung chat. Khóa để trong file cấu hình riêng hoặc ứng dụng quản lý mật khẩu. Lỡ dán thì đổi khóa ngay.</div>
+<div class="tool"><h3>Công cụ: soạn bản giao việc</h3>
+<div class="form"><label>Việc cần giao<select id="gvT"><option value="tn">Soạn trả lời tin nhắn khách</option><option value="dg">Soạn trả lời đánh giá</option><option value="sl">Tóm tắt số liệu hằng ngày</option><option value="md">Viết lại mô tả sản phẩm</option><option value="kh">Việc khác</option></select></label><label>Tên shop và giọng nói<input type="text" id="gvS" placeholder="ví dụ: shop đồ nhà bếp, giọng thân thiện, xưng em gọi anh/chị"></label><label>Đầu vào (dữ liệu agent nhận)<input type="text" id="gvIn" placeholder="ví dụ: tin nhắn khách, thông tin sản phẩm"></label><label>Điều cấm thêm của bạn<input type="text" id="gvNo" placeholder="ví dụ: không hứa giảm giá"></label></div>
+<pre class="out" id="gvOut" style="white-space:pre-wrap"></pre><button class="b" id="gvCopy">Sao chép</button> <span id="gvMsg" style="font-size:13px;color:var(--mute)"></span></div>
+<div class="hw"><h3>Bài tập</h3><ol><li>Soạn bản giao việc cho 2 việc đầu tiên bằng công cụ, dán vào công cụ AI bạn dùng, thử với 5 mẫu thật.</li><li>Ghi lại chỗ agent làm sai và bổ sung vào phần "điều cấm".</li></ol></div>
+<div class="nav"><a href="#j1">← Bài trước</a><a href="#j3">Bài sau: Quy trình mỗi ngày →</a></div>
+</article>
+<article id="j3">
+<div class="eyebrow">Chương 9 · Bài 3</div>
+<h1>Quy trình mỗi ngày với agent và đo hiệu quả thật</h1>
+<div class="meta">Bài đọc + checklist duyệt + máy tính hiệu quả + nhật ký lỗi · khoảng 12 phút</div>
+<div class="goal"><b>Sau bài này bạn:</b> có quy trình duyệt mỗi ngày, đo được agent có thật sự đáng dùng không (giờ tiết kiệm, lỗi phải sửa), và nhìn ra lúc nào nên dừng hoặc chỉnh lại.</div>
+
+<p>Dùng agent mà không đo thì không biết nó giúp hay làm thêm việc. Cần hai con số: <b>thời gian tiết kiệm</b> và <b>thời gian phải sửa lỗi của agent</b>.</p>
+<figure><svg id="figJ3" viewBox="0 0 760 150" role="img" aria-label="Vòng một ngày với agent"></svg><figcaption>Hình 3. Vòng một ngày: agent soạn → bạn duyệt → gửi → ghi lỗi → chỉnh bản giao việc</figcaption></figure>
+<div class="tool"><h3>Checklist duyệt trước khi gửi ra ngoài</h3><div id="ckJ"></div></div>
+<div class="tool"><h3>Máy tính hiệu quả</h3><p style="font-size:14px;color:var(--mute);margin:0 0 8px">Số mặc định chỉ để minh họa. Đo thời gian thật trong 1 tuần.</p>
+<div class="form"><label>Số lần agent hỗ trợ mỗi tuần<input type="number" id="efN" value="40"></label><label>Phút làm tay mỗi lần (không có agent)<input type="number" id="efM" value="6" step="0.5"></label><label>Phút duyệt và sửa mỗi lần (có agent)<input type="number" id="efA" value="2" step="0.5"></label><label>Chi phí công cụ AI mỗi tháng (đ)<input type="number" id="efC" value="500000"></label><label>Giá trị một giờ của bạn (đ)<small>tự đặt, ví dụ lãi trung bình mỗi giờ bạn bán hàng</small><input type="number" id="efV" value="100000"></label></div><div class="res" id="efOut"></div></div>
+<h2>Nhật ký lỗi của agent</h2>
+<div class="tool"><div id="lgBox"></div><button class="b" id="lgAdd">+ Thêm lỗi</button><div class="res" id="lgOut"></div></div>
+<div class="src">Mình không biết agent của bạn tiết kiệm được bao nhiêu. Máy tính này chỉ cho biết kết quả từ số bạn đo. Nếu số phút duyệt gần bằng số phút làm tay thì agent chưa đáng dùng cho việc đó.</div>
+<div class="hw"><h3>Bài tập</h3><ol><li>Đo thời gian 10 lần làm tay và 10 lần dùng agent cho cùng một việc.</li><li>Ghi 5 lỗi agent mắc nhiều nhất vào nhật ký và sửa bản giao việc.</li></ol></div>
+<div class="nav"><a href="#j2">← Bài trước</a><a href="#j4">Bài sau: Dựng shop cùng AI →</a></div>
+</article>
+<article id="j4">
+<div class="eyebrow">Chương 9 · Bài 4</div>
+<h1>Dựng shop từ 0 cùng AI trong 7 bước</h1>
+<div class="meta">Bộ prompt đánh số theo thứ tự + bảng theo dõi tiến độ · khoảng 15 phút</div>
+<div class="goal"><b>Sau bài này bạn:</b> đi hết 7 bước dựng shop với AI làm phần soạn nháp, bạn làm phần kiểm, khai báo và bấm gửi, có prompt sẵn cho từng bước.</div>
+
+<p>AI nhanh ở việc <b>soạn nháp</b>. Nó không thể thay bạn khai giấy tờ, kiểm số liệu thật trên Shopee hay chịu trách nhiệm với khách. Bảy bước dưới chia rõ: AI làm gì, bạn làm gì. Mỗi bước có prompt để sao chép.</p>
+<figure><svg id="figJ4" viewBox="0 0 760 130" role="img" aria-label="Bảy bước dựng shop cùng AI"></svg><figcaption>Hình 4. Bảy bước: ngách → hồ sơ → sản phẩm → ảnh → kéo khách → chăm khách → đo</figcaption></figure>
+<div class="warn">Không đưa cho AI: CCCD, mã số thuế, số tài khoản ngân hàng, mật khẩu, mã OTP. Số liệu và quy định AI trả về phải đối chiếu nguồn Shopee. AI không đăng sản phẩm, không gửi tin nhắn thay bạn.</div>
+<div class="tool"><h3>Bảy bước, tích khi xong</h3><div id="sdBox"></div><div class="res" id="sdOut"></div></div>
+<div class="src">Prompt là mẫu để bạn sửa theo shop của mình. Kết quả AI trả về chưa chắc đúng, luôn đọc và kiểm trước khi dùng. Chi tiết từng bước có ở khung "Làm với AI" trong chương 2 đến 6.</div>
+<div class="hw"><h3>Bài tập</h3><ol><li>Đi qua 7 bước với một sản phẩm thật, tích từng bước.</li><li>Ghi 3 chỗ AI soạn sai và đưa vào mục "điều cấm" của bản giao việc (bài 9.2).</li></ol></div>
+<div class="nav"><a href="#j3">← Bài trước</a><a href="mo-rong.html">Chương mở rộng: nhiều shop →</a></div>
+</article>
+
+<p style="font-size:13px;color:#607490;margin:28px 0">Phí và quy định tra cứu đến tháng 12/2026. Shopee thay đổi thường xuyên, hãy kiểm tra lại trong Kênh Người Bán trước khi áp dụng.</p>
+</main></div>
+<script>
+
+const NS="http://www.w3.org/2000/svg",accent="#2563EB",ink="#0D1B33",soft="#EEF3FF",blue="#1B2C48",red="#c92a2a",green="#2b8a3e";
+function el(p,n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;p.appendChild(e);return e}
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+const $=id=>document.getElementById(id);const fmt=n=>Math.round(n).toLocaleString('vi-VN');const num=id=>+$(id).value||0;
+function wrap(t,n){const r=[];let c="";t.split(' ').forEach(w=>{if((c+' '+w).trim().length>n){r.push(c.trim());c=w}else c+=' '+w});if(c.trim())r.push(c.trim());return r}
+function box(s,x,y,w,h,fill,stroke,r){return el(s,'rect',{x,y,width:w,height:h,rx:r||12,fill,stroke:stroke||"none","stroke-width":2})}
+function txt(s,x,y,t,sz,w,fill,anchor){return el(s,'text',{x,y,"font-size":sz||14,"font-weight":w||500,fill:fill||ink,"text-anchor":anchor||"start"},t)}
+function multi(s,x,y,t,n,lh,sz,w,fill,anchor){wrap(t,n).forEach((l,i)=>txt(s,x,y+i*lh,l,sz,w,fill,anchor))}
+function arrow(s,x,y,len){el(s,'path',{d:`M${x} ${y} l${len} 0 m-6 -6 l6 6 l-6 6`,stroke:"#607490","stroke-width":2.5,fill:"none"})}
+function steps(id,d,cols,h){const s=$(id);const W=760,gap=14,w=(W-20-gap*(cols-1))/cols;d.forEach((t,i)=>{const c=i%cols,r=Math.floor(i/cols),x=10+c*(w+gap),y=10+r*(h+gap);box(s,x,y,w,h,soft,accent);el(s,'circle',{cx:x+24,cy:y+24,r:14,fill:accent});txt(s,x+24,y+29,String(i+1),13,700,"#fff","middle");txt(s,x+46,y+29,t[0],14,700);multi(s,x+16,y+58,t[1],Math.floor(w/7.2),18,12.5,500,"#49596E")});}
+function checklist(id,key,items){const b=$(id);let st=JSON.parse(store.get(key)||'{}');b.innerHTML=items.map((t,i)=>`<label class="c"><input type="checkbox" data-i="${i}" ${st[i]?'checked':''}>${t}</label>`).join('')+`<div class="bar"><i id="${id}bar"></i></div><div id="${id}out" style="font-size:14px"></div>`;
+ function u(){const n=items.filter((_,i)=>st[i]).length;$(id+'bar').style.width=n/items.length*100+'%';$(id+'out').innerHTML=`Đã xong <b>${n}/${items.length}</b> mục.`}
+ b.addEventListener('change',e=>{st[e.target.dataset.i]=e.target.checked;store.set(key,JSON.stringify(st));u()});u()}
+function copyBtn(btn,msg,getter){$(btn).onclick=()=>{const m=$(msg),t=getter();if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>m.textContent='Đã sao chép.',()=>m.textContent='Trình duyệt chặn sao chép, bạn bôi đen và copy tay.');else m.textContent='Trình duyệt chặn sao chép, bạn bôi đen và copy tay.'}}
+function bindInputs(ids,fn){ids.forEach(i=>{$(i).addEventListener('input',fn);$(i).addEventListener('change',fn)});fn()}
+
+$('side').innerHTML='<a class="done" href="chuong-1.html">1. Bắt đầu, bản đồ</a><a class="done" href="chuong-2.html">2. Chọn ngách, sản phẩm</a><a class="done" href="chuong-3.html">3. Thiết lập shop</a><a class="done" href="chuong-4.html">4. Đăng sản phẩm và SEO</a><a class="done" href="chuong-5.html">5. Có đơn đầu tiên đúng luật</a><a class="done" href="chuong-6.html">6. Đánh giá, chăm khách</a><a class="done" href="chuong-7.html">7. Quảng cáo, vận hành hằng ngày</a><a class="done" href="chuong-8.html">8. Tư duy kinh doanh, tài chính</a><h4>Chương 9 · Vận hành shop bằng agent AI</h4><a href="#j1" data-id="j1">9.1 Giao việc nào cho agent, việc nào giữ lại</a><a href="#j2" data-id="j2">9.2 Viết bản giao việc cho agent</a><a href="#j3" data-id="j3">9.3 Quy trình mỗi ngày và đo hiệu quả</a><a href="#j4" data-id="j4">9.4 Dựng shop từ 0 cùng AI trong 7 bước</a><a class="done" href="mo-rong.html">Mở rộng: nhiều shop</a>';
+function route(){const id=(location.hash||'#j1').slice(1);document.querySelectorAll('article').forEach(a=>a.classList.toggle('on',a.id===id));document.querySelectorAll('#side a[data-id]').forEach(a=>a.classList.toggle('on',a.dataset.id===id));window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+(function(){const s=$('figJ1');[["Agent tự làm","Nội bộ, đọc, tổng hợp",soft,accent],["Soạn, bạn duyệt","Mọi thứ gửi ra ngoài","#D3E1FF",accent],["Người làm","Tiền, xóa dữ liệu, việc mới","#FDEBEA",red]].forEach((t,i)=>{const x=10+i*250;box(s,x,15,236,150,t[2],t[3]);txt(s,x+118,70,t[0],17,700,ink,"middle");txt(s,x+118,100,t[1],13,500,"#49596E","middle");if(i<2)arrow(s,x+238,90,10)})})();
+steps('figJ2',[["Vai trò","Là ai, giọng nào"],["Đầu vào","Dữ liệu nhận"],["Đầu ra","Kết quả, định dạng"],["Điều cấm","Không bịa, không tự gửi"],["Điểm duyệt","Người duyệt ở đâu"]],5,100);
+steps('figJ3',[["Agent soạn","Nháp, chưa gửi"],["Bạn duyệt","Đọc, sửa, đồng ý"],["Gửi","Bạn bấm gửi"],["Ghi lỗi","Chỗ agent sai"],["Chỉnh","Sửa bản giao việc"]],5,100);
+/* phân loại việc */
+const MODE=["Agent tự làm","Soạn, bạn duyệt","Người làm"];
+let tk=JSON.parse(store.get('shopee_c9_tk')||'null')||[{t:"Tóm tắt số liệu hôm qua",o:0,m:0,x:0,mode:0},{t:"Soạn trả lời tin nhắn khách",o:1,m:0,x:0,mode:1},{t:"Soạn trả lời đánh giá",o:1,m:0,x:0,mode:1},{t:"Đổi giá hàng loạt",o:0,m:1,x:0,mode:2},{t:"Hoàn tiền cho khách",o:1,m:1,x:0,mode:2},{t:"Xóa sản phẩm cũ",o:0,m:0,x:1,mode:2}];
+function tkDraw(){$('tkBox').innerHTML='<table><tr><th>Việc</th><th>Gửi ra ngoài</th><th>Liên quan tiền</th><th>Xóa dữ liệu</th><th>Giao cho</th><th></th></tr>'+tk.map((x,i)=>`<tr><td><input type="text" value="${esc(x.t)}" data-i="${i}" data-f="t"></td>${['o','m','x'].map(f=>`<td style="text-align:center"><input type="checkbox" style="width:auto" ${x[f]?'checked':''} data-i="${i}" data-f="${f}"></td>`).join('')}<td><select data-i="${i}" data-f="mode">${MODE.map((m,k)=>`<option value="${k}" ${k==x.mode?'selected':''}>${m}</option>`).join('')}</select></td><td><button class="b g" data-del="${i}">×</button></td></tr>`).join('')+'</table>';tkSum()}
+function tkSum(){const w=[],c=[0,0,0];tk.forEach(x=>{c[x.mode]++;const need=(x.m||x.x)?2:(x.o?1:0);if(x.mode<need)w.push(`<li><b>${esc(x.t||'(chưa đặt tên)')}</b>: ${x.m||x.x?'liên quan tiền hoặc xóa dữ liệu thì người làm':'gửi ra ngoài thì phải có người duyệt'}, đang để "${MODE[x.mode]}".</li>`)});
+ const o=$('tkOut');o.className='res'+(w.length?' bad':' ok');o.innerHTML=`Tự làm: ${c[0]} · Soạn rồi duyệt: ${c[1]} · Người làm: ${c[2]}.`+(w.length?'<br><b>Cần sửa:</b><ul style="margin:6px 0 0;padding-left:18px">'+w.join('')+'</ul>':'<br>Các việc đã đặt mức duyệt đúng với quy tắc của khóa.')}
+$('tkBox').addEventListener('input',e=>{const i=e.target.dataset.i;if(i===undefined)return;const f=e.target.dataset.f;tk[+i][f]=f==='t'?e.target.value:(f==='mode'?+e.target.value:(e.target.checked?1:0));store.set('shopee_c9_tk',JSON.stringify(tk));tkSum()});
+$('tkBox').addEventListener('change',e=>{const i=e.target.dataset.i;if(i===undefined)return;const f=e.target.dataset.f;if(f==='t')return;tk[+i][f]=f==='mode'?+e.target.value:(e.target.checked?1:0);store.set('shopee_c9_tk',JSON.stringify(tk));tkSum()});
+$('tkBox').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!==undefined){tk.splice(+d,1);store.set('shopee_c9_tk',JSON.stringify(tk));tkDraw()}});
+$('tkAdd').onclick=()=>{tk.push({t:"",o:0,m:0,x:0,mode:0});store.set('shopee_c9_tk',JSON.stringify(tk));tkDraw()};tkDraw();
+/* bản giao việc */
+const GV={tn:{n:"Soạn trả lời tin nhắn khách",o:"Bản nháp trả lời (tối đa 5 câu), kèm ghi chú nếu thiếu thông tin cần hỏi lại bạn.",no:"Không hứa giá, giảm giá, ngày giao nếu không có trong dữ liệu. Không kéo khách ra ngoài Shopee."},dg:{n:"Soạn trả lời đánh giá",o:"Bản nháp trả lời ngắn, lịch sự, nêu đúng vấn đề khách nêu và cách shop xử lý.",no:"Không tranh cãi, không đòi khách xóa đánh giá, không tiết lộ thông tin khách."},sl:{n:"Tóm tắt số liệu hằng ngày",o:"Bảng ngắn: đơn, doanh thu, đơn hủy, đánh giá mới, 3 điều đáng chú ý.",no:"Không đoán số khi dữ liệu thiếu, ghi rõ 'không có dữ liệu'."},md:{n:"Viết lại mô tả sản phẩm",o:"Mô tả theo cấu trúc: đoạn mở đầu 50–100 chữ, 3 mục có tiêu đề, thông số, cách dùng.",no:"Không sao chép mô tả của nguồn khác, không bịa tính năng, không nhồi từ khóa."},kh:{n:"Việc khác",o:"(bạn mô tả kết quả mong muốn)",no:""}};
+function gv(){const g=GV[$('gvT').value],s=$('gvS').value.trim()||'[tên shop và giọng nói]',i=$('gvIn').value.trim()||'[dữ liệu agent nhận]',no=$('gvNo').value.trim();
+ $('gvOut').textContent=`VAI TRÒ\nBạn là trợ lý của ${s}. Nhiệm vụ: ${g.n}.\n\nĐẦU VÀO\n${i}\n\nĐẦU RA\n${g.o}\n\nĐIỀU CẤM\n- ${g.no||'(bạn bổ sung)'}\n${no?'- '+no+'\n':''}- Không bịa thông tin. Không biết thì ghi "chưa biết".\n- Không tự gửi, tự đăng, tự trả tiền. Chỉ soạn bản nháp.\n- Không yêu cầu hoặc lưu mật khẩu, khóa API, thông tin thẻ.\n\nĐIỂM DUYỆT\nMọi thứ gửi ra ngoài đều chờ bạn duyệt. Ghi rõ chỗ nào em không chắc để bạn kiểm.`}
+bindInputs(['gvT','gvS','gvIn','gvNo'],gv);copyBtn('gvCopy','gvMsg',()=>$('gvOut').textContent);
+/* duyệt */
+checklist('ckJ','shopee_c9_ck',["Đã đọc toàn bộ bản nháp, không chỉ đọc lướt","Số liệu, giá, ngày giao đều đúng với dữ liệu thật","Không có thông tin bịa hoặc cam kết ngoài khả năng","Không có thông tin riêng của khách bị lộ","Giọng nói đúng với shop","Không dẫn khách giao dịch ngoài Shopee","Bạn tự bấm gửi hoặc đăng"]);
+/* hiệu quả */
+function ef(){const n=num('efN'),m=num('efM'),a=num('efA'),c=num('efC'),v=num('efV'),saved=n*(m-a)/60*4.33,val=saved*v,net=val-c,o=$('efOut');
+ o.className='res'+(net>0?' ok':' bad');o.innerHTML=`Giờ tiết kiệm mỗi tháng: <b>${saved.toFixed(1)} giờ</b> (≈ ${fmt(val)} đ theo giá trị giờ bạn đặt).<br>Sau khi trừ chi phí công cụ: <b style="color:${net<0?red:green}">${fmt(net)} đ/tháng</b>.`+(a>=m?'<br><b>Thời gian duyệt và sửa bằng hoặc hơn làm tay:</b> việc này chưa nên giao cho agent.':'')+'<br>Giá trị này tính theo giá giờ bạn tự đặt, không phải doanh thu thêm.'}
+bindInputs(['efN','efM','efA','efC','efV'],ef);
+/* nhật ký lỗi */
+let lg=JSON.parse(store.get('shopee_c9_lg')||'null')||[{k:"",f:""}];
+const KIND=["","Bịa thông tin","Sai giọng","Sai số liệu","Quá dài/ngắn","Làm vượt việc được giao","Khác"];
+function lgDraw(){$('lgBox').innerHTML='<table><tr><th style="width:200px">Loại lỗi</th><th>Đã sửa bản giao việc thế nào</th></tr>'+lg.map((x,i)=>`<tr><td><select data-i="${i}" data-f="k">${KIND.map(k=>`<option ${k===x.k?'selected':''}>${k}</option>`).join('')}</select></td><td><input type="text" value="${esc(x.f)}" data-i="${i}" data-f="f"></td></tr>`).join('')+'</table>';lgSum()}
+function lgSum(){const c={};lg.forEach(x=>{if(x.k)c[x.k]=(c[x.k]||0)+1});const e=Object.entries(c).sort((a,b)=>b[1]-a[1]),o=$('lgOut');o.className='res';o.innerHTML=e.length?'Lỗi hay gặp nhất: '+e.map(x=>`<b>${x[0]}</b> (${x[1]})`).join(', ')+'.':'Ghi lỗi để thấy lỗi nào lặp lại.'}
+$('lgBox').addEventListener('input',e=>{const i=e.target.dataset.i;if(i===undefined)return;lg[+i][e.target.dataset.f]=e.target.value;store.set('shopee_c9_lg',JSON.stringify(lg));lgSum()});
+$('lgBox').addEventListener('change',e=>{const i=e.target.dataset.i;if(i===undefined)return;lg[+i][e.target.dataset.f]=e.target.value;store.set('shopee_c9_lg',JSON.stringify(lg));lgSum()});
+$('lgAdd').onclick=()=>{lg.push({k:"",f:""});store.set('shopee_c9_lg',JSON.stringify(lg));lgDraw()};lgDraw();
+
+steps('figJ4',[["1 Ngách","AI gợi ý"],["2 Hồ sơ","Tên, mô tả"],["3 Sản phẩm","Tên, mô tả"],["4 Ảnh","Bạn chụp, AI chỉnh"],["5 Kéo khách","Bài, video"],["6 Chăm khách","Nháp trả lời"],["7 Đo","Số thật"]],7,100);
+const SD=[
+["1. Chọn ngách","Gợi ý ngách, lập bảng so sánh.","Tự xem giá, đối thủ trên Shopee; kiểm danh mục cấm.","Tôi là người bán mới trên Shopee Việt Nam, vốn [số tiền], có [nguồn hàng]. Gợi ý 10 ngách, lập bảng: khách, rủi ro (hàng cấm, đổi trả), cách kiểm chứng. Không bịa số liệu doanh thu."],
+["2. Tên và mô tả shop","10 tên shop ≤30 ký tự, mô tả shop 400+ chữ.","Tên không chứa Shopee/official/thương hiệu người khác. Tự khai giấy tờ, không đưa AI.","Đề xuất 10 tên shop tối đa 30 ký tự cho shop bán [loại hàng], không chứa Shopee, official, flagship. Viết mô tả shop 400-500 chữ chỉ từ thông tin sau: [thông tin thật]."],
+["3. Tên và mô tả sản phẩm","5 tên, mô tả theo cấu trúc.","Thông số đúng hàng thật, xóa chỗ AI tự thêm.","Sản phẩm [tên], thông số thật [liệt kê], từ khóa [từ khóa]. Viết 5 tên tối đa [số] ký tự, từ khóa chính đứng đầu; rồi mô tả chỉ từ thông tin trên. Thiếu thì hỏi lại."],
+["4. Ảnh sản phẩm","Gợi ý bố cục ảnh, danh sách ảnh cần chụp, chỉnh nền, độ sáng.","Ảnh phải đúng hàng thật, không dựng cảnh hay màu sai thực tế.","Liệt kê 8 ảnh cần chụp cho [sản phẩm] để khách thấy rõ thật: toàn cảnh, cận cảnh, kích thước, cách dùng, đóng gói. Với mỗi ảnh ghi góc chụp và ánh sáng."],
+["5. Kéo khách","5 bài đăng, kịch bản video 30-45 giây.","Số liệu, câu chuyện thật. Bạn tự đăng.","Viết 5 bài Facebook dưới 150 chữ và 1 kịch bản video 30-45 giây cho [sản phẩm], chỉ dùng thông tin: [liệt kê]. Chỉ kèm link Shopee, không để số điện thoại hay Zalo."],
+["6. Chăm khách","Nháp trả lời chat và đánh giá.","Đọc từng câu rồi mới gửi. Không hứa điều chưa cho phép.","Soạn nháp trả lời 10 câu hỏi khách hay hỏi về [sản phẩm] và 5 đánh giá chê, 2-3 câu mỗi cái, giọng [thân thiện]. Cách xử lý tôi cho phép: [liệt kê]."],
+["7. Đo và chỉnh","Tóm tắt số liệu tuần, chỉ ra khâu yếu.","Số liệu lấy từ Kênh Người Bán, đối chiếu lại số AI tóm.","Đây là số tuần này và tuần trước của shop: [dán số]. So sánh, chỉ ra khâu giảm nhiều nhất (hiển thị, click, thêm giỏ, đơn), gợi ý 3 việc thử. Không đoán số còn thiếu."]];
+let sd=JSON.parse(store.get('shopee_c9_sd')||'{}');
+function sdDraw(){$('sdBox').innerHTML=SD.map((s,i)=>`<div style="border:1px solid #D3E1FF;border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff"><label class="c"><input type="checkbox" data-i="${i}" ${sd[i]?'checked':''}> <b>${s[0]}</b></label><div style="font-size:14px"><b>AI:</b> ${s[1]}<br><b>Bạn kiểm:</b> ${s[2]}</div><pre class="out" style="white-space:pre-wrap;font-size:13px">${esc(s[3])}</pre><button class="b g" data-c="${i}">Sao chép prompt</button></div>`).join('');sdSum()}
+function sdSum(){const n=SD.filter((x,i)=>sd[i]).length,o=$('sdOut');o.className='res'+(n==7?' ok':'');o.innerHTML=`Đã xong <b>${n}/7</b> bước.`+(n==7?' Giờ tự đọc lại toàn bộ trước khi đăng, rồi đo số thật sau một tuần.':'')}
+$('sdBox').addEventListener('change',e=>{if(e.target.dataset.i===undefined)return;sd[e.target.dataset.i]=e.target.checked;store.set('shopee_c9_sd',JSON.stringify(sd));sdSum()});
+$('sdBox').addEventListener('click',e=>{const c=e.target.dataset.c;if(c===undefined)return;const b=e.target,t=SD[+c][3];(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>b.textContent='Đã sao chép',()=>b.textContent='Chặn sao chép, copy tay')});
+sdDraw();
+
+route();
+</script></body></html>

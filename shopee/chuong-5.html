@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopee từ 0 đến đơn đầu tiên – Chương 5</title>
+<style>
+:root{--accent:#2563EB;--soft:#EEF3FF;--ink:#0D1B33;--mute:#49596E;--line:#E7EAEF;--bg:#FAF9F6;--blue:#1B2C48;--green:#2b8a3e}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:12px 24px;display:flex;align-items:center;gap:12px}
+header span.tag{background:var(--soft);color:var(--accent);font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.layout{display:grid;grid-template-columns:300px 1fr;max-width:1240px;margin:0 auto}
+aside{padding:24px 16px 48px 24px;position:sticky;top:53px;align-self:start;max-height:calc(100vh - 53px);overflow:auto}
+aside h4{margin:18px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+aside a{display:block;padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.4}
+aside a:hover{background:#EEF3FF}
+aside a.on{background:var(--soft);color:var(--accent);font-weight:700}
+aside a.done{color:var(--mute)}
+aside .soon{padding:6px 12px;font-size:13px;color:#999}
+main{padding:32px 24px 80px;min-width:0}
+article{display:none;max-width:800px;background:#fff;border-radius:16px;padding:36px 44px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+article.on{display:block}
+.eyebrow{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:30px;line-height:1.25;margin:6px 0 8px}
+.meta{color:var(--mute);font-size:13px;margin-bottom:20px}
+h2{font-size:21px;margin:34px 0 8px}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 14px}
+ol,ul{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+.goal{background:var(--soft);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:0 0 22px}
+.callout{background:#EEF3FF;border-left:4px solid var(--blue);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.warn{background:#fff4f4;border-left:4px solid #c92a2a;padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.src{background:#f4f4f1;border-left:4px solid #999;padding:10px 14px;border-radius:0 10px 10px 0;margin:18px 0;font-size:13.5px;color:#555}
+.fill{background:#fff9db;border:1.5px dashed #e0b400;padding:12px 16px;border-radius:10px;margin:16px 0;font-size:15px}
+.fill b{color:#8a6d00}
+.chk{display:inline-block;background:#fff3bf;color:#7a5b00;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;margin-left:4px;vertical-align:1px}
+figure{margin:22px 0;padding:0}
+figure svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px;text-align:center}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#F4F7FC}
+.hw{border:2px solid var(--accent);border-radius:14px;padding:16px 20px;margin:30px 0 10px}
+.hw h3{margin:0 0 8px;color:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.nav a{border:1px solid var(--line);border-radius:10px;padding:10px 16px;text-decoration:none;color:var(--ink);font-size:14px;background:#F4F7FC}
+.nav a:hover{border-color:var(--accent)}
+.tool{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;background:#FAFBFE;overflow-x:auto}
+.tool h3{margin:0 0 8px}
+.tool label.c{display:block;margin:5px 0;cursor:pointer;font-size:15px}
+.tool label.c input{margin-right:8px;transform:scale(1.15)}
+.tool input[type=text],.tool input[type=number],.tool select,.tool textarea{width:100%;padding:6px 8px;border:1px solid #D3E1FF;border-radius:7px;font:inherit;font-size:14px;background:#fff}
+.tool table{min-width:640px}
+.tool td{padding:5px 6px}
+.bar{height:10px;border-radius:99px;background:#eee;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.res{background:var(--soft);border-radius:12px;padding:12px 16px;margin:10px 0;font-size:15px}
+.res.bad{background:#fff4f4}
+.res.ok{background:#eaf6ec}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;align-items:end}
+.form label{font-size:14px}
+button.b{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 13px;font:inherit;font-size:13.5px;cursor:pointer;margin:2px 4px 2px 0}
+button.b.g{background:#fff;color:var(--ink);border:1px solid #ccc}
+pre.out{white-space:pre;overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:Consolas,monospace;font-size:13px;margin:10px 0}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;padding:12px 16px}article{padding:22px 18px}h1{font-size:25px}.form{grid-template-columns:1fr}}
+text{font-family:Inter,"Segoe UI",-apple-system,Arial,sans-serif}
+.aib{background:#F1F4FA;border:1.5px solid #1B2C48;border-radius:12px;padding:14px 16px;margin:18px 0}.aib h3{margin:0 0 6px;color:#1B2C48}.aib pre{white-space:pre-wrap;background:#fff;border:1px solid #D3E1FF;border-radius:8px;padding:10px;font:13px/1.5 Inter,sans-serif;margin:8px 0}.aib .b3{font-size:14px;margin:4px 0}.aib button{background:#1B2C48;color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit;font-size:14px}</style>
+<style>@media(max-width:600px){main{min-width:0;overflow-wrap:anywhere}main input,main select,main textarea,main pre{max-width:100%;min-width:0}main table{display:block;overflow-x:auto}main .tool{overflow-x:auto}}</style></head>
+<body>
+<header><a href="index.html" style="color:inherit;text-decoration:none"><b>← Shopee từ 0 đến đơn đầu tiên</b></a><span class="tag">Chương 5</span></header>
+<div class="layout">
+<aside id="side"></aside>
+<main>
+
+<!-- ============ 5.1 ============ -->
+<article id="e0">
+  <div class="eyebrow">Chương 5 · Bài 1</div>
+  <h1>Làm sao để có đơn hàng đầu tiên</h1>
+  <div class="meta">Bài đọc + công cụ lập kế hoạch 14 ngày và soạn tin nhắn mời mua · khoảng 15 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> có danh sách các nguồn khách thật có thể tiếp cận ngay, biết thứ tự làm, và có bản kế hoạch 14 ngày với con số do chính bạn ước lượng.</div>
+
+  <p>Shop mới có hai thứ khách không thích: chưa có đánh giá và chưa có ai mua. Vì vậy đơn đầu tiên khó hơn đơn thứ mười. Cách vượt qua hợp lệ là <b>mang khách thật tới một trang sản phẩm đã sẵn sàng</b>, rồi giảm bớt nỗi lo của họ bằng ưu đãi hợp lý và dịch vụ tốt.</p>
+
+  <div class="callout"><b>Thứ tự bắt buộc:</b> (1) trang sản phẩm chuẩn (chương 4), (2) tính lãi (bài 2.3), (3) thiết lập shop xong (chương 3), rồi mới (4) kéo khách. Kéo khách vào một trang chưa chuẩn là đốt công sức.</div>
+
+  <h2>Sáu nguồn khách đầu tiên</h2>
+  <figure>
+    <svg id="figSources" viewBox="0 0 760 380" role="img" aria-label="Sáu nguồn khách đầu tiên cho shop mới"></svg>
+    <figcaption>Hình 0. Sáu nguồn khách thật. Làm từ nguồn gần nhất (người đã tin bạn) ra xa</figcaption>
+  </figure>
+  <table>
+    <tr><th>Nguồn</th><th>Làm thế nào</th><th>Lưu ý</th></tr>
+    <tr><td><b>1. Người đã biết và tin bạn</b></td><td>Người quen, khách cũ, nhóm bạn có nhu cầu thật với sản phẩm. Nhắn riêng, nói rõ sản phẩm là gì và gửi link Shopee.</td><td>Chỉ mời người <b>thật sự cần</b>. Họ tự quyết định mua, tự thanh toán, tự nhận xét sau khi dùng.</td></tr>
+    <tr><td><b>2. Trang, nhóm, kênh bạn đang có</b></td><td>Đăng bài hữu ích kèm link sản phẩm trên trang cá nhân, Fanpage hoặc kênh TikTok của bạn (cùng thương hiệu và cùng đối tượng khách).</td><td>Nội dung phải giúp ích cho người xem, không chỉ bán. Không trộn khách của hai thương hiệu khác nhau.</td></tr>
+    <tr><td><b>3. Nhóm cộng đồng đúng nhu cầu</b></td><td>Tham gia nhóm Zalo, Facebook đúng ngành hàng, giúp đỡ trước, giới thiệu khi phù hợp và theo nội quy nhóm.</td><td>Đọc nội quy, không spam. Dẫn khách mua <b>trên Shopee</b>, không giao dịch ngoài sàn.</td></tr>
+    <tr><td><b>4. Voucher và khuyến mãi</b></td><td>Voucher shop, giảm giá có thời hạn, combo mua kèm. Làm theo <a href="#e1">bài 5.2</a> để không vi phạm giá ảo và <a href="#e2">bài 5.3</a> khi thêm nhiều sản phẩm.</td><td>Tính lãi sau ưu đãi (bài 2.3). Ưu đãi để kéo khách đầu tiên, không để bán lỗ ngoài kế hoạch.</td></tr>
+    <tr><td><b>5. Sản phẩm đầu phễu</b></td><td>Một sản phẩm giá rất dễ chịu để khách thử shop (bài 4.7), kèm lời mời xem sản phẩm chính.</td><td>Phải tính trước chi phí, không bán lỗ ngoài ý muốn.</td></tr>
+    <tr><td><b>6. Video, Live, tiếp thị liên kết và quảng cáo</b></td><td>Video ngắn có link sản phẩm, Live đơn giản, chương trình tiếp thị liên kết (người khác dẫn khách và nhận hoa hồng), quảng cáo ngân sách nhỏ khi sản phẩm đã sẵn sàng.</td><td>Học kỹ ở chương 6 và 7. Quảng cáo chỉ nên mở khi biết rõ lãi mỗi đơn (bài 2.3).</td></tr>
+  </table>
+
+  <h2>Giảm nỗi lo cho khách đầu tiên</h2>
+  <ul>
+    <li><b>Nói đúng sự thật</b> về sản phẩm. Hàng đúng như ảnh là cách tạo đánh giá tốt thật.</li>
+    <li><b>Đóng gói cẩn thận</b> và giao đúng hẹn, kèm một lời cảm ơn viết tay hoặc thẻ nhỏ nếu hợp.</li>
+    <li><b>Trả lời nhanh</b> mọi tin nhắn, kể cả câu hỏi nhỏ.</li>
+    <li><b>Nhắc khách đánh giá</b> sau khi họ đã nhận và dùng hài lòng (mẫu ở bài 4.6). Không đổi quà lấy năm sao.</li>
+  </ul>
+
+  <h2>Đơn "thật" và đơn "ảo" khác nhau ở đâu</h2>
+  <div class="warn"><b>Ranh giới mình giữ cho khóa này:</b> một đơn là hợp lệ khi <b>người mua thật sự cần hàng, tự quyết định, tự trả tiền và nhận hàng thật</b>. Tạo đơn không có nhu cầu thật (nhờ người đặt hộ để tăng số đã bán, tự đặt đơn bằng tài khoản khác, thuê người đặt rồi hủy hoặc không nhận) là thao túng số liệu. Nó vi phạm chính sách của sàn, có thể bị xóa sản phẩm, trừ điểm, khóa shop, và đó cũng là hành vi khách có thể thấy qua đánh giá và số liệu bất thường. Khóa này không dạy cách làm và không dạy cách né bị phát hiện.</div>
+  <p>Lý do thực tế, không chỉ vì luật: đơn ảo không tạo ra khách mua lại, không tạo ra đánh giá có nội dung, và làm số liệu shop sai, khiến bạn quyết định sai ở các bước sau (giá, quảng cáo, nhập hàng).</p>
+
+  <div class="tool">
+    <h3>Công cụ 1: kế hoạch 14 ngày tới đơn đầu tiên</h3>
+    <p style="font-size:14px;color:var(--mute);margin:0 0 8px">Ước lượng của chính bạn, dựa trên những gì bạn đã biết về khách. Đây là kế hoạch làm việc để biết cần tiếp cận bao nhiêu người, <b>không phải dự báo doanh thu</b>.</p>
+    <div id="plTable"></div>
+    <div class="res" id="plOut"></div>
+  </div>
+
+  <div class="tool">
+    <h3>Công cụ 2: soạn tin nhắn mời mua (gửi riêng cho khách thật có nhu cầu)</h3>
+    <div class="form">
+      <label>Tên sản phẩm<input type="text" id="mProd" placeholder="ví dụ: Bình giữ nhiệt 500ml"></label>
+      <label>Điều khách quan tâm (1 câu)<input type="text" id="mNeed" placeholder="ví dụ: anh/chị hay uống nước ở văn phòng"></label>
+      <label>Ưu đãi (nếu có)<input type="text" id="mOffer" placeholder="ví dụ: voucher giảm 10% đến hết tuần này"></label>
+      <label>Link sản phẩm trên Shopee<input type="text" id="mLink" placeholder="dán link Shopee của bạn"></label>
+    </div>
+    <div style="font-size:13px;color:var(--mute);margin-top:10px">Bản nháp (sửa lại cho đúng giọng của bạn trước khi gửi, và chỉ gửi người đã đồng ý nhận tin):</div>
+    <pre class="out" id="mOut" style="white-space:pre-wrap"></pre>
+    <button class="b" id="mCopy">Sao chép</button> <span id="mMsg" style="font-size:13px;color:var(--mute)"></span>
+  </div>
+
+  <div class="src">Bài này mình viết từ kinh nghiệm bán hàng chung và các quy định trong tài liệu của Shopee (liên kết Shopee, không giao dịch ngoài sàn, khuyến mãi, SEO). Mình chưa có số liệu tỷ lệ chuyển đổi cho từng nguồn, nên công cụ để bạn tự nhập. Mình không đưa con số "bao nhiêu ngày có đơn đầu".</div>
+  <!--first-->
+  <div class="callout"><b>Hỗ trợ đơn đầu từ Shopee:</b> từ 17/11/2026 có "Chương Trình Hỗ Trợ Khởi Động Đơn Đầu Dịch Vụ Hiển Thị" cho người bán mới, và ưu đãi miễn phí cố định 30 ngày (tối đa 200 đơn) cho shop đăng sản phẩm đầu từ 01/11/2026. Xem điều kiện ở <a href="chuong-7.html#h1">bài 7.1</a> và <a href="chuong-2.html#b3">bài 2.3</a>. Hai chương trình này không thay việc có khách thật.</div>
+
+  <div class="hw"><h3>Bài tập 5.1</h3>
+    <ol><li>Liệt kê tên ít nhất 20 người thật có nhu cầu với sản phẩm (chưa cần gửi). Điền vào kế hoạch 14 ngày.</li>
+    <li>Soạn tin nhắn mời mua và gửi cho 5 người đã đồng ý nhận tin. Ghi lại phản hồi.</li></ol></div>
+  <div class="nav"><a href="chuong-4.html#d7">← Chương 4: Cơ cấu sản phẩm</a><a href="#e1">Bài sau: Khuyến mãi và tránh giá ảo →</a></div>
+</article>
+
+<!-- ============ 5.2 ============ -->
+<article id="e1">
+  <div class="eyebrow">Chương 5 · Bài 2</div>
+  <h1>Chương trình khuyến mãi và cách tránh vi phạm "giá ảo"</h1>
+  <div class="meta">Bài đọc + công cụ kiểm tra thay đổi giá · khoảng 12 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> biết "giá ảo" là gì, vì sao shop bị phạt, và có quy tắc rõ khi đổi giá hoặc chạy khuyến mãi để không bị xóa sản phẩm và trừ điểm.</div>
+
+  <p>Khuyến mãi là cách tạo đơn hợp lệ nhanh nhất cho shop mới (bài 1.3, ngày 6). Nhưng cũng chính ở đây nhiều người bán mắc lỗi mà không biết, vì muốn "giảm giá cho đẹp". Lỗi đó tên là giá ảo.</p>
+
+  <h2>Giá ảo là gì</h2>
+  <p>Theo tài liệu của Shopee, vi phạm giá ảo là khi người bán <b>tăng giá gốc một cách bất hợp lý</b> trước khi tham gia khuyến mãi, để <b>phóng đại tỷ lệ giảm giá</b>. Hành vi này bị coi là gian lận giá cả vì khách tưởng mình được giảm lớn trong khi thực tế không rẻ hơn, nên mất niềm tin vào cả shop và Shopee.</p>
+
+  <figure>
+    <svg id="figPrice" viewBox="0 0 760 330" role="img" aria-label="So sánh cách đổi giá vi phạm và không vi phạm"></svg>
+    <figcaption>Hình 1. Cùng đích đến 120.000đ, nhưng bên trái là tăng giá gốc rồi giảm (bị coi là giá ảo), bên phải là chỉ đổi % giảm (không vi phạm). Số trong hình là ví dụ</figcaption>
+  </figure>
+
+  <h2>Hai ví dụ cùng một sản phẩm</h2>
+  <table>
+    <tr><th></th><th>Giá gốc</th><th>Khuyến mãi</th><th>Giá khách trả</th><th>Kết luận (theo tài liệu Shopee)</th></tr>
+    <tr><td><b>Ví dụ A</b><br>Bắt đầu</td><td>100.000đ</td><td>Giảm 20%</td><td>80.000đ</td><td>Bình thường</td></tr>
+    <tr><td>A: muốn tăng giá bán</td><td>100.000đ (không đổi)</td><td>Giảm xuống 10%</td><td>90.000đ</td><td><b>Không vi phạm.</b> Chỉ đổi % giảm, không đụng giá gốc.</td></tr>
+    <tr><td>B: muốn tăng giá bán</td><td>Tăng lên 150.000đ</td><td>Vẫn giảm 20%</td><td>120.000đ</td><td><b>Vi phạm giá ảo.</b> Tăng giá gốc rồi vẫn tham gia khuyến mãi.</td></tr>
+  </table>
+
+  <h2>Shopee xác định giá ảo thế nào, và hậu quả</h2>
+  <ul>
+    <li>Shopee xem <b>lịch sử thay đổi giá</b> và <b>giá thành phẩm trước và trong đợt khuyến mãi</b>. Tài liệu nói rõ đó là thông tin xem xét và không giới hạn ở đó.</li>
+    <li>Hậu quả: sản phẩm bị <b>xóa</b> ngay khi bị phát hiện, và vi phạm <b>được tính vào điểm phạt</b> trong hệ thống Sao Quả Tạ (đã học ở bài 3.5).</li>
+    <li>Quy tắc này áp dụng cho cả chương trình khuyến mãi của Shopee và chương trình của riêng shop ("Chương trình của tôi").</li>
+  </ul>
+
+  <h2>Bốn cách tăng giá an toàn</h2>
+  <figure>
+    <svg id="figSafePrice" viewBox="0 0 760 300" role="img" aria-label="Bốn cách tăng giá bán an toàn"></svg>
+    <figcaption>Hình 2. Khi cần tăng giá bán, chọn một trong bốn cách (đều theo tài liệu Shopee)</figcaption>
+  </figure>
+  <ol>
+    <li><b>Chỉ điều chỉnh % khuyến mãi, giữ nguyên giá gốc.</b> Ví dụ giá gốc 100.000đ đang giảm 10% (90.000đ). Muốn tăng giá thì giảm khuyến mãi xuống 5%, giá thành 95.000đ. Không vi phạm.</li>
+    <li><b>Có thể tăng giá gốc nếu có chứng từ</b> chính thức của nhà cung cấp thông báo tăng giá, và gửi chứng từ đó cho Shopee.</li>
+    <li><b>Chỉ bán giá gốc, không tham gia khuyến mãi.</b> Nếu sản phẩm đang bán đúng giá gốc mà nhà cung cấp tăng giá, bạn tăng giá gốc, không có khuyến mãi nào đi kèm thì không vi phạm.</li>
+    <li><b>Điều chỉnh giá gốc sớm hơn ít nhất 7 ngày</b> trước khi tham gia bất cứ chương trình khuyến mãi nào.</li>
+  </ol>
+
+  <div class="tool">
+    <h3>Công cụ: kiểm tra thay đổi giá của bạn</h3>
+    <div class="form">
+      <label>Giá gốc cũ (đ)<input type="number" id="gOld" value="100000" min="0"></label>
+      <label>Giá gốc mới (đ)<input type="number" id="gNew" value="150000" min="0"></label>
+      <label>% khuyến mãi định chạy<input type="number" id="gPct" value="20" min="0" max="99"></label>
+      <label>Bạn định làm gì?
+        <select id="gMode">
+          <option value="a">Giữ giá gốc, chỉ chỉnh % giảm</option>
+          <option value="b" selected>Tăng giá gốc rồi tham gia khuyến mãi</option>
+          <option value="c">Tăng giá gốc và không tham gia khuyến mãi</option>
+        </select></label>
+      <label>Số ngày từ lúc đổi giá gốc đến lúc vào khuyến mãi<input type="number" id="gDays" value="0" min="0"></label>
+      <label class="c" style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="checkbox" id="gDoc" style="width:auto"> Có chứng từ nhà cung cấp tăng giá</label>
+    </div>
+    <div class="res" id="gOut"></div>
+  </div>
+  <div class="src">Công cụ chỉ áp dụng lại bốn quy tắc trong tài liệu để bạn tự soát. Việc Shopee có xem là giá ảo hay không còn dựa trên lịch sử giá và những yếu tố họ không liệt kê hết, nên công cụ <b>không đảm bảo</b> bạn an toàn.</div>
+
+  <div class="hw"><h3>Bài tập 5.2</h3>
+    <ol><li>Lập bảng giá gốc hiện tại của 5 sản phẩm. Ghi ngày bạn lần cuối chỉnh giá gốc.</li>
+    <li>Với mỗi sản phẩm định chạy khuyến mãi, dùng công cụ kiểm tra. Sản phẩm nào cảnh báo thì đổi cách làm.</li></ol></div>
+  <div class="nav"><a href="chuong-4.html#d7">← Chương 4: Cơ cấu sản phẩm</a><a href="#e2">Bài sau: Thêm sản phẩm hàng loạt →</a></div>
+</article>
+
+<!-- ============ 5.3 ============ -->
+<article id="e2">
+  <div class="eyebrow">Chương 5 · Bài 3</div>
+  <h1>Thêm sản phẩm hàng loạt vào chương trình khuyến mãi</h1>
+  <div class="meta">Bài hướng dẫn thao tác + công cụ lập bảng Excel · khoảng 12 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> thêm được hàng trăm sản phẩm hoặc phân loại vào một chương trình khuyến mãi bằng một tệp Excel, và biết xử lý khi hệ thống báo lỗi.</div>
+
+  <p>Khi shop có nhiều sản phẩm, bấm chọn từng cái vào chương trình khuyến mãi rất mất thời gian. Tính năng <b>Thêm sản phẩm hàng loạt</b> cho bạn chọn hàng trăm sản phẩm hoặc phân loại hàng cùng lúc, bằng một tệp Excel mẫu, kể cả khi mỗi món giảm một mức khác nhau.</p>
+
+  <h2>Dùng được ở đâu</h2>
+  <p>Theo tài liệu, tính năng này dùng được khi tạo ba loại chương trình: <b>Chương trình của tôi</b>, <b>Mã giảm giá của tôi</b> và <b>Combo khuyến mãi</b>. Mỗi lần thêm tối đa <b>500</b> sản phẩm hoặc phân loại hàng.</p>
+
+  <h2>Chín bước thực hiện</h2>
+  <figure>
+    <svg id="figSteps" viewBox="0 0 760 440" role="img" aria-label="Chín bước thêm sản phẩm hàng loạt"></svg>
+    <figcaption>Hình 3. Quy trình 9 bước. Tên nút và vị trí trên giao diện hiện hành có thể khác</figcaption>
+  </figure>
+  <ol>
+    <li>Đăng nhập <b>Kênh Người Bán</b>.</li>
+    <li>Vào mục <b>Kênh Marketing</b>.</li>
+    <li>Chọn loại chương trình muốn tạo (ví dụ <b>Chương trình của tôi</b>).</li>
+    <li>Bấm <b>Tạo chương trình khuyến mãi mới</b>.</li>
+    <li>Chọn <b>Thêm sản phẩm hàng loạt</b>.</li>
+    <li>Bấm <b>Tải về tệp tin Mẫu</b>.</li>
+    <li>Mở tệp Excel mẫu và điền sản phẩm muốn thêm (xem bảng cột bên dưới).</li>
+    <li>Kéo và thả tệp Excel vào khung tải lên để cập nhật vào hệ thống.</li>
+    <li>Đọc thông báo kết quả: thành công, thất bại, hoặc cập nhật chưa hoàn tất. Nếu thành công, bấm Tiếp tục để hoàn tất.</li>
+  </ol>
+
+  <h2>Tệp Excel mẫu cần điền gì</h2>
+  <table>
+    <tr><th>Cột (theo ví dụ trong tài liệu)</th><th>Ý nghĩa</th></tr>
+    <tr><td><b>Mã sản phẩm</b></td><td>Mã của sản phẩm trên Shopee.</td></tr>
+    <tr><td><b>Mã thuộc tính</b></td><td>Mã của phân loại hàng (màu, size…). Mỗi phân loại một dòng.</td></tr>
+    <tr><td><b>Giá giảm</b></td><td>Giá sau khuyến mãi của dòng đó.</td></tr>
+    <tr><td><b>Giới hạn đặt hàng</b></td><td>Số lượng tối đa mỗi khách được mua ở giá khuyến mãi.</td></tr>
+  </table>
+  <div class="callout"><b>Lấy mã sản phẩm ở đâu:</b> theo tài liệu, vào <i>Kênh Người Bán → Sản phẩm → Tải danh sách và nhập hàng loạt → Tải danh sách và sửa sản phẩm hiện tại → Thông tin cơ bản → Tải về</i>. Tệp này liệt kê các mã bạn cần dán vào tệp mẫu.</div>
+  <div class="warn"><b>Luôn dùng tệp mẫu tải đúng từ Shopee.</b> Tên và thứ tự cột có thể được Shopee đổi. Công cụ bên dưới chỉ giúp bạn <b>tính giá giảm và soát lãi</b>, sau đó bạn dán giá trị vào tệp mẫu thật.</div>
+
+  <h2>Khi hệ thống báo kết quả</h2>
+  <table>
+    <tr><th>Thông báo</th><th>Việc cần làm</th></tr>
+    <tr><td><b>Thành công</b></td><td>Bấm Tiếp tục, kiểm tra lại danh sách sản phẩm trong chương trình.</td></tr>
+    <tr><td><b>Thất bại</b> (ví dụ thông tin không hợp lệ)</td><td>Kiểm tra lại định dạng tệp và các cột, rồi thử lại.</td></tr>
+    <tr><td><b>Cập nhật chưa hoàn tất</b></td><td>Tải bản báo cáo các sản phẩm lỗi, sửa đúng chỗ báo lỗi trong tệp Excel, rồi tải lên lại.</td></tr>
+  </table>
+
+  <div class="tool">
+    <h3>Công cụ: lập danh sách giá giảm và soát lãi trước khi dán vào Excel</h3>
+    <div class="form" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:8px">
+      <label>Phí sàn (% giá bán), ví dụ minh họa<input type="number" id="bFee" value="10" min="0"></label>
+      <label>% giảm mặc định cho dòng mới<input type="number" id="bPct" value="10" min="0" max="99"></label>
+      <label>Giới hạn đặt hàng mặc định<input type="number" id="bLim" value="2" min="1"></label>
+    </div>
+    <div id="bTable"></div>
+    <button class="b" id="bAdd">+ Thêm dòng</button><button class="b g" id="bClear">Xóa hết</button>
+    <div class="res" id="bOut"></div>
+    <div style="font-size:13px;color:var(--mute)">Bản để dán vào Excel (cột ngăn bằng Tab):</div>
+    <pre class="out" id="bPre"></pre>
+    <button class="b" id="bCopy">Sao chép</button> <span id="bMsg" style="font-size:13px;color:var(--mute)"></span>
+  </div>
+  <div class="src">Công cụ dựa trên bốn cột ví dụ trong tài liệu và công thức lãi ở bài 2.3. Phí sàn mặc định là số ví dụ, hãy thay bằng phí hiện hành của ngành hàng bạn. Cột "Mã thuộc tính" để trống nếu sản phẩm không có phân loại, theo đúng tệp mẫu của Shopee.</div>
+
+  <div class="hw"><h3>Bài tập 5.3</h3>
+    <ol><li>Lập danh sách ít nhất 5 dòng sản phẩm/phân loại vào công cụ, soát lãi từng dòng, bỏ hoặc sửa dòng bị lỗ.</li>
+    <li>Tải tệp mẫu thật từ Kênh Người Bán, dán giá trị vào và tải lên một chương trình thử. Ghi lại thông báo hệ thống trả về.</li></ol></div>
+  <div class="nav"><a href="#e1">← Bài trước</a><a href="#e3">Bài sau: Kéo khách ngoài sàn →</a></div>
+</article>
+
+<article id="e3">
+<div class="eyebrow">Chương 5 · Bài 4</div>
+<h1>Kéo khách thật từ ngoài sàn về shop</h1>
+<div class="meta">Bài đọc + công cụ nhật ký kênh và gợi ý nội dung · khoảng 14 phút</div>
+<div class="goal"><b>Sau bài này bạn:</b> có ít nhất hai kênh ngoài Shopee để dẫn khách thật về shop, biết đo kênh nào ra đơn, và có nội dung đăng đúng cách mà không spam.</div>
+
+<p>Khi shop mới chưa có thứ hạng, nguồn khách ổn định nhất là nơi bạn đã có người theo dõi. Kênh ngoài sàn không thay thế Shopee, nó <b>dẫn khách về mua trên Shopee</b>. Tài liệu SEO của Shopee cũng khuyến khích dẫn link Shopee lên Facebook, website của bạn và hướng dẫn khách cách mua.</p>
+<figure><svg id="figE3" viewBox="0 0 760 210" role="img" aria-label="Kênh ngoài sàn dẫn khách về Shopee"></svg><figcaption>Hình 4. Nội dung hữu ích trên kênh của bạn → link sản phẩm Shopee → mua trên sàn</figcaption></figure>
+<h2>Bốn nguyên tắc</h2>
+<ol><li><b>Một thương hiệu, một nhóm khách.</b> Kênh của shop nào phục vụ đúng khách của shop đó, không trộn khách của hai thương hiệu khác nhau.</li>
+<li><b>Giúp ích trước, bán sau.</b> Bài trả lời câu hỏi thật của khách, cách chọn, cách dùng, so sánh trung thực. Không chỉ đăng "mua đi".</li>
+<li><b>Dẫn về Shopee, không giao dịch ngoài sàn.</b> Khách đặt hàng và thanh toán trên Shopee. Bảng điểm Sao Quả Tạ của Shopee ghi hành vi <b>điều hướng người mua ra ngoài sàn</b> là vi phạm: 2 điểm lần đầu, 3 điểm từ lần thứ ba, và liệt kê "cố tình gợi ý khách giao dịch không qua sàn" trong nhóm hành vi phải tránh (bài "Hệ thống Sao Quả Tạ Shopee là gì?", Học Viện Shopee). Nên đừng để số điện thoại, Zalo để khách mua riêng trong chat hay mô tả sản phẩm. Mình chưa đọc trang "chính sách Giao dịch ngoài Shopee" nên chưa biết giới hạn chi tiết.</li>
+<li><b>Không spam.</b> Spam tin nhắn trên Shopee bị Shopee khóa tài khoản theo bảng Sao Quả Tạ; trên Facebook, Zalo thì còn tùy nội quy nhóm. Nhóm đông người có nội quy; đăng sai nội quy thì bị đuổi và mất uy tín. Không nhắn hàng loạt cho người chưa đồng ý.</li></ol>
+<div class="warn">Không dùng tài khoản giả hoặc nhiều tài khoản để tự khen, tự bình luận, tự tương tác. Không mua tương tác. Khách thật tới từ nội dung thật.</div>
+<h2>Năm kiểu nội dung dễ viết, ít bị chê</h2>
+<table><tr><th>Kiểu</th><th>Ví dụ (ngành nhà bếp, chỉ minh họa)</th></tr><tr><td>Giải đáp</td><td>"3 cách chọn bình giữ nhiệt cho dân văn phòng"</td></tr><tr><td>Cách dùng</td><td>"Vệ sinh bình đúng cách để không bị mùi"</td></tr><tr><td>Hậu trường</td><td>"Một ngày đóng gói đơn ở shop"</td></tr><tr><td>So sánh trung thực</td><td>"Inox hay nhựa: dùng khi nào"</td></tr><tr><td>Phản hồi khách thật</td><td>"Khách hỏi gì tuần này" (có xin phép khi dùng tin nhắn)</td></tr></table>
+<div class="tool"><h3>Công cụ 1: gợi ý ý tưởng bài</h3><div class="form"><label>Sản phẩm hoặc nhóm sản phẩm<input type="text" id="cnP" placeholder="ví dụ: bình giữ nhiệt"></label><label>Khách của bạn<input type="text" id="cnK" placeholder="ví dụ: dân văn phòng"></label></div><pre class="out" id="cnOut" style="white-space:pre-wrap"></pre><button class="b" id="cnCopy">Sao chép</button> <span id="cnMsg" style="font-size:13px;color:var(--mute)"></span></div>
+<div class="tool"><h3>Công cụ 2: nhật ký kênh, kênh nào ra đơn</h3><p style="font-size:14px;color:var(--mute);margin:0 0 8px">Lấy lượt click và đơn từ số liệu thật nếu có. Không có thì điền ước lượng ghi rõ.</p><div id="kbTable"></div><div class="res" id="kbOut"></div></div>
+<div class="src">Số lượt click theo từng kênh chỉ biết được khi kênh đó cho bạn xem thống kê hoặc khi bạn dùng cách theo dõi riêng. Mình không đưa tỷ lệ chuẩn của từng kênh.</div>
+
+<!--ai-e3-->
+  <div class="aib"><h3>Làm với AI: viết bài đăng kéo khách</h3>
+  <p class="b3"><b>AI làm:</b> soạn 5 bài đăng theo 5 kiểu nội dung (giải đáp, cách dùng, hậu trường, so sánh, phản hồi khách).</p><p class="b3"><b>Bạn tự kiểm:</b> số liệu, ảnh, câu chuyện phải thật. Bạn tự đăng sau khi đọc.</p><p class="b3"><b>Không giao cho AI:</b> tự đăng bài, tự nhắn tin, đưa số điện thoại hoặc Zalo để khách mua ngoài sàn (Shopee ghi là vi phạm).</p>
+  <pre>Tôi bán [sản phẩm] trên Shopee, khách là [nhóm khách]. Viết 5 bài đăng Facebook ngắn (mỗi bài dưới 150 chữ), giọng người thật việc thật, mỗi bài một kiểu: giải đáp, cách dùng, hậu trường, so sánh trung thực, phản hồi khách.
+Quy tắc: chỉ dùng thông tin tôi cung cấp [liệt kê], không bịa số liệu, không hứa kết quả, chỉ kèm link sản phẩm Shopee, không để lại số điện thoại hay Zalo để mua ngoài sàn.</pre><button onclick="var t=this.previousElementSibling.textContent;var b=this;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Đã sao chép'},function(){b.textContent='Trình duyệt chặn sao chép, bạn bôi đen và copy tay'})">Sao chép prompt</button>
+  <p class="b3" style="color:#607490;margin-top:8px">Dán vào công cụ AI bạn đang dùng (Claude, ChatGPT...), thay phần trong [ ]. Không dán mật khẩu, mã OTP, ảnh giấy tờ.</p></div>
+<div class="hw"><h3>Bài tập</h3><ol><li>Chọn hai kênh bạn đã có người theo dõi và viết 5 bài theo 5 kiểu nội dung.</li><li>Điền nhật ký kênh sau 7 ngày và ghi kênh nào làm tiếp.</li></ol></div>
+<div class="nav"><a href="#e2">← Bài trước</a><a href="#e4">Bài sau: Video và Live →</a></div>
+</article>
+<article id="e4">
+<div class="eyebrow">Chương 5 · Bài 5</div>
+<h1>Video ngắn và Live: kịch bản đơn giản cho người mới</h1>
+<div class="meta">Bài đọc + công cụ soạn kịch bản video và lịch một buổi Live · khoảng 14 phút</div>
+<div class="goal"><b>Sau bài này bạn:</b> quay được video ngắn bán hàng theo khung có sẵn và chuẩn bị được một buổi Live đầu tiên 20–30 phút mà không bối rối.</div>
+
+<p>Video ngắn và Live cho khách thấy sản phẩm thật, người bán thật. Đó chính là thứ khiến người mới tin hơn ảnh đẹp. Nhưng bạn không cần quay đẹp, bạn cần quay <b>rõ và thật</b>.</p>
+<p>Mình không ghi điều kiện mở tính năng, giờ vàng, mức thưởng hay thuật toán đề xuất, vì chưa có nguồn chính thức. Tính năng video và Live trên Shopee thay đổi theo thời gian. Với Live, Shopee có bài "Quy định về chất lượng livestream trên Shopee Live" (Học Viện Shopee, đăng 14-05-2025), mình tóm tắt bên dưới.</p>
+<figure><svg id="figE4" viewBox="0 0 760 170" role="img" aria-label="Khung video bốn phần"></svg><figcaption>Hình 5. Khung video 4 phần: mở bằng vấn đề → cho thấy sản phẩm → lợi ích thật → mời xem trong shop</figcaption></figure>
+<h2>Khung video 4 phần</h2>
+<ol><li><b>Mở bằng vấn đề của khách</b> (3 giây đầu): "Bình giữ nhiệt hay bị mùi?"</li><li><b>Cho thấy sản phẩm thật</b> đang dùng, cận cảnh.</li><li><b>Một lợi ích có thể chứng minh</b> được ngay trong video.</li><li><b>Mời xem sản phẩm</b> trong shop, không thúc ép.</li></ol>
+<div class="warn">Không nói điều không đúng về sản phẩm (công dụng chữa bệnh, cam kết quá mức, so sánh hạ thấp đối thủ). Không dùng nhạc, hình, video của người khác khi chưa có quyền.</div>
+<div class="tool"><h3>Công cụ 1: soạn kịch bản video</h3><div class="form"><label>Sản phẩm<input type="text" id="vdP" placeholder="ví dụ: bình giữ nhiệt 500ml"></label><label>Vấn đề khách hay gặp<input type="text" id="vdV" placeholder="ví dụ: nước nóng nhanh nguội"></label><label>Lợi ích có thể chứng minh trong video<input type="text" id="vdL" placeholder="ví dụ: đổ nước nóng, 6 tiếng sau vẫn ấm"></label><label>Điều mời khách làm<input type="text" id="vdC" value="Xem sản phẩm trong shop"></label></div><pre class="out" id="vdOut" style="white-space:pre-wrap"></pre><button class="b" id="vdCopy">Sao chép</button> <span id="vdMsg" style="font-size:13px;color:var(--mute)"></span></div>
+<h2>Tiêu chuẩn chất lượng Live của Shopee</h2>
+<p>Theo bài trên, một buổi Live đạt chuẩn cần: <b>không vi phạm</b> tiêu chuẩn cộng đồng Shopee Live; người livestream <b>xuất hiện đầy đủ gương mặt</b> trong khung hình; <b>trả lời bình luận</b> và khuyến khích người xem đặt câu hỏi; thông báo voucher, flash sale, giá ưu đãi và hướng dẫn cách dùng, tránh lặp lại câu kêu gọi mua sáo rỗng; <b>sản phẩm hiển thị là sản phẩm vật lý</b> (không phải banner ảnh), nêu công dụng và cách dùng; ánh sáng đủ, hình không rung; âm thanh rõ, không tạp âm; phông nền gọn gàng. Bảng Sao Quả Tạ có ghi: nội dung không phù hợp trên Live (nhạy cảm, quấy rối) bị <b>3 điểm</b>, lặp lại vi phạm nghiêm trọng thì giới hạn tài khoản.</p>
+<h2>Live đầu tiên: 25 phút là đủ</h2>
+<p>Người mới không cần Live 3 tiếng. Một buổi ngắn, có kịch bản, có thể trả lời bình luận là đã tốt.</p>
+<div class="tool"><h3>Công cụ 2: lịch buổi Live</h3><div class="form"><label>Tổng thời lượng (phút)<input type="number" id="lvT" value="25" min="10"></label><label>Số sản phẩm giới thiệu<input type="number" id="lvN" value="3" min="1"></label></div><div class="res" id="lvOut"></div></div>
+<div id="lvCk" class="tool"><h3>Checklist trước khi bấm Live</h3><div id="lvCkBox"></div></div>
+<div class="src">Lịch Live chia thời lượng theo tỷ lệ của khóa (mở đầu, giới thiệu, trả lời, kết thúc). Đó là gợi ý, không phải quy định hay mẹo thuật toán.</div>
+
+<!--ai-e4-->
+  <div class="aib"><h3>Làm với AI: kịch bản video và Live</h3>
+  <p class="b3"><b>AI làm:</b> soạn kịch bản video 30-45 giây theo khung 4 phần và dàn ý Live 25 phút.</p><p class="b3"><b>Bạn tự kiểm:</b> bạn tự quay, nói đúng sự thật, thử sản phẩm thật trước camera.</p><p class="b3"><b>Không giao cho AI:</b> dùng giọng hoặc hình ảnh AI thay bạn trong Live, nói điều chưa kiểm chứng về sản phẩm.</p>
+  <pre>Sản phẩm: [tên]. Vấn đề khách hay gặp: [vấn đề]. Lợi ích tôi có thể chứng minh ngay trước camera: [lợi ích].
+Viết kịch bản video 30-45 giây gồm: 3 giây đầu nêu vấn đề, cảnh sản phẩm thật, một lợi ích chứng minh được, lời mời xem trong shop. Ghi rõ cảnh quay và lời thoại. Không nói điều tôi không cung cấp.</pre><button onclick="var t=this.previousElementSibling.textContent;var b=this;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Đã sao chép'},function(){b.textContent='Trình duyệt chặn sao chép, bạn bôi đen và copy tay'})">Sao chép prompt</button>
+  <p class="b3" style="color:#607490;margin-top:8px">Dán vào công cụ AI bạn đang dùng (Claude, ChatGPT...), thay phần trong [ ]. Không dán mật khẩu, mã OTP, ảnh giấy tờ.</p></div>
+<div class="hw"><h3>Bài tập</h3><ol><li>Quay 3 video 30–45 giây theo khung 4 phần cho 3 sản phẩm.</li><li>Lên lịch và thực hiện một buổi Live thử, ghi lại điều chưa ổn.</li></ol></div>
+<div class="nav"><a href="#e3">← Bài trước</a><a href="chuong-6.html">Chương 6: Đánh giá, chăm khách →</a></div>
+</article>
+
+<p style="font-size:13px;color:#607490;margin:28px 0">Phí và quy định tra cứu đến tháng 12/2026. Shopee thay đổi thường xuyên, hãy kiểm tra lại trong Kênh Người Bán trước khi áp dụng.</p>
+</main>
+</div>
+
+<script>
+const NS="http://www.w3.org/2000/svg",accent="#2563EB",ink="#0D1B33",soft="#EEF3FF",blue="#1B2C48",red="#c92a2a",green="#2b8a3e";
+function el(p,n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;p.appendChild(e);return e}
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+const $=id=>document.getElementById(id);const fmt=n=>Math.round(n).toLocaleString('vi-VN');
+function wrap(t,n){const r=[];let c="";t.split(' ').forEach(w=>{if((c+' '+w).trim().length>n){r.push(c.trim());c=w}else c+=' '+w});if(c.trim())r.push(c.trim());return r}
+function box(s,x,y,w,h,fill,stroke,r){return el(s,'rect',{x,y,width:w,height:h,rx:r||12,fill,stroke:stroke||"none","stroke-width":2})}
+function txt(s,x,y,t,sz,w,fill,anchor){return el(s,'text',{x,y,"font-size":sz||14,"font-weight":w||500,fill:fill||ink,"text-anchor":anchor||"start"},t)}
+function multi(s,x,y,t,n,lh,sz,w,fill,anchor){wrap(t,n).forEach((l,i)=>txt(s,x,y+i*lh,l,sz,w,fill,anchor))}
+
+/* sidebar */
+$('side').innerHTML='<h4>Chương 1 đến 4</h4><a class="done" href="chuong-1.html">← Chương 1: Bắt đầu</a><a class="done" href="chuong-2.html">← Chương 2: Chọn ngách</a><a class="done" href="chuong-3.html">← Chương 3: Thiết lập shop</a><a class="done" href="chuong-4.html">← Chương 4: Đăng sản phẩm, SEO</a><h4>Chương 5 · Có đơn đầu tiên đúng luật</h4><a href="#e0" data-id="e0">5.1 Làm sao để có đơn đầu tiên</a><a href="#e1" data-id="e1">5.2 Khuyến mãi và tránh giá ảo</a><a href="#e2" data-id="e2">5.3 Thêm sản phẩm hàng loạt</a><a href="#e3" data-id="e3">5.4 Kéo khách thật ngoài sàn</a><a href="#e4" data-id="e4">5.5 Video ngắn và Live</a><h4>Các chương sau</h4><a class="done" href="chuong-6.html">6. Đánh giá, chăm khách</a><a class="done" href="chuong-7.html">7. Quảng cáo, vận hành</a><a class="done" href="chuong-8.html">8. Tư duy kinh doanh, tài chính</a><a class="done" href="chuong-9.html">9. Vận hành bằng agent AI</a><a class="done" href="mo-rong.html">Mở rộng: nhiều shop</a>';
+function route(){const id=(location.hash||'#e0').slice(1);document.querySelectorAll('article').forEach(a=>a.classList.toggle('on',a.id===id));document.querySelectorAll('#side a[data-id]').forEach(a=>a.classList.toggle('on',a.dataset.id===id));window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* Hình 1: giá ảo */
+(function(){const s=$('figPrice');
+ [[10,"Tăng giá gốc rồi giảm (bị coi là giá ảo)",red,"#fff4f4",[["Giá gốc ban đầu","100.000đ",100],["Tăng giá gốc","150.000đ",150],["Giảm 20% còn","120.000đ",120]]],[390,"Chỉ đổi % giảm, giữ giá gốc (không vi phạm)",green,"#eaf6ec",[["Giá gốc","100.000đ",100],["Giảm 20% còn","80.000đ",80],["Giảm xuống 10% còn","90.000đ",90]]]].forEach(c=>{
+  box(s,c[0],10,360,310,c[3],c[2]);multi(s,c[0]+16,36,c[1],40,18,14,700,c[2]);
+  c[4].forEach((r,i)=>{const x=c[0]+30+i*108,h=r[2]*1.35,y=290-h;el(s,'rect',{x,y,width:84,height:h,rx:6,fill:i==0?"#ccc":(c[2]==red&&i==1?red:(c[2]==red?"#607490":green)),opacity:.9});txt(s,x+42,y-8,r[1],13,700,ink,"middle");wrap(r[0],11).forEach((l,j)=>txt(s,x+42,y+h/2-4+j*14,l,10.5,500,"#fff","middle"))})})})();
+
+/* Hình 2: bốn cách */
+(function(){const s=$('figSafePrice');
+ const d=[["1","Chỉ chỉnh % khuyến mãi","Giữ nguyên giá gốc"],["2","Tăng giá gốc có chứng từ","Gửi chứng từ nhà cung cấp cho Shopee"],["3","Chỉ bán giá gốc","Không tham gia khuyến mãi"],["4","Đổi giá gốc sớm","Ít nhất 7 ngày trước khi vào khuyến mãi"]];
+ d.forEach((t,i)=>{const x=10+(i%2)*378,y=10+Math.floor(i/2)*145;box(s,x,y,360,130,"#eaf6ec",green);el(s,'circle',{cx:x+30,cy:y+30,r:16,fill:green});txt(s,x+30,y+36,t[0],16,700,"#fff","middle");txt(s,x+58,y+36,t[1],16,700);multi(s,x+20,y+72,t[2],42,20,14,500,"#444")})})();
+
+/* Hình 3: 9 bước */
+(function(){const s=$('figSteps');
+ const d=["Đăng nhập\nKênh Người Bán","Vào\nKênh Marketing","Chọn loại\nchương trình","Tạo chương trình\nkhuyến mãi mới","Chọn Thêm sản\nphẩm hàng loạt","Tải về\ntệp mẫu","Điền sản phẩm\nvào Excel","Kéo thả tệp\nlên hệ thống","Đọc kết quả,\nbấm Tiếp tục"];
+ d.forEach((t,i)=>{const col=i%3,row=Math.floor(i/3),x=10+col*252,y=10+row*142;box(s,x,y,236,116,i==8?"#eaf6ec":soft,i==8?green:accent);el(s,'circle',{cx:x+28,cy:y+28,r:16,fill:i==8?green:accent});txt(s,x+28,y+34,String(i+1),15,700,"#fff","middle");t.split("\n").forEach((l,j)=>txt(s,x+118,y+62+j*22,l,15,700,ink,"middle"));
+  if(col<2)el(s,'path',{d:`M${x+238} ${y+58} l12 0 m-5 -5 l5 5 l-5 5`,stroke:"#888","stroke-width":2,fill:"none"})})})();
+
+/* Công cụ giá ảo */
+function priceCheck(){const o=+$('gOld').value||0,n=+$('gNew').value||0,p=+$('gPct').value||0,m=$('gMode').value,days=+$('gDays').value||0,doc=$('gDoc').checked;
+ const final=m==='c'?n:(m==='a'?o:n)*(1-p/100);const base=m==='a'?o:n;const shown=m==='c'?n:Math.round(base*(1-p/100));
+ let cls='res',msg='';
+ const info=`<br><span style="font-size:13.5px;color:#555">Giá khách trả dự kiến: <b>${fmt(shown)}đ</b>. Giá gốc trước khi bạn đổi: ${fmt(o)}đ.`+(m==='b'&&n>o?` Khách thấy "giảm ${p}%" nhưng giá trả (${fmt(shown)}đ) ${shown>=o?'<b>cao hơn hoặc bằng</b>':'thấp hơn'} giá gốc cũ (${fmt(o)}đ).`:'')+'</span>';
+ if(m==='a'){cls+=' ok';msg='<b>Không vi phạm giá ảo</b> theo tài liệu: bạn chỉ đổi % khuyến mãi và giữ nguyên giá gốc.'}
+ else if(m==='c'){cls+=' ok';msg='<b>Không vi phạm</b> theo tài liệu: bạn chỉ bán giá gốc, không tham gia khuyến mãi. Nếu sau này muốn vào khuyến mãi, hãy đợi ít nhất 7 ngày kể từ lần đổi giá gốc.'}
+ else{
+  if(n<=o){cls+=' ok';msg='<b>Giá gốc mới không cao hơn giá cũ</b> nên không phải trường hợp tăng giá gốc để phóng đại tỷ lệ giảm.'}
+  else if(days>=7){cls+=' ok';msg=`<b>Đạt quy tắc 7 ngày</b> (đã đổi giá gốc ${days} ngày trước). Tuy vậy Shopee vẫn xem lịch sử giá, nên mức tăng phải hợp lý và có lý do thật.`+(doc?' Bạn có chứng từ nhà cung cấp, nên gửi cho Shopee.':'')}
+  else if(doc){cls+=' bad';msg=`<b>Có rủi ro.</b> Bạn tăng giá gốc chưa đủ 7 ngày (${days} ngày) rồi vào khuyến mãi. Bạn có chứng từ tăng giá của nhà cung cấp, nên <b>gửi chứng từ cho Shopee trước</b> theo quy tắc số 2.`}
+  else{cls+=' bad';msg=`<b>Nguy cơ bị coi là giá ảo.</b> Bạn tăng giá gốc từ ${fmt(o)}đ lên ${fmt(n)}đ (+${Math.round((n/o-1)*100)}%) chỉ ${days} ngày trước khi vào khuyến mãi, và không có chứng từ. Hậu quả có thể là xóa sản phẩm và bị tính điểm phạt. Chọn cách an toàn: giữ giá gốc và chỉnh % giảm, hoặc đợi đủ 7 ngày, hoặc không chạy khuyến mãi.`}
+ }
+ const r=$('gOut');r.className=cls;r.innerHTML=msg+info}
+['gOld','gNew','gPct','gMode','gDays','gDoc'].forEach(i=>$(i).addEventListener('input',priceCheck));$('gMode').addEventListener('change',priceCheck);$('gDoc').addEventListener('change',priceCheck);priceCheck();
+
+/* Công cụ hàng loạt */
+let rows=JSON.parse(store.get('shopee_c5_rows')||'null')||[{id:"",attr:"",g:100000,v:60000,pct:10,lim:2}];
+function save(){store.set('shopee_c5_rows',JSON.stringify(rows))}
+function bDraw(){
+ $('bTable').innerHTML='<table><tr><th>Mã sản phẩm</th><th>Mã thuộc tính</th><th>Giá gốc (đ)</th><th>Giá vốn (đ)</th><th>% giảm</th><th>Giới hạn đặt</th><th>Giá giảm</th><th>Lãi/đơn</th><th></th></tr>'+rows.map((r,i)=>{const gg=Math.round(r.g*(1-r.pct/100)),lai=gg-r.v-gg*(+$('bFee').value||0)/100;return `<tr><td><input type="text" value="${esc(r.id)}" data-i="${i}" data-f="id" placeholder="Mã SP"></td><td><input type="text" value="${esc(r.attr)}" data-i="${i}" data-f="attr" placeholder="nếu có"></td><td><input type="number" value="${r.g}" data-i="${i}" data-f="g" min="0"></td><td><input type="number" value="${r.v}" data-i="${i}" data-f="v" min="0"></td><td><input type="number" value="${r.pct}" data-i="${i}" data-f="pct" min="0" max="99"></td><td><input type="number" value="${r.lim}" data-i="${i}" data-f="lim" min="1"></td><td><b>${fmt(gg)}</b></td><td style="color:${lai<0?red:green};font-weight:700">${fmt(lai)}</td><td><button class="b g" data-del="${i}">×</button></td></tr>`}).join('')+'</table>';
+ bSum()}
+function bSum(){const fee=+$('bFee').value||0;let neg=0,bad=0,tsv='Mã sản phẩm\tMã thuộc tính\tGiá giảm\tGiới hạn đặt hàng\n';
+ rows.forEach(r=>{const gg=Math.round(r.g*(1-r.pct/100)),lai=gg-r.v-gg*fee/100;if(lai<0)neg++;if(r.pct<=0||gg>=r.g||!r.id)bad++;tsv+=`${r.id}\t${r.attr}\t${gg}\t${r.lim}\n`});
+ const o=$('bOut');const msgs=[`<b>${rows.length}/500</b> dòng (giới hạn mỗi lần theo tài liệu).`];
+ if(neg)msgs.push(`<b style="color:${red}">${neg} dòng bị lỗ</b> sau khi trừ giá vốn và phí sàn. Sửa % giảm hoặc bỏ dòng này (xem bài 2.3).`);
+ if(bad)msgs.push(`${bad} dòng thiếu mã sản phẩm hoặc không có giảm giá thật (giá giảm không thấp hơn giá gốc).`);
+ if(!neg&&!bad)msgs.push('Các dòng đều có lãi và hợp lệ theo những điều công cụ kiểm tra được.');
+ o.className='res'+(neg||bad?' bad':' ok');o.innerHTML=msgs.join('<br>');$('bPre').textContent=tsv.trim()}
+$('bTable').addEventListener('input',e=>{const t=e.target,i=t.dataset.i;if(i===undefined)return;rows[+i][t.dataset.f]=(t.dataset.f==='id'||t.dataset.f==='attr')?t.value:(+t.value||0);save();
+ const tr=t.closest('tr'),r=rows[+i],gg=Math.round(r.g*(1-r.pct/100)),lai=gg-r.v-gg*(+$('bFee').value||0)/100,td=tr.querySelectorAll('td');td[6].innerHTML=`<b>${fmt(gg)}</b>`;td[7].style.color=lai<0?red:green;td[7].style.fontWeight=700;td[7].textContent=fmt(lai);bSum()});
+$('bTable').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!==undefined){rows.splice(+d,1);if(!rows.length)rows.push({id:"",attr:"",g:0,v:0,pct:+$('bPct').value||0,lim:+$('bLim').value||1});save();bDraw()}});
+$('bAdd').onclick=()=>{rows.push({id:"",attr:"",g:0,v:0,pct:+$('bPct').value||0,lim:+$('bLim').value||1});save();bDraw()};
+$('bClear').onclick=()=>{rows=[{id:"",attr:"",g:0,v:0,pct:+$('bPct').value||0,lim:+$('bLim').value||1}];save();bDraw()};
+$('bFee').addEventListener('input',bDraw);
+$('bCopy').onclick=()=>{const m=$('bMsg'),t=$('bPre').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>m.textContent='Đã sao chép, dán vào Excel.',()=>m.textContent='Trình duyệt chặn sao chép, bạn bôi đen và copy tay.');else m.textContent='Trình duyệt chặn sao chép, bạn bôi đen và copy tay.'};
+/* 5.1: hình sáu nguồn */
+(function(){const s=$('figSources');
+ box(s,300,150,160,80,accent,"none",16);txt(s,380,186,"SHOP CỦA BẠN",16,700,"#fff","middle");txt(s,380,208,"trang đã sẵn sàng",12,500,"#fff","middle");
+ const n=[["1. Người tin bạn","quen, khách cũ",20,20],["2. Kênh của bạn","trang, nhóm, kênh",290,10],["3. Cộng đồng","nhóm đúng nhu cầu",540,20],["4. Voucher","khuyến mãi",20,290],["5. Đầu phễu","giá dễ chịu",290,300],["6. Video, Live,\nliên kết, QC","khi đã sẵn sàng",540,290]];
+ n.forEach((t,i)=>{const x=t[2],y=t[3];const cx=x+100,cy=y+35;const tx=380,ty=190;el(s,'line',{x1:cx,y1:y<150?y+70:y,x2:tx+(cx<tx?-40:(cx>tx?40:0)),y2:y<150?150:230,stroke:"#bbb","stroke-width":2,"stroke-dasharray":"5 4"});
+  box(s,x,y,200,70,i<3?soft:"#F4F7FC",i<3?accent:blue,12);const l=t[0].split("\n");l.forEach((q,j)=>txt(s,x+100,y+26+j*18,q,14,700,ink,"middle"));txt(s,x+100,y+(l.length>1?62:52),t[1],12,500,"#555","middle")});
+ txt(s,380,372,"Viền xanh sáng: nguồn gần, làm trước · Viền xanh đậm: cần chuẩn bị thêm",12,500,"#49596E","middle")})();
+
+/* 5.1: kế hoạch 14 ngày */
+const chans=["Người quen, khách cũ có nhu cầu","Trang/Fanpage/kênh của tôi","Nhóm cộng đồng đúng ngành","Khách từ voucher/khuyến mãi","Video, Live, quảng cáo nhỏ"];
+let pl=JSON.parse(store.get('shopee_c5_plan')||'null')||chans.map(()=>({n:0,r:0}));
+function plDraw(){$('plTable').innerHTML='<table><tr><th>Nguồn khách</th><th style="width:150px">Số người tôi có thể tiếp cận trong 14 ngày</th><th style="width:150px">Ước tính % số người mua</th><th style="width:80px">Số đơn ước</th></tr>'+chans.map((c,i)=>`<tr><td>${c}</td><td><input type="number" min="0" value="${pl[i].n}" data-i="${i}" data-f="n"></td><td><input type="number" min="0" max="100" step="0.5" value="${pl[i].r}" data-i="${i}" data-f="r"></td><td id="plo${i}"><b>${Math.round(pl[i].n*pl[i].r/100*10)/10}</b></td></tr>`).join('')+'</table>';plSum()}
+function plSum(){let tot=0,ppl=0;pl.forEach(p=>{tot+=p.n*p.r/100;ppl+=p.n});tot=Math.round(tot*10)/10;const o=$('plOut');
+ o.className='res'+(ppl===0?'':(tot<1?' bad':' ok'));
+ o.innerHTML=ppl===0?'Điền số người bạn có thể tiếp cận và tỷ lệ bạn nghĩ sẽ mua. Nếu chưa biết tỷ lệ, bắt đầu bằng con số thấp rồi sửa theo thực tế.':`Tổng số người tiếp cận: <b>${ppl}</b> · số đơn ước tính: <b>${tot}</b>.`+(tot<1?'<br>Ước tính dưới 1 đơn: nên tăng số người thật có nhu cầu hoặc cải thiện trang sản phẩm/ưu đãi, <b>không</b> nên chuyển sang đặt đơn ảo.':'<br>Đây là ước lượng của bạn, hãy ghi số thật sau 14 ngày và sửa lại tỷ lệ.')}
+$('plTable').addEventListener('input',e=>{const t=e.target,i=t.dataset.i;if(i===undefined)return;pl[+i][t.dataset.f]=+t.value||0;store.set('shopee_c5_plan',JSON.stringify(pl));$('plo'+i).innerHTML=`<b>${Math.round(pl[+i].n*pl[+i].r/100*10)/10}</b>`;plSum()});
+plDraw();
+
+/* 5.1: tin nhắn mời mua */
+function msgDraw(){const p=$('mProd').value.trim()||'[tên sản phẩm]',n=$('mNeed').value.trim(),o=$('mOffer').value.trim(),l=$('mLink').value.trim()||'[link Shopee]';
+ $('mOut').textContent=`Chào anh/chị, em đang bán ${p} trên Shopee.${n?' Em nghĩ sản phẩm này hợp với anh/chị vì '+n+'.':''}${o?' Hiện shop có ưu đãi: '+o+'.':''}
+Nếu anh/chị cần, anh/chị xem chi tiết và đặt trên Shopee tại đây ạ: ${l}
+Anh/chị có câu hỏi gì về sản phẩm cứ nhắn em, em trả lời ngay. Nếu chưa cần thì anh/chị cứ bỏ qua, em cảm ơn ạ.`}
+['mProd','mNeed','mOffer','mLink'].forEach(i=>$(i).addEventListener('input',msgDraw));msgDraw();
+$('mCopy').onclick=()=>{const m=$('mMsg'),t=$('mOut').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>m.textContent='Đã sao chép.',()=>m.textContent='Trình duyệt chặn sao chép, bạn bôi đen và copy tay.');else m.textContent='Trình duyệt chặn sao chép, bạn bôi đen và copy tay.'};
+
+
+function arrow(s,x,y,l){el(s,'path',{d:`M${x} ${y} l${l} 0 m-6 -6 l6 6 l-6 6`,stroke:"#607490","stroke-width":2.5,fill:"none"})}
+(function(){const s=$('figE3');[["Kênh của bạn","Facebook, TikTok, Zalo"],["Nội dung hữu ích","Giải đáp, cách dùng"],["Link Shopee","Sản phẩm, voucher"],["Mua trên sàn","Thanh toán trên Shopee"]].forEach((t,i)=>{const x=10+i*188;box(s,x,40,170,110,i==3?"#D3E1FF":"#EEF3FF","#2563EB");txt(s,x+85,88,t[0],15,700,"#0D1B33","middle");txt(s,x+85,114,t[1],12,500,"#49596E","middle");if(i<3)arrow(s,x+172,95,12)})})();
+(function(){const s=$('figE4');[["Vấn đề","3 giây đầu"],["Sản phẩm thật","Cận cảnh, đang dùng"],["Lợi ích","Chứng minh được"],["Mời xem","Không thúc ép"]].forEach((t,i)=>{const x=10+i*188;box(s,x,20,170,120,"#EEF3FF","#2563EB");el(s,'circle',{cx:x+22,cy:42,r:13,fill:"#2563EB"});txt(s,x+22,47,String(i+1),13,700,"#fff","middle");txt(s,x+85,86,t[0],15,700,"#0D1B33","middle");txt(s,x+85,112,t[1],12,500,"#49596E","middle");if(i<3)arrow(s,x+172,80,12)})})();
+/* gợi ý bài */
+function cn(){const p=$('cnP').value.trim()||'[sản phẩm]',k=$('cnK').value.trim()||'[khách]';
+ $('cnOut').textContent=`1. Giải đáp: "3 điều ${k} nên biết khi chọn ${p}"\n2. Cách dùng: "Dùng ${p} đúng cách để bền hơn"\n3. Hậu trường: "Một ngày chuẩn bị đơn ${p} ở shop"\n4. So sánh trung thực: "${p}: loại nào hợp với ${k}"\n5. Phản hồi khách thật: "Khách hỏi về ${p} tuần này" (xin phép khi dùng tin nhắn của khách)`}
+['cnP','cnK'].forEach(i=>$(i).addEventListener('input',cn));cn();
+$('cnCopy').onclick=()=>{const m=$('cnMsg');if(navigator.clipboard)navigator.clipboard.writeText($('cnOut').textContent).then(()=>m.textContent='Đã sao chép.',()=>m.textContent='Trình duyệt chặn sao chép.');else m.textContent='Trình duyệt chặn sao chép.'};
+/* nhật ký kênh */
+let kb=JSON.parse(store.get('shopee_c5_kb')||'null')||["Trang Facebook cá nhân","Fanpage","TikTok","Nhóm Zalo"].map(n=>({n,p:0,c:0,o:0}));
+function kbDraw(){$('kbTable').innerHTML='<table><tr><th>Kênh</th><th style="width:90px">Số bài</th><th style="width:100px">Click vào link</th><th style="width:90px">Đơn</th><th style="width:90px">Đơn / bài</th></tr>'+kb.map((x,i)=>`<tr><td><input type="text" value="${esc(x.n)}" data-i="${i}" data-f="n"></td><td><input type="number" min="0" value="${x.p}" data-i="${i}" data-f="p"></td><td><input type="number" min="0" value="${x.c}" data-i="${i}" data-f="c"></td><td><input type="number" min="0" value="${x.o}" data-i="${i}" data-f="o"></td><td id="kbr${i}"><b>${x.p?(x.o/x.p).toFixed(2):'-'}</b></td></tr>`).join('')+'</table><button class="b" id="kbAdd">+ Thêm kênh</button>';$('kbAdd').onclick=()=>{kb.push({n:"",p:0,c:0,o:0});store.set('shopee_c5_kb',JSON.stringify(kb));kbDraw()};kbSum()}
+function kbSum(){const f=kb.filter(x=>x.p>0),o=$('kbOut');if(!f.length){o.className='res';o.innerHTML='Điền số bài, click và đơn để so sánh kênh.';return}
+ const best=f.slice().sort((a,b)=>b.o/b.p-a.o/a.p)[0],cr=f.filter(x=>x.c>0).map(x=>`${esc(x.n)}: ${(x.o/x.c*100).toFixed(1)}% click ra đơn`);
+ o.className='res ok';o.innerHTML=`Kênh ra nhiều đơn nhất trên mỗi bài: <b>${esc(best.n)}</b> (${(best.o/best.p).toFixed(2)} đơn/bài).`+(cr.length?'<br>'+cr.join('<br>'):'')+'<br>Số bài còn ít thì chưa kết luận vội. Đo thêm vài tuần.'}
+$('kbTable').addEventListener('input',e=>{const i=e.target.dataset.i;if(i===undefined)return;const f=e.target.dataset.f;kb[+i][f]=f==='n'?e.target.value:(+e.target.value||0);store.set('shopee_c5_kb',JSON.stringify(kb));const x=kb[+i];$('kbr'+i).innerHTML=`<b>${x.p?(x.o/x.p).toFixed(2):'-'}</b>`;kbSum()});kbDraw();
+/* kịch bản video */
+function vd(){const p=$('vdP').value.trim()||'[sản phẩm]',v=$('vdV').value.trim()||'[vấn đề khách gặp]',l=$('vdL').value.trim()||'[lợi ích chứng minh được]',c=$('vdC').value.trim()||'Xem sản phẩm trong shop';
+ $('vdOut').textContent=`[0–3 giây] Mở đầu\nNói: "${v}?"\n\n[3–15 giây] Sản phẩm thật\nQuay cận cảnh ${p} đang được dùng.\n\n[15–35 giây] Lợi ích\nLàm trước camera: ${l}.\n\n[35–45 giây] Mời xem\nNói: "${c}, link ở dưới video."\n\nLưu ý: chỉ nói điều đúng sự thật, không dùng nhạc hoặc hình của người khác khi chưa có quyền.`}
+['vdP','vdV','vdL','vdC'].forEach(i=>$(i).addEventListener('input',vd));vd();
+$('vdCopy').onclick=()=>{const m=$('vdMsg');if(navigator.clipboard)navigator.clipboard.writeText($('vdOut').textContent).then(()=>m.textContent='Đã sao chép.',()=>m.textContent='Trình duyệt chặn sao chép.');else m.textContent='Trình duyệt chặn sao chép.'};
+/* lịch live */
+function lv(){const T=Math.max(10,+$('lvT').value||25),N=Math.max(1,+$('lvN').value||1),open=Math.max(2,Math.round(T*0.1)),close=Math.max(2,Math.round(T*0.12)),qa=Math.round(T*0.2),prod=T-open-close-qa,each=Math.max(1,Math.floor(prod/N));
+ $('lvOut').className='res ok';$('lvOut').innerHTML=`<ol style="margin:0;padding-left:18px"><li><b>Mở đầu (${open} phút):</b> chào, nói hôm nay giới thiệu gì và ích lợi cho người xem.</li><li><b>Giới thiệu ${N} sản phẩm (mỗi sản phẩm khoảng ${each} phút):</b> cầm, dùng thật, nói đúng thông tin.</li><li><b>Trả lời bình luận (${qa} phút):</b> trả lời thật, không hứa điều không chắc.</li><li><b>Kết thúc (${close} phút):</b> nhắc voucher còn hạn, cảm ơn, hẹn buổi sau.</li></ol>`}
+['lvT','lvN'].forEach(i=>$(i).addEventListener('input',lv));lv();
+(function(){const items=["Mở Kênh Người Bán, mục Shopee Live, kiểm tra shop đã được mở Live chưa","Có sẵn sản phẩm và tồn kho đủ cho các món sẽ giới thiệu","Ánh sáng đủ, âm thanh rõ, nền gọn, mặt xuất hiện đầy đủ trong khung hình","Danh sách thông tin đúng của từng sản phẩm để không nói nhầm","Voucher hoặc ưu đãi đã tính lãi (bài 2.3, 5.2)","Có người hoặc cách để trả lời bình luận kịp","Sản phẩm cầm trên tay là hàng thật, không dùng banner ảnh thay hàng"];
+ const key='shopee_c5_live';let st=JSON.parse(store.get(key)||'{}');$('lvCkBox').innerHTML=items.map((t,i)=>`<label class="c"><input type="checkbox" data-i="${i}" ${st[i]?'checked':''}>${t}</label>`).join('');$('lvCkBox').addEventListener('change',e=>{st[e.target.dataset.i]=e.target.checked;store.set(key,JSON.stringify(st))})})();
+
+bDraw();route();
+</script>
+</body>
+</html>
