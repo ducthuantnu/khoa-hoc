@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facebook từ A đến Z – Chương 1</title>
+<style>
+
+:root{--accent:#2563EB;--soft:#EEF3FF;--ink:#0D1B33;--mute:#49596E;--line:#E7EAEF;--bg:#FAF9F6;--blue:#1B2C48}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:12px 24px;display:flex;align-items:center;gap:12px}
+header b{font-size:16px}
+header span.tag{background:var(--soft);color:var(--accent);font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.layout{display:grid;grid-template-columns:300px 1fr;max-width:1240px;margin:0 auto}
+aside{padding:24px 16px 48px 24px;position:sticky;top:53px;align-self:start;max-height:calc(100vh - 53px);overflow:auto}
+aside h4{margin:18px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+aside a{display:block;padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.4}
+aside a:hover{background:#EEF3FF}
+aside a.on{background:var(--soft);color:var(--accent);font-weight:700}
+aside .soon{padding:6px 12px;font-size:13px;color:#999}
+main{padding:32px 24px 80px;min-width:0}
+article{display:none;max-width:740px;background:#fff;border-radius:16px;padding:36px 44px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+article.on{display:block}
+.eyebrow{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:30px;line-height:1.25;margin:6px 0 8px}
+.meta{color:var(--mute);font-size:13px;margin-bottom:20px}
+h2{font-size:21px;margin:34px 0 8px;padding-top:6px}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 14px}
+ol,ul{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+.goal{background:var(--soft);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:0 0 22px}
+.callout{background:#EEF3FF;border-left:4px solid var(--blue);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.warn{background:#fff4f4;border-left:4px solid #c92a2a;padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.fill{background:#fff9db;border:1.5px dashed #e0b400;padding:12px 16px;border-radius:10px;margin:16px 0;font-size:15px}
+.fill b{color:#8a6d00}
+.chk{display:inline-block;background:#fff3bf;color:#7a5b00;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;margin-left:4px;vertical-align:1px}
+figure{margin:22px 0;padding:0}
+figure svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px;text-align:center}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#F4F7FC}
+.hw{border:2px solid var(--accent);border-radius:14px;padding:16px 20px;margin:30px 0 10px}
+.hw h3{margin:0 0 8px;color:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.nav a{border:1px solid var(--line);border-radius:10px;padding:10px 16px;text-decoration:none;color:var(--ink);font-size:14px;background:#F4F7FC}
+.nav a:hover{border-color:var(--accent)}
+.day{border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:6px 16px 10px}
+.day h3{margin:10px 0 4px}
+.day label{display:block;margin:4px 0;cursor:pointer;font-size:15px}
+.day input{margin-right:8px;transform:scale(1.15)}
+.score{display:grid;grid-template-columns:1fr 120px 36px;gap:6px 12px;align-items:center;margin:12px 0}
+.score div.q{font-size:14.5px}
+.score div.q b{display:block}
+.score div.q small{color:var(--mute)}
+.score input[type=range]{width:100%}
+.score .v{font-weight:700;text-align:center;color:var(--accent)}
+.result{background:var(--soft);border-radius:12px;padding:12px 16px;margin:8px 0 16px;font-size:15px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;padding:12px 16px}article{padding:22px 18px}h1{font-size:25px}.score{grid-template-columns:1fr 90px 30px}}
+text{font-family:Inter,"Segoe UI",-apple-system,Arial,sans-serif}
+
+.bar{height:12px;background:#e8edf5;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.calc{display:grid;grid-template-columns:1fr 150px;gap:8px 14px;align-items:center;margin:12px 0}
+.calc input[type=number]{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.calc small{color:var(--mute)}
+@media(max-width:700px){table{display:block;overflow-x:auto}}</style>
+</head>
+<body>
+<header><a href="index.html" style="color:inherit;text-decoration:none"><b>← Facebook từ A đến Z</b></a></header>
+<div class="layout">
+<aside id="side"></aside>
+<main>
+
+<!-- ============ BÀI 1.1 ============ -->
+<article id="a1">
+  <div class="eyebrow">Chương 1 · Bài 1</div>
+  <h1>Bán hàng trên Facebook gồm những việc gì</h1>
+  <div class="meta">Bài đọc + phiếu tự chấm · khoảng 8 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> thấy được toàn cảnh việc bán hàng trên Facebook gồm 4 khâu nối nhau, biết khâu nào của mình đang yếu, và biết cách học khóa này để không xem xong rồi để đó.</div>
+
+  <h2>Cách học khóa này</h2>
+  <ol>
+    <li><b>Xem một bài, làm một việc.</b> Xem xong bài nào thì làm bài tập của bài đó rồi mới sang bài kế.</li>
+    <li><b>Làm trên kênh thật.</b> Dùng một sản phẩm thật, một page thật. Làm trên ví dụ giả thì không học được gì.</li>
+    <li><b>Ghi lại số liệu.</b> Mỗi tuần chụp số liệu (lượt xem, tin nhắn, đơn). Không có số thì không biết mình đang tiến hay lùi.</li>
+  </ol>
+  
+
+  <h2>Bán hàng trên Facebook không chỉ là đăng bài</h2>
+  <p>Nhiều người mới nghĩ bán Facebook là đăng bài rồi chờ khách nhắn. Thực tế là 4 khâu nối nhau. Thiếu một khâu là khách rơi ra ngoài. Đây là cách chia của riêng khóa này để dễ nhớ, không phải phân loại chính thức của Facebook.</p>
+  <figure>
+    <svg id="figFour" viewBox="0 0 960 250" role="img" aria-label="4 khâu bán hàng trên Facebook nối thành vòng"></svg>
+    <figcaption>Hình 1. Bốn khâu bán hàng trên Facebook. Số liệu của khâu 4 quay lại giúp làm tốt khâu 1–3</figcaption>
+  </figure>
+  <table>
+    <tr><th>#</th><th>Khâu</th><th>Trả lời câu hỏi</th><th>Học ở</th></tr>
+    <tr><td>1</td><td>Nơi bán</td><td>Khách tìm và tin mình ở đâu (nick cá nhân, Fanpage)?</td><td>Chương 2</td></tr>
+    <tr><td>2</td><td>Nội dung</td><td>Cái gì khiến người ta dừng lại xem?</td><td>Chương 3, 4</td></tr>
+    <tr><td>3</td><td>Tư vấn và chốt đơn</td><td>Khách nhắn thì ai trả lời, nói gì, chốt thế nào?</td><td>Chương 5</td></tr>
+    <tr><td>4</td><td>Số liệu</td><td>Cái gì đang chạy tốt, cái gì tốn tiền mà không ra đơn?</td><td>Giai đoạn 2</td></tr>
+  </table>
+
+  <h2>Tự chấm điểm 4 khâu</h2>
+  <p>Chấm mỗi khâu từ 0 đến 10. 0 là chưa làm gì, 10 là làm tốt và có số liệu. Chấm không phải để tự chê mình mà để biết làm gì trước.</p>
+  <div id="scoreBox"></div>
+  <div class="result" id="scoreResult"></div>
+
+  <div class="callout"><b>Nói thật trước:</b> khóa này không hứa bạn có đơn trong bao nhiêu ngày hay kiếm bao nhiêu tiền. Kết quả phụ thuộc vào sản phẩm, giá, nguồn hàng và việc bạn có làm đủ các bước hay không.</div>
+  
+
+  <div class="hw"><h3>Bài tập 1.1</h3>
+    <ol><li>Chấm điểm 4 khâu cho kênh của bạn (chưa có kênh thì chấm theo kế hoạch).</li>
+    <li>Khoanh khâu thấp nhất và ghi 3 việc cụ thể sẽ làm trong tuần này.</li></ol></div>
+  <div class="nav"><span></span><a href="#a2">Bài sau: Tư duy kinh doanh online đúng →</a></div>
+</article>
+
+<!-- ============ BÀI 1.2 ============ -->
+<article id="a2">
+  <div class="eyebrow">Chương 1 · Bài 2</div>
+  <h1>Tư duy kinh doanh online đúng</h1>
+  <div class="meta">Bài đọc · khoảng 7 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> có cách nghĩ đúng về việc bán online: chơi dài, thử nhỏ, đọc số, sửa. Và biết số tiền thử của mình là bao nhiêu.</div>
+
+  <p>Bán online không có "bí kíp một lần ăn ngay". Người làm lâu năm thường giống nhau ở một điểm: họ thử nhỏ, nhìn số, sửa, rồi mới làm lớn.</p>
+
+  <h2>Hai cách nghĩ</h2>
+  <table>
+    <tr><th>Cách nghĩ dễ thất bại</th><th>Cách nghĩ đúng</th></tr>
+    <tr><td>Thấy người khác lãi là làm theo ngay</td><td>Tính giá vốn, phí ship, hoàn đơn của chính mình trước (bài 1.3)</td></tr>
+    <tr><td>Bỏ nhiều tiền một lần để "đánh lớn"</td><td>Đặt một khoản tiền thử, mất cũng chịu được</td></tr>
+    <tr><td>Làm xong là xong, không ghi lại</td><td>Mỗi lần thử ghi: làm gì, tốn bao nhiêu, ra gì</td></tr>
+    <tr><td>Thấy chưa có đơn là bỏ</td><td>Tách ra: sai ở sản phẩm, nội dung, tư vấn hay giá, rồi sửa đúng chỗ</td></tr>
+  </table>
+
+  <h2>Ba nguyên tắc</h2>
+  <ol>
+    <li><b>Chơi dài.</b> Mục tiêu là shop sống được nhiều tháng, không phải một đợt nổ rồi tắt.</li>
+    <li><b>Thử nhỏ.</b> Một sản phẩm, một nhóm khách, một khoản tiền nhỏ. Có số rồi mới mở rộng.</li>
+    <li><b>Đọc số, sửa đúng chỗ.</b> Không sửa mò. Chưa ra kết quả thì tách ra phần nào đúng, phần nào sai rồi sửa phần sai.</li>
+  </ol>
+
+  <div class="warn"><b>Không có đường tắt hợp pháp cho việc "bơm" tương tác hay đơn ảo.</b> Dùng nick ảo, mua tương tác giả dễ bị Facebook hạn chế kênh, mất cả vốn lẫn uy tín.</div>
+  
+
+  <div class="hw"><h3>Bài tập 1.2</h3>
+    <ol><li>Viết ra <b>ngân sách thử</b> cho tháng đầu: số tiền bạn chịu mất được mà không ảnh hưởng tiền sinh hoạt.</li>
+    <li>Chọn <b>một</b> sản phẩm để thử trước.</li>
+    <li>Tạo một trang ghi chép (sổ hoặc bảng tính) với 4 cột: ngày, làm gì, tốn bao nhiêu, kết quả.</li></ol></div>
+  <div class="nav"><a href="#a1">← Bài trước</a><a href="#a3">Bài sau: Chuẩn bị trước khi bán →</a></div>
+</article>
+
+<!-- ============ BÀI 1.3 ============ -->
+<article id="a3">
+  <div class="eyebrow">Chương 1 · Bài 3</div>
+  <h1>Chuẩn bị trước khi bán và quảng cáo</h1>
+  <div class="meta">Bài đọc + checklist + máy tính lãi · khoảng 10 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> biết lãi thật của một đơn hàng, biết chi phí quảng cáo tối đa cho một đơn, và có đủ đồ nghề cơ bản trước khi đăng bài hay chạy quảng cáo.</div>
+
+  <h2>Checklist chuẩn bị</h2>
+  <p>Tích từng mục. Trang này nhớ tiến độ của bạn trên máy đang dùng.</p>
+  <div id="checklist" class="day"></div>
+
+  <h2>Máy tính lãi thật một đơn</h2>
+  <p>Nhiều người "có đơn mà không có lãi" vì quên phí ship và đơn hoàn. Điền số thật của bạn vào các ô dưới. Các số đang điền sẵn là <b>số giả định để minh họa</b>, không phải số của anh Thuận hay của ngành nào.</p>
+  <div class="calc">
+    <div>Giá bán cho khách <small>(đồng)</small></div><input type="number" id="c_gia" value="200000">
+    <div>Giá vốn một sản phẩm <small>(đồng)</small></div><input type="number" id="c_von" value="100000">
+    <div>Phí ship shop chịu <small>(đồng/đơn)</small></div><input type="number" id="c_ship" value="15000">
+    <div>Phí khác: đóng gói, phí thanh toán... <small>(đồng/đơn)</small></div><input type="number" id="c_khac" value="10000">
+    <div>Tỉ lệ đơn bị hoàn hoặc không nhận <small>(%)</small></div><input type="number" id="c_hoan" value="10">
+    <div>Chi phí mất cho mỗi đơn hoàn <small>(ship hai chiều... đồng)</small></div><input type="number" id="c_mathoan" value="30000">
+    <div>Muốn giữ lại bao nhiêu % lãi sau quảng cáo? <small>(%)</small></div><input type="number" id="c_giu" value="30">
+  </div>
+  <div class="result" id="calcResult"></div>
+  <div class="callout">Công thức ở đây là mô hình đơn giản của khóa, tự tính được, không phải số liệu của Facebook. Bạn có thể thêm các chi phí khác của riêng mình.</div>
+
+  <h2>Cách đọc kết quả</h2>
+  <ul>
+    <li><b>Lãi gộp mỗi đơn thành công</b> = giá bán − giá vốn − ship − phí khác.</li>
+    <li><b>Lãi kỳ vọng mỗi đơn đặt</b> đã trừ phần đơn bị hoàn.</li>
+    <li><b>Chi phí quảng cáo tối đa mỗi đơn</b> = lãi kỳ vọng × (100% − phần muốn giữ lại). Quảng cáo tốn hơn mức này cho một đơn là bạn đang lỗ so với mục tiêu. Số này dùng lại ở giai đoạn quảng cáo.</li>
+    <li>Nếu lãi kỳ vọng bằng 0 hoặc âm: sửa giá, đổi sản phẩm hoặc nguồn hàng trước, đừng chạy quảng cáo.</li>
+  </ul>
+  
+
+  <div class="hw"><h3>Bài tập 1.3</h3>
+    <ol><li>Tích hết checklist hoặc ghi rõ mục nào chưa làm kèm ngày dự kiến.</li>
+    <li>Tính lãi và chi phí quảng cáo tối đa cho sản phẩm bạn chọn ở bài 1.2.</li>
+    <li>Chụp màn hình kết quả (che thông tin nhạy cảm) để lưu.</li></ol></div>
+  <div class="nav"><a href="#a2">← Bài trước</a><a href="#a4">Bài sau: Sai lầm người mới hay gặp →</a></div>
+</article>
+
+<!-- ============ BÀI 1.4 ============ -->
+<article id="a4">
+  <div class="eyebrow">Chương 1 · Bài 4</div>
+  <h1>Những sai lầm người mới hay gặp</h1>
+  <div class="meta">Bài đọc + tự soi · khoảng 6 phút</div>
+  <div class="goal"><b>Sau bài này bạn:</b> nhận ra 5 sai lầm phổ biến khi mới bán Facebook và biết mình đang mắc cái nào.</div>
+
+  <div class="callout"><b>Ghi chú nguồn:</b> 5 sai lầm dưới đây là tổng hợp từ kinh nghiệm chung của việc bán hàng online, không phải số liệu thống kê.</div>
+
+  <h2>Tự soi: bạn đang mắc cái nào?</h2>
+  <p>Tích những mục đúng với bạn.</p>
+  <div id="mistakes" class="day"></div>
+  <div class="result" id="mistakeResult"></div>
+
+  <h2>Giải thích từng sai lầm</h2>
+  <h3>1. Làm lung tung, chưa chọn hướng</h3>
+  <p>Tạo nhiều page, đăng đủ thứ, không rõ mình bán gì cho ai. Cách sửa: chọn một sản phẩm, một nhóm khách, một trục nội dung (chương 3).</p>
+  <h3>2. Đăng bài chỉ để bán</h3>
+  <p>Toàn bài chào hàng thì ít người ở lại. Cách sửa: xen nội dung có ích, hậu trường, câu chuyện thật (chương 4).</p>
+  <h3>3. Chạy quảng cáo quá sớm</h3>
+  <p>Page trống, chưa có nội dung, chưa biết lãi bao nhiêu mà đã đốt tiền quảng cáo. Cách sửa: làm xong bài 1.3 trước, rồi mới sang giai đoạn quảng cáo.</p>
+  <h3>4. Trả lời tin nhắn chậm hoặc bỏ sót</h3>
+  <p>Khách nhắn mà chờ lâu thường sang hỏi chỗ khác. Cách sửa: quy định ai trả lời, mẫu câu trả lời cơ bản (chương 5).</p>
+  <h3>5. Không theo dõi số liệu</h3>
+  <p>Không biết cái gì ra đơn, cái gì tốn tiền. Cách sửa: sổ ghi chép ở bài 1.2, xem số mỗi tuần.</p>
+  
+
+  <div class="hw"><h3>Bài tập 1.4</h3>
+    <ol><li>Chọn <b>một</b> sai lầm bạn đang mắc nhiều nhất và viết cách sửa trong 7 ngày tới.</li>
+    <li>Đặt ngày xem lại: sau 7 ngày bạn đã sửa được chưa?</li></ol></div>
+  <div class="nav"><a href="#a3">← Bài trước</a><a href="khoa-facebook-chuong-2.html#a1">Bài sau: Nick cá nhân, Fanpage hay cả hai →</a></div>
+</article>
+
+</main>
+</div>
+<script>
+const NS="http://www.w3.org/2000/svg",accent="#2563EB",ink="#0D1B33",soft="#EEF3FF",blue="#1B2C48";
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function el(p,n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;p.appendChild(e);return e}
+
+/* sidebar */
+const lessons=[["a1","1.1 Bán hàng Facebook gồm những việc gì"],["a2","1.2 Tư duy kinh doanh đúng"],["a3","1.3 Chuẩn bị trước khi bán"],["a4","1.4 Sai lầm người mới"]];
+document.getElementById('side').innerHTML='<h4>Chương 1 · Tư duy nền tảng</h4>'+lessons.map(l=>`<a href="#${l[0]}" data-id="${l[0]}">${l[1]}</a>`).join('')+'<h4>Các chương khác</h4><a class="done" href="khoa-facebook-chuong-2.html">2. Dựng kênh</a><a class="done" href="khoa-facebook-chuong-3.html">3. Tư duy làm Fanpage</a><a class="done" href="khoa-facebook-chuong-4.html">4. Nội dung bán hàng</a><a class="done" href="khoa-facebook-chuong-5.html">5. Tương tác, tư vấn, chốt đơn</a><a class="done" href="khoa-facebook-chuong-6.html">6. Tư duy ads và chọn sản phẩm</a><a class="done" href="khoa-facebook-chuong-7.html">7. Tài khoản quảng cáo</a><a class="done" href="khoa-facebook-chuong-8.html">8. Cài chiến dịch và test</a><a class="done" href="khoa-facebook-chuong-9.html">9. Đo lường và tối ưu</a><a class="done" href="khoa-facebook-chuong-10.html">10. Vận hành</a><a class="done" href="khoa-facebook-chuong-11.html">11. Giữ tài khoản và nhân rộng</a><a class="done" href="khoa-facebook-chuong-12.html">12. Tổng kết và thực hành cuối khóa</a>';
+function route(){const id=(location.hash||'#a1').slice(1);document.querySelectorAll('article').forEach(a=>a.classList.toggle('on',a.id===id));document.querySelectorAll('#side a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* hình 4 khâu */
+(function(){const s=document.getElementById('figFour');
+ const it=[["Nơi bán","Nick, Fanpage","Chương 2"],["Nội dung","Kéo người xem","Chương 3, 4"],["Tư vấn\nvà chốt đơn","Trả lời, chốt","Chương 5"],["Số liệu","Đo, sửa, làm tiếp","Giai đoạn 2"]];
+ const w=200,h=130,gx=48,x0=16,y0=30;
+ it.forEach((t,i)=>{const x=x0+i*(w+gx),col=i<3?accent:blue;
+  el(s,'rect',{x,y:y0,width:w,height:h,rx:14,fill:i<3?soft:"#F4F7FC",stroke:col,"stroke-width":2});
+  el(s,'circle',{cx:x+28,cy:y0+30,r:17,fill:col});el(s,'text',{x:x+28,y:y0+36,"text-anchor":"middle","font-size":17,"font-weight":700,fill:"#fff"},i+1);
+  t[0].split("\n").forEach((l,j)=>el(s,'text',{x:x+54,y:y0+30+j*20,"font-size":17,"font-weight":700,fill:ink},l));
+  el(s,'text',{x:x+16,y:y0+88,"font-size":13,fill:"#444"},t[1]);
+  el(s,'text',{x:x+16,y:y0+116,"font-size":12,"font-weight":700,fill:col},t[2]);
+  if(i<3)el(s,'path',{d:`M${x+w+6} ${y0+h/2} l${gx-12} 0 m-6 -6 l6 6 l-6 6`,stroke:"#888","stroke-width":2,fill:"none"});});
+ const xe=x0+3*(w+gx)+w/2,xs=x0+w/2;
+ el(s,'path',{d:`M${xe} ${y0+h+6} l0 36 l-${xe-xs} 0 l0 -30 m-6 6 l6 -6 l6 6`,stroke:accent,"stroke-width":2.5,fill:"none","stroke-dasharray":"6 5"});
+ el(s,'text',{x:(xe+xs)/2,y:y0+h+62,"text-anchor":"middle","font-size":13,"font-weight":700,fill:accent},"Số liệu quay lại giúp làm tốt khâu 1, 2, 3");})();
+
+/* tự chấm 4 khâu */
+(function(){const b=[["1. Nơi bán","Đã có Fanpage rõ ràng, thông tin đủ chưa?"],["2. Nội dung","Có đăng đều, có bài khiến người ta dừng xem chưa?"],["3. Tư vấn, chốt đơn","Có người trả lời nhanh, có mẫu tư vấn chưa?"],["4. Số liệu","Có ghi lại số mỗi tuần để biết cái gì ra đơn chưa?"]];
+ const box=document.getElementById('scoreBox'),res=document.getElementById('scoreResult');
+ const key='fb_c1_score';let vals=(store.get(key)||'0,0,0,0').split(',').map(Number);
+ box.className='score';
+ b.forEach((q,i)=>{box.insertAdjacentHTML('beforeend',`<div class="q"><b>${q[0]}</b><small>${q[1]}</small></div><input type="range" min="0" max="10" value="${vals[i]}" data-i="${i}"><div class="v" id="v${i}">${vals[i]}</div>`)});
+ function upd(){const t=vals.reduce((a,c)=>a+c,0);const mn=Math.min(...vals);const idx=vals.indexOf(mn);
+  res.innerHTML=`Tổng: <b>${t}/40</b>. Khâu thấp nhất: <b>${b[idx][0]}</b> (${mn}/10). Làm khâu này trước.`+'<div class="bar" style="margin-top:8px"><i style="width:'+(t/40*100)+'%"></i></div>';
+  store.set(key,vals.join(','))}
+ box.querySelectorAll('input').forEach(r=>r.addEventListener('input',()=>{vals[+r.dataset.i]=+r.value;document.getElementById('v'+r.dataset.i).textContent=r.value;upd()}));upd();})();
+
+/* checklist */
+(function(){const items=["Chọn được một sản phẩm để thử trước","Biết giá vốn và giá bán dự kiến","Đã tính phí ship và tỉ lệ hoàn đơn","Có ảnh hoặc video thật của sản phẩm","Biết cách nhận đơn (tin nhắn, điện thoại, form...)","Biết cách giao hàng và thu tiền","Có chính sách đổi trả rõ ràng bằng một câu","Biết ai trả lời tin nhắn, trong bao lâu"];
+ const box=document.getElementById('checklist');
+ items.forEach((t,i)=>{const k='fb_c1_ck'+i;const l=document.createElement('label');l.innerHTML=`<input type="checkbox" ${store.get(k)==='1'?'checked':''}> ${t}`;l.querySelector('input').addEventListener('change',e=>store.set(k,e.target.checked?'1':'0'));box.appendChild(l)});})();
+
+/* máy tính lãi */
+(function(){const ids=['c_gia','c_von','c_ship','c_khac','c_hoan','c_mathoan','c_giu'];
+ const f=n=>Math.round(n).toLocaleString('vi-VN')+' đ';
+ function calc(){const v=ids.map(i=>parseFloat(document.getElementById(i).value)||0);
+  const [gia,von,ship,khac,hoan,mat,giu]=v;
+  const lai=gia-von-ship-khac;const r=Math.min(Math.max(hoan,0),100)/100;
+  const kv=(1-r)*lai-r*mat;const g=Math.min(Math.max(giu,0),100)/100;
+  const max=Math.max(kv*(1-g),0);
+  let html=`Lãi gộp mỗi đơn thành công: <b>${f(lai)}</b><br>Lãi kỳ vọng mỗi đơn đặt (đã trừ đơn hoàn): <b>${f(kv)}</b><br>Chi phí quảng cáo tối đa mỗi đơn: <b>${f(max)}</b>`;
+  if(kv<=0)html+='<br><b style="color:#c92a2a">Lãi kỳ vọng không dương: sửa giá, sản phẩm hoặc nguồn hàng trước khi chạy quảng cáo.</b>';
+  document.getElementById('calcResult').innerHTML=html}
+ ids.forEach(i=>document.getElementById(i).addEventListener('input',calc));calc();})();
+
+/* sai lầm */
+(function(){const m=["Làm lung tung, chưa chọn hướng rõ","Đăng bài toàn để bán","Chạy quảng cáo khi chưa tính lãi","Trả lời tin nhắn chậm hoặc bỏ sót","Không ghi và xem số liệu"];
+ const box=document.getElementById('mistakes'),res=document.getElementById('mistakeResult');
+ function upd(){const n=box.querySelectorAll('input:checked').length;res.innerHTML=n===0?'Chưa tích mục nào. Nếu đúng vậy thì tốt, nhưng hãy đọc lại 5 mục một lần nữa cho chắc.':`Bạn đang mắc <b>${n}/5</b> sai lầm. Chọn một cái để sửa trong 7 ngày tới.`}
+ m.forEach((t,i)=>{const k='fb_c1_ms'+i;const l=document.createElement('label');l.innerHTML=`<input type="checkbox" ${store.get(k)==='1'?'checked':''}> ${t}`;l.querySelector('input').addEventListener('change',e=>{store.set(k,e.target.checked?'1':'0');upd()});box.appendChild(l)});upd();})();
+
+route();
+</script>
+</body>
+</html>
