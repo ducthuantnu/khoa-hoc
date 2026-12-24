@@ -170,7 +170,7 @@ text{font-family:Inter,"Segoe UI",-apple-system,Arial,sans-serif}
 
   <h2>Shopee xác định giá ảo thế nào, và hậu quả</h2>
   <ul>
-    <li>Shopee xem <b>lịch sử thay đổi giá</b> và <b>giá thành phẩm trước và trong đợt khuyến mãi</b>. Tài liệu nói rõ đó là thông tin xem xét và không giới hạn ở đó.</li>
+    <li>Quy định đăng bán của Shopee ghi rõ: <b>nghiêm cấm tăng giá gốc một cách bất hợp lý trước khi tham gia khuyến mãi</b> để phóng đại tỷ lệ giảm giá (<a href="https://help.shopee.vn/portal/4/article/77246" target="_blank" rel="noopener">nguồn Shopee</a>).</li>
     <li>Hậu quả: sản phẩm bị <b>xóa</b> ngay khi bị phát hiện, và vi phạm <b>được tính vào điểm phạt</b> trong hệ thống Sao Quả Tạ (đã học ở bài 3.5).</li>
     <li>Quy tắc này áp dụng cho cả chương trình khuyến mãi của Shopee và chương trình của riêng shop ("Chương trình của tôi").</li>
   </ul>
@@ -204,7 +204,7 @@ text{font-family:Inter,"Segoe UI",-apple-system,Arial,sans-serif}
     </div>
     <div class="res" id="gOut"></div>
   </div>
-  <div class="src">Công cụ chỉ áp dụng lại bốn quy tắc trong tài liệu để bạn tự soát. Việc Shopee có xem là giá ảo hay không còn dựa trên lịch sử giá và những yếu tố họ không liệt kê hết, nên công cụ <b>không đảm bảo</b> bạn an toàn.</div>
+  <div class="src">Công cụ chỉ áp dụng lại bốn quy tắc trong tài liệu để bạn tự soát. Shopee không công bố hết cách họ xét, nên công cụ <b>không đảm bảo</b> bạn an toàn.</div>
 
   <div class="hw"><h3>Bài tập 5.2</h3>
     <ol><li>Lập bảng giá gốc hiện tại của 5 sản phẩm. Ghi ngày bạn lần cuối chỉnh giá gốc.</li>
@@ -388,7 +388,7 @@ function priceCheck(){const o=+$('gOld').value||0,n=+$('gNew').value||0,p=+$('gP
  else if(m==='c'){cls+=' ok';msg='<b>Không vi phạm</b> theo tài liệu: bạn chỉ bán giá gốc, không tham gia khuyến mãi. Nếu sau này muốn vào khuyến mãi, hãy đợi ít nhất 7 ngày kể từ lần đổi giá gốc.'}
  else{
   if(n<=o){cls+=' ok';msg='<b>Giá gốc mới không cao hơn giá cũ</b> nên không phải trường hợp tăng giá gốc để phóng đại tỷ lệ giảm.'}
-  else if(days>=7){cls+=' ok';msg=`<b>Đạt quy tắc 7 ngày</b> (đã đổi giá gốc ${days} ngày trước). Tuy vậy Shopee vẫn xem lịch sử giá, nên mức tăng phải hợp lý và có lý do thật.`+(doc?' Bạn có chứng từ nhà cung cấp, nên gửi cho Shopee.':'')}
+  else if(days>=7){cls+=' ok';msg=`<b>Đạt quy tắc 7 ngày</b> (đã đổi giá gốc ${days} ngày trước). Tuy vậy mức tăng vẫn phải hợp lý và có lý do thật.`+(doc?' Bạn có chứng từ nhà cung cấp, nên gửi cho Shopee.':'')}
   else if(doc){cls+=' bad';msg=`<b>Có rủi ro.</b> Bạn tăng giá gốc chưa đủ 7 ngày (${days} ngày) rồi vào khuyến mãi. Bạn có chứng từ tăng giá của nhà cung cấp, nên <b>gửi chứng từ cho Shopee trước</b> theo quy tắc số 2.`}
   else{cls+=' bad';msg=`<b>Nguy cơ bị coi là giá ảo.</b> Bạn tăng giá gốc từ ${fmt(o)}đ lên ${fmt(n)}đ (+${Math.round((n/o-1)*100)}%) chỉ ${days} ngày trước khi vào khuyến mãi, và không có chứng từ. Hậu quả có thể là xóa sản phẩm và bị tính điểm phạt. Chọn cách an toàn: giữ giá gốc và chỉnh % giảm, hoặc đợi đủ 7 ngày, hoặc không chạy khuyến mãi.`}
  }
