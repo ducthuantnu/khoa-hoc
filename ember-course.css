@@ -1,0 +1,40 @@
+/* DUCTHUAN Ember, shared education palette. Diagrams/video preserved. */
+:root{color-scheme:dark;--accent:#ffad7a!important;--soft:#302016!important;--ink:#fbf7f3!important;--mute:#c3b8b0!important;--line:#50382c!important;--bg:#120f0e!important;--blue:#ff8848!important}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{background:#120f0e!important;color:#fbf7f3!important}
+a{color:#ffad7a}
+header{background:#180f0deb!important;color:#fbf7f3!important;border-color:#50382c!important;backdrop-filter:blur(8px)}
+header::before{content:"";display:block;flex:0 0 33px;height:33px;background:center/contain no-repeat url("dt-mark.svg");border-radius:10px}
+header b{color:#fbf7f3}header span.tag,.w .tag{background:#3b2519!important;color:#ffb98c!important;border:1px solid #805033}
+header a{color:#ffb98c}
+aside a{color:#f8ece2!important}
+aside a:hover,aside a.on{background:#38241b!important;color:#ffb98c!important}
+aside .soon{color:#c0ab9a!important}
+article,.w details,.grid .card{background:#221a16!important;color:#fbf7f3!important;border-color:#50382c!important;box-shadow:0 8px 24px #0003}
+.w details{border:1px solid #50382c}
+.w h1,.hero h1{color:#fff5ed}
+.w .l,.hero p,footer,.w summary small,.card ol{color:#c3b8b0!important}
+.w summary b,.go,.hero a,button.b,.aib button{background:linear-gradient(120deg,#ff8c37,#ff6836)!important;color:#251209!important;border-color:#ff914e!important}
+.w li a{color:#f7e9dd!important;border-color:#50382c!important}
+.w li a:hover{background:#3c281d!important}
+.w li i,.card small{color:#ffad7a!important}
+.w .tag::before{content:"";display:inline-block;width:21px;height:21px;margin-right:7px;vertical-align:middle;border-radius:6px;background:center/contain no-repeat url("dt-mark.svg")}
+.hero{background:radial-gradient(ellipse at 60% 0%,#77391855,transparent 60%),linear-gradient(140deg,#291911,#120f0e)!important}
+.hero::before{content:"";display:block;width:46px;height:46px;margin:0 auto 12px;background:center/contain no-repeat url("dt-mark.svg")}
+.card:hover{border-color:#ff985d!important}
+.goal,.callout,.result,.aib,.tool,.src{background:#302016!important;color:#fbf7f3!important;border-color:#805033!important}
+.warn,.res.bad{background:#3b221f!important;color:#ffe4df!important;border-color:#dd8578!important}
+.fill{background:#3b2917!important;color:#ffe4b6!important;border-color:#a97442!important}
+.fill b,.chk{color:#ffe3ad!important}.chk{background:#63431d!important}
+table th,.nav a{background:#322219!important;color:#f9eee5!important;border-color:#60412f!important}
+.day,.hw{border-color:#805033!important}
+.tool :is(input[type=text],input[type=number],select,textarea),.aib pre,pre.out{background:#1b1411!important;color:#fff3e8!important;border-color:#74513e!important}
+.res.ok{background:#203526!important;color:#daf5de!important}
+.bar{background:#443228!important}
+.aib h3{color:#ffb17e!important}
+button.b.g{background:#2e2118!important;color:#ffd1ab!important;border-color:#8d6148!important}
+figure svg{background:#fff!important;color:#12213c!important}
+.g{background:#fff!important;color:#202124!important}
+.g .u{color:#202124!important}.g .t{color:#1a0dab!important}.g .d{color:#4d5156!important}
+@media(max-width:860px){header::before{flex-basis:29px;height:29px}header{padding-inline:12px!important;gap:8px!important}header b{font-size:14px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
